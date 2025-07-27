@@ -1,6 +1,6 @@
 module.exports = {
   apps: [{
-    name: "amore-app",
+    name: "hailey-app",
     script: "npm",
     args: "start",
     instances: 1,
