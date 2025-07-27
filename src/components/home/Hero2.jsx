@@ -1,0 +1,73 @@
+"use client";
+import { slidesData } from "@/data/heroslides";
+import { api } from "@/utlis/config";
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+import { Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+
+export default function Hero2() {
+	const [sliders, setSliders] = useState([]);
+
+	const fetchSliders = async () => {
+		const responseSlides = await fetch(`${api.BASE_URL}/sliders`, { next: { revalidate: 3000 } }).then((res) => res.json());
+		setSliders(responseSlides.data.sliders);
+	};
+
+	useEffect(() => {
+		fetchSliders();
+	}, []);
+
+	return (
+		<div className="tf-slideshow slider-home-2 slider-effect-fade position-relative">
+			<Swiper
+				dir="ltr"
+				spaceBetween={0}
+				slidesPerView={1}
+				loop={true}
+				autoplay={{
+					delay: 2000,
+					disableOnInteraction: false,
+				}}
+				speed={1000}
+				centeredSlides={false}
+				modules={[Pagination]}
+				pagination={{ clickable: true, el: ".spb1" }}
+				breakpoints={{
+					1024: {
+						slidesPerView: 1,
+					},
+					640: {
+						slidesPerView: 1,
+					},
+				}}
+				className="tf-sw-slideshow"
+			>
+				{sliders.map((slide, index) => (
+					<SwiperSlide key={index}>
+						<div className="wrap-slider">
+							<img className="lazyload" data-src={`${api.RESOURCE}${slide.image}`} src={`${api.RESOURCE}${slide.image}`} alt={slide.alt} width={2000} height={1034} />
+							<div className="box-content">
+								<div className="container">
+									<h1 className="fade-item fade-item-1">
+                                        Brow Sculpt <br /> Remastered
+                                    </h1>
+									<p className="fade-item fade-item-2">{slide.subtitle}</p>
+									<Link href={`/shop-default`} className="fade-item fade-item-3 tf-btn btn-fill animate-hover-btn btn-xl radius-3">
+										<span>Shop collection</span>
+										<i className="icon icon-arrow-right" />
+									</Link>
+								</div>
+							</div>
+						</div>
+					</SwiperSlide>
+				))}
+			</Swiper>
+			<div className="wrap-pagination sw-absolute-2">
+				<div className="container">
+					<div className="sw-dots spb1 sw-pagination-slider" />
+				</div>
+			</div>
+		</div>
+	);
+}

@@ -1,0 +1,34 @@
+"use client";
+export const closeModal = (id) => {
+	if (typeof window != undefined) {
+		import("bootstrap")
+			.then((bootstrap) => {
+				const modalElements = document.querySelectorAll(".modal.show");
+				modalElements.forEach((modal) => {
+					const modalInstance = bootstrap.Modal.getInstance(modal);
+					if (modalInstance) {
+						modalInstance.hide();
+					}
+				});
+	
+				// Close any open offcanvas
+				const offcanvasElements = document.querySelectorAll(".offcanvas.show");
+				offcanvasElements.forEach((offcanvas) => {
+					const offcanvasInstance = bootstrap.Offcanvas.getInstance(offcanvas);
+					if (offcanvasInstance) {
+						offcanvasInstance.hide();
+					}
+				});
+				var myModal = new bootstrap.Modal(document.getElementById(`${id}`), {
+					keyboard: false,
+				});
+	
+				document.getElementById(`${id}`).addEventListener("hidden.bs.modal", () => {
+					myModal.hide();
+				});
+			})
+			.catch((error) => {
+				console.error("Error loading Bootstrap:", error);
+			});
+	}
+};
