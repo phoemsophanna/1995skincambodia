@@ -76,9 +76,9 @@ export default function Details8({ product }) {
 	}, [product]);
 
 	return (
-		<section className="flat-spacing-4 pt_0" style={{ maxWidth: "100vw", overflow: "clip" }}>
+		<section className="flat-spacing-1" style={{ maxWidth: "100vw", overflow: "clip" }}>
 			<div className="tf-main-product section-image-zoom">
-				<div className="container-full">
+				<div className="container">
 					<div className="row">
 						<div className="col-12 d-block d-sm-none">
 							<div className="tf-breadcrumb mb-1 mt-3">

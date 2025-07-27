@@ -407,7 +407,7 @@
     }
   }
   .logo-header img {
-    width: 136px;
+    width: 80px;
   }
   .canvas-mb {
     width: 100% !important;
@@ -2431,7 +2431,7 @@
     }
   }
   .tf-dropdown-sort {
-    padding: 10px 18px;
+    padding: 4px 18px;
     min-width: 190px;
   }
   // shop
@@ -5034,7 +5034,7 @@
   }
   .tf-slideshow {
     .wrap-slider {
-      height: 450px;
+      height: auto;
     }
     .banner-wrapper {
       height: 500px;
@@ -5052,8 +5052,18 @@
   }
   .slider-home-2 {
     .wrap-slider {
-      height: 300px;
+      // height: 300px;
       margin-right: -80px;
+      .fade-item.fade-item-1 {
+        font-size: 18px;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+      .tf-btn.btn-xl {
+        font-size: 14px;
+        line-height: 1;
+        padding: 10px 10px;
+      }
     }
   }
   .slider-home-4 {

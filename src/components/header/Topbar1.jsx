@@ -17,23 +17,19 @@ export default function Topbar1() {
 							</a>
 						</li>
 						<li>
-							<a href="#" className="box-icon w_28 round social-twiter bg_line">
-								<i className="icon fs-10 icon-Icon-x" />
-							</a>
-						</li>
-						<li>
 							<a href="#" className="box-icon w_28 round social-instagram bg_line">
 								<i className="icon fs-12 icon-instagram" />
 							</a>
 						</li>
 						<li>
-							<a href="#" className="box-icon w_28 round social-tiktok bg_line">
-								<i className="icon fs-12 icon-tiktok" />
+							<a href="#" className="box-icon w_28 round social-telegram bg_line">
+								<img width="14" alt="" src="/images/telegram-plane-brands-solid.svg" />
 							</a>
 						</li>
+						
 						<li>
-							<a href="#" className="box-icon w_28 round social-pinterest bg_line">
-								<i className="icon fs-12 icon-pinterest-1" />
+							<a href="#" className="box-icon w_28 round social-tiktok bg_line">
+								<i className="icon fs-12 icon-tiktok" />
 							</a>
 						</li>
 					</ul>
@@ -68,7 +64,12 @@ export default function Topbar1() {
 					</div>
 					<div className="top-bar-language tf-cur justify-content-end">
 						<div className="tf-languages">
-							<LanguageSelect parentClassName={"image-select center style-default type-languages"} topStart />
+							<button type="button" className="btn-flag active">
+								<img src="/images/country/kh.svg" alt="" />
+							</button>
+							<button type="button" className="btn-flag">
+								<img src="/images/country/us.svg" alt="" />
+							</button>
 						</div>
 					</div>
 				</div>

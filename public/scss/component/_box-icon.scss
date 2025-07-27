@@ -66,6 +66,9 @@
         background: var(--pinterest-cl);
         color: var(--white);
     }
+    .social-telegram:hover {
+        background: #00aeff;
+    }
     &.style-white {
         li {
             a {
@@ -174,7 +177,7 @@
     &.style-border-line {
         border: 1px solid #ececec;
         padding: 26px 20px;
-        border-radius: 10px;
+        border-radius: 5px;
         .icon {
             i {
                 color: var(--main);

@@ -10,7 +10,7 @@ export default function Features({
 }) {
   return (
     <section className={parentClass} data-wow-delay="0s">
-      <div className="container-fluid">
+      <div className="container">
         <div className="wrap-carousel wrap-mobile">
           <Swiper
             dir="ltr"

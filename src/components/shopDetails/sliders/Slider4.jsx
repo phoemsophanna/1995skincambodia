@@ -21,7 +21,7 @@ export default function Slider4({ currentColor = "", handleColor = () => {}, ima
 	}, [currentColor, images]);
 	return (
 		<>
-			{/* <Swiper
+			<Swiper
 				dir="ltr"
 				direction="vertical"
 				spaceBetween={10}
@@ -63,7 +63,7 @@ export default function Slider4({ currentColor = "", handleColor = () => {}, ima
 						)}
 					</SwiperSlide>
 				))}
-			</Swiper> */}
+			</Swiper>
 			<Gallery>
 				<Swiper
 					dir="ltr"

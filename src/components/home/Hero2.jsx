@@ -54,7 +54,7 @@ export default function Hero2() {
                                     </h1>
 									<p className="fade-item fade-item-2">{slide.subtitle}</p>
 									<Link href={`/shop-default`} className="fade-item fade-item-3 tf-btn btn-fill animate-hover-btn btn-xl radius-3">
-										<span>Shop collection</span>
+										<span>Shop Now</span>
 										<i className="icon icon-arrow-right" />
 									</Link>
 								</div>

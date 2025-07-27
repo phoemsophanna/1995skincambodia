@@ -75,7 +75,7 @@ export default function Orders() {
 								<td>
 									<Link
 										href={`/my-account-orders/${order.orderNumber}`}
-										className="tf-btn btn-fill animate-hover-btn rounded-0 justify-content-center"
+										className="tf-btn btn-fill animate-hover-btn justify-content-center"
 									>
 										<span>View</span>
 									</Link>

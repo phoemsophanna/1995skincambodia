@@ -156,7 +156,7 @@
 		padding: 0 50px 40px;
 		background-color: var(--white);
 		width: 100%;
-		border-radius: 0;
+		border-radius: 5px;
 		margin: 0 30px;
 		max-height: calc(100vh - 60px);
 		border: 0;
@@ -260,6 +260,9 @@
 			}
 			&.social-pinterest {
 				background: var(--pinterest-cl);
+			}
+			&.social-telegram {
+				background: #00aeff;
 			}
 		}
 	}
@@ -502,6 +505,7 @@
 			img {
 				width: 70px;
 				height: 98px;
+				border-radius: 5px;
 			}
 		}
 		.content {
@@ -788,7 +792,7 @@
 	// max-width: 477px !important;
 	// border: 0 !important;
 	.modal-content {
-		max-width: 477px !important;
+		max-width: 560px !important;
 		cursor: default !important;
 	}
 	.header {

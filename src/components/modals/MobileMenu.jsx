@@ -8,7 +8,7 @@ import { useContextElement } from "@/context/Context";
 import { useSelector } from "react-redux";
 import { closeModal } from "@/utlis/closeModal";
 import dynamic from "next/dynamic";
-const LangText = dynamic(() => import("@/util/LangText"), {ssr: false});
+const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function MobileMenu() {
 	const router = useRouter();
@@ -47,7 +47,13 @@ export default function MobileMenu() {
 		setMenuList([
 			{
 				id: "dropdown-menu-one",
-				label: <LangText text="SHOP ALL" />,
+				label: "HOME",
+				href: "/",
+				links: [],
+			},
+			{
+				id: "dropdown-menu-one",
+				label: "PRODUCTS",
 				href: "/shop?filter_by=shop-all",
 				links: [],
 			},
@@ -58,11 +64,29 @@ export default function MobileMenu() {
 				links: [],
 			},
 			{
-				id: "dropdown-menu-three",
-				label: <LangText text="BY CATEGORY" />,
-				href: "/shop",
-				links: categories?.map((category) => ({ href: `/shop?category=${category.id}-${category.title}`, label: category.title })),
+				id: "dropdown-menu-two",
+				label: "ACCESSORIES",
+				href: "/shop?filter_by=accessories",
+				links: [],
 			},
+			{
+				id: "dropdown-menu-one",
+				label: "ABOUT US",
+				href: "/about-us",
+				links: [],
+			},
+			{
+				id: "dropdown-menu-one",
+				label: "CONTACT US",
+				href: "/contact",
+				links: [],
+			},
+			// {
+			// 	id: "dropdown-menu-three",
+			// 	label: <LangText text="BY CATEGORY" />,
+			// 	href: "/shop",
+			// 	links: categories?.map((category) => ({ href: `/shop?category=${category.id}-${category.title}`, label: category.title })),
+			// },
 		]);
 	}, [categories]);
 
@@ -155,7 +179,7 @@ export default function MobileMenu() {
 							)
 						)}
 					</ul>
-					<div className="mb-other-content">
+					<div className="mb-other-content mt-4">
 						<div className="mb-notice">
 							<a href="#" onClick={() => r("/contact")} className="text-need">
 								<LangText text="Need help ?" />
@@ -163,22 +187,55 @@ export default function MobileMenu() {
 						</div>
 						<ul className="mb-info">
 							<li>
-								<LangText text="Address" />: {contact?.address}
-							</li>
-							<li>
 								<LangText text="Email" />: <b>{contact?.email}</b>
 							</li>
 							<li>
 								<LangText text="Phone" />: <b>{contact?.phoneNumber}</b>
 							</li>
 						</ul>
+						<ul className="tf-top-bar_item tf-social-icon d-flex gap-10 mt-3">
+							<li>
+								<a href="#" className="box-icon w_28 round social-facebook bg_line">
+									<i className="icon fs-12 icon-fb" />
+								</a>
+							</li>
+							<li>
+								<a href="#" className="box-icon w_28 round social-instagram bg_line">
+									<i className="icon fs-12 icon-instagram" />
+								</a>
+							</li>
+							<li>
+								<a href="#" className="box-icon w_28 round social-telegram bg_line">
+									<img width="14" alt="" src="/images/telegram-plane-brands-solid.svg" />
+								</a>
+							</li>
+
+							<li>
+								<a href="#" className="box-icon w_28 round social-tiktok bg_line">
+									<i className="icon fs-12 icon-tiktok" />
+								</a>
+							</li>
+						</ul>
+						<div className="mb-notice mt-3">
+							<a href="#" className="text-need">
+								Language
+							</a>
+						</div>
+						<div className="tf-languages">
+							<button type="button" className="btn-flag">
+								<img src="/images/country/kh.svg" alt="" />
+							</button>
+							<button type="button" className="btn-flag ms-0">
+								<img src="/images/country/us.svg" alt="" />
+							</button>
+						</div>
 					</div>
 				</div>
 				<div className="mb-bottom">
 					{!user ? (
 						<a href="#login" data-bs-toggle="modal" className="site-nav-icon" onClick={openLogin}>
 							<i className="icon icon-account" />
-							<LangText text="Login / Create an Account" />
+							<LangText text="Login | Create an Account" />
 						</a>
 					) : (
 						<a href="#" onClick={() => r("/my-account")} className="site-nav-icon">
@@ -186,15 +243,6 @@ export default function MobileMenu() {
 							{user?.name}
 						</a>
 					)}
-
-					<div className="bottom-bar-language">
-						<div className="tf-currencies">
-							<CurrencySelect />
-						</div>
-						<div className="tf-languages">
-							<LanguageSelect parentClassName={"image-select center style-default type-languages"} />
-						</div>
-					</div>
 				</div>
 			</div>
 		</div>

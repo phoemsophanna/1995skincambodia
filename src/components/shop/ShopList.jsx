@@ -141,7 +141,15 @@ const ShopList = () => {
 
 	return (
 		<Layout>
-			<div className="tf-page-title" style={{ background: "none" }}>
+			<div className="tf-page-title">
+				<div className="container-full">
+					<div className="heading text-center">{selectedCategory ? currentCategory?.title?.toUpperCase() : "SHOP ALL"}</div>
+					<p className="text-center text-2 text_black-2 mt_5">
+						Shop through our latest selection of Fashion
+					</p>
+				</div>
+			</div>
+			{/* <div className="tf-page-title" style={{ background: "none" }}>
 				<div className="container-full">
 					<div className="heading text-center">
 						<span className="main-h2">
@@ -186,13 +194,15 @@ const ShopList = () => {
 						</Swiper>
 					</div>
 				</div>
-			</div>
+			</div> */}
 			<ShopFullwidth
 				defaultProducts={productList}
 				categories={currentCategory ? [] : categories}
 				subcategories={currentCategory ? currentCategory.child : []}
 				productTypes={productTypes}
 				setProductTypes={setProductTypes}
+				selectedCategories={selectedCategories}
+				searchBy={searchBy}
 			/>
 			<div className="offcanvas offcanvas-start canvas-filter" id="filterShop">
 				<div className="canvas-wrapper">

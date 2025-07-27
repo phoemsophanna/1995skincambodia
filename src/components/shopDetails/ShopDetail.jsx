@@ -9,6 +9,8 @@ import { api } from "@/utlis/config";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import Tab2 from "./Tab2";
 const LangText = dynamic(() => import("@/util/LangText"), {ssr: false});
 
 const ShopDetail = ({ id }) => {
@@ -62,8 +64,17 @@ const ShopDetail = ({ id }) => {
 
 	return product ? (
 		<Layout>
+			<div className="tf-page-title">
+				<div className="container-full">
+					<div className="heading text-center">PRODUCT DETAIL</div>
+					<p className="text-center text-2 text_black-2 mt_5">
+						Shop through our latest selection of Fashion
+					</p>
+				</div>
+			</div>
 			<Details8 product={product} />
-			<ShopDetailsTab desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} />
+			<Tab2 desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} />
+			{/* <ShopDetailsTab desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} /> */}
 			{/* <ShopGram parentClass="flat-spacing-1 pt_0" title={<LangText text="Customer Feedback" />} desc="" /> */}
 			<Products products={productRelated} />
 		</Layout>

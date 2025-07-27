@@ -16,7 +16,7 @@
             line-height: 30px;
             color: var(--main);
             padding: 14px 20px;
-            
+            border-radius: 5px;
             cursor: pointer;
             position: relative;
             @include mixin.transition3;

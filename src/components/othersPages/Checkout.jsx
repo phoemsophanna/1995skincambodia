@@ -389,7 +389,7 @@ export default function Checkout() {
 											<span className="error-input">{checkoutForm.errors.receiverPhone}</span>
 										) : null}
 									</fieldset>
-									<fieldset className="box fieldset">
+									{/* <fieldset className="box fieldset">
 										<label htmlFor="email">
 											<LangText text="Email" />
 										</label>
@@ -402,7 +402,7 @@ export default function Checkout() {
 											onBlur={checkoutForm.handleBlur}
 											value={checkoutForm.values.receiverEmail}
 										/>
-									</fieldset>
+									</fieldset> */}
 									<fieldset className="box fieldset">
 										<label htmlFor="note">
 											<LangText text="Order notes (optional)" />

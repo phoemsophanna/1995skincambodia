@@ -19,7 +19,7 @@
       position: relative;
       height: 100%;
       img {
-        border-radius: 0px;
+        border-radius: 5px;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -32,6 +32,7 @@
         left: 0;
         bottom: 0;
         border: 2px solid transparent;
+        border-radius: 5px;
         @include mixin.transition3;
         border-radius: 0px;
       }
@@ -121,7 +122,7 @@
 .tf-product-media-main {
   // width: 86%;
   width: 100%;
-  border-radius: 0;
+  border-radius: 5px;
   .item {
     width: 100%;
     height: auto;
@@ -507,7 +508,7 @@
         border-radius: 50%;
         border: 1px solid rgba(134, 134, 134, 0.12);
         &.square {
-          border-radius: 0;
+          border-radius: 5px;
         }
       }
       &.style-text {
@@ -905,7 +906,7 @@
     top: 0;
     left: 0;
     bottom: 0;
-    background-color: var(--primary);
+    background-color: var(--main);
     border-radius: 3px;
   }
   .progress-car {
@@ -915,8 +916,8 @@
     transform: translateY(-50%);
     width: 36px;
     height: 26px;
-    color: var(--primary);
-    border: 1px solid var(--primary);
+    color: var(--main);
+    border: 1px solid var(--main);
     border-radius: 2.5px;
     background-color: var(--white);
     display: flex;
@@ -1083,7 +1084,8 @@
   width: 49px;
   height: 49px;
   flex-shrink: 0;
-  border-radius: 0;
+  border-radius: 5px;
+  margin-right: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1135,7 +1137,7 @@
   display: flex;
   justify-content: space-between;
   background-color: transparent;
-  border-radius: 0;
+  border-radius: 5px;
   overflow: hidden;
   input {
     width: 51px;
@@ -1306,6 +1308,8 @@
     height: 100%;
     position: relative;
     align-items: stretch;
+    border-radius: 5px;
+    overflow: hidden;
   }
 
   .card-product-wrapper {
@@ -1572,7 +1576,7 @@
   &.style-5 {
     .list-product-btn {
       .box-icon {
-        border-radius: 0;
+        border-radius: 5px;
         &:first-child {
           border-top-left-radius: 3px;
           border-bottom-left-radius: 3px;
@@ -2193,7 +2197,7 @@
     width: 32px;
     height: 32px;
     min-width: 32px;
-    border-radius: 0;
+    border-radius: 5px;
     box-shadow: 0 8px 24px #959da533;
     background-color: rgb(242, 242, 242);
     position: relative;

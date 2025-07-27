@@ -215,7 +215,7 @@ input[type="color"] {
     box-shadow: none;
     font-size: 14px;
     line-height: 24px;
-    border-radius: 0;
+    border-radius: 5px;
     padding: 12px 18px;
     width: 100%;
     background: var(--white);
@@ -965,19 +965,19 @@ label {
     border-radius: 0px !important;
 }
 .radius-3 {
-    border-radius: 0 !important;
+    border-radius: 5px !important;
 }
 .radius-5 {
-    border-radius: 0 !important;
+    border-radius: 5px !important;
 }
 .radius-10 {
-    border-radius: 0px !important;
+    border-radius: 5px !important;
 }
 .radius-20 {
-    border-radius: 0px !important;
+    border-radius: 5px !important;
 }
 .radius-60 {
-    border-radius: 0px !important;
+    border-radius: 5px !important;
 }
 .rounded-full {
     border-radius: 999px !important;

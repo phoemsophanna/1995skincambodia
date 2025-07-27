@@ -64,13 +64,13 @@ export const ProductCard = ({ product }) => {
 								</div>
 							</div>
 						)}
-						{product.sizes && (
+						{product.sizes?.length > 0 ? (
 							<div className="size-list">
 								{product.sizes.map((size) => (
 									<span key={size}>{size}</span>
 								))}
 							</div>
-						)}
+						) : null}
 					</>
 				)}
 			</div>
@@ -79,7 +79,8 @@ export const ProductCard = ({ product }) => {
 					{product.title}
 				</Link>
 				<p className="desc">{product?.desc}</p>
-				<p className="shade_count">{product?.shades} Shades</p>
+				{product?.shades?.length > 0 ? <p className="shade_count">{product?.shades} Shades</p> : null }
+				
 				{selectedCurrency?.value == "kh" ? (
 					product?.discount ? (
 						<div style={{ display: "flex" }}>

@@ -6,6 +6,8 @@ import CartLength from "../common/CartLength";
 import WishlistLength from "../common/WishlistLength";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { useContextElement } from "@/context/Context";
+import { api } from "@/utlis/config";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Header2({
@@ -15,6 +17,7 @@ export default function Header2({
   isArrow = true,
   Linkfs = "",
 }) {
+  const { user } = useContextElement();
   return (
     <header
       id="header"
@@ -24,6 +27,7 @@ export default function Header2({
         <div className="row wrapper-header align-items-center">
           <div className="col-md-4 col-3 tf-lg-hidden">
             <a
+              className="bugger-mobile-btn"
               href="#mobileMenu"
               data-bs-toggle="offcanvas"
               aria-controls="offcanvasLeft"
@@ -48,8 +52,8 @@ export default function Header2({
                 alt="logo"
                 className="logo"
                 src="/images/logo/logo.svg"
-                width="136"
-                height="21"
+                width="80"
+                height="80"
               />
             </Link>
           </div>
@@ -63,7 +67,7 @@ export default function Header2({
 									</Link>
 								</li>
                 <li className="menu-item">
-									<Link href="/shop" className="item-link">
+									<Link href="/shop?filter_by=shop-all" className="item-link">
 										PRODUCTS
 									</Link>
 								</li>
@@ -102,15 +106,23 @@ export default function Header2({
                   <i className="icon icon-search" />
                 </a>
               </li>
-              <li className="nav-account">
-                <a
-                  href="#login"
-                  data-bs-toggle="modal"
-                  className="nav-icon-item"
-                >
-                  <i className="icon icon-account" />
-                </a>
-              </li>
+              {user ? (
+								<li className="nav-account">
+									<Link href="/my-account" className="nav-icon-item">
+										{user?.image ? (
+											<img src={`${api.RESOURCE}${user?.image}`} alt="" style={{width: '26px', height: '26px', objectFit: 'cover', borderRadius: '50%'}} />
+										) : (
+											<i className="icon icon-account" style={{ background: "#ebebeb", padding: "5px", borderRadius: "50%" }} />
+										)}
+									</Link>
+								</li>
+							) : (
+								<li className="nav-account">
+									<a href="#login" data-bs-toggle="modal" className="nav-icon-item">
+										<i className="icon icon-account" />
+									</a>
+								</li>
+							)}
               <li className="nav-wishlist">
                 <Link href={`/wishlist`} className="nav-icon-item">
                   <i className="icon icon-heart" />
@@ -125,7 +137,7 @@ export default function Header2({
                   data-bs-toggle="modal"
                   className="nav-icon-item"
                 >
-                  <i className="icon icon-bag" />
+                  <img src="/images/online-shopping.png" width={20} style={{width: "20px", maxWidth: 'none'}} />
                   <span className={`count-box ${bgColor} ${textClass}`}>
                     <CartLength />
                   </span>

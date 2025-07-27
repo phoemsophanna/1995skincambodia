@@ -311,7 +311,7 @@ input[type=color] {
   box-shadow: none;
   font-size: 14px;
   line-height: 24px;
-  border-radius: 0;
+  border-radius: 5px;
   padding: 12px 18px;
   width: 100%;
   background: var(--white);
@@ -1272,23 +1272,23 @@ label {
 }
 
 .radius-3 {
-  border-radius: 0 !important;
+  border-radius: 5px !important;
 }
 
 .radius-5 {
-  border-radius: 0 !important;
+  border-radius: 5px !important;
 }
 
 .radius-10 {
-  border-radius: 0px !important;
+  border-radius: 5px !important;
 }
 
 .radius-20 {
-  border-radius: 0px !important;
+  border-radius: 5px !important;
 }
 
 .radius-60 {
-  border-radius: 0px !important;
+  border-radius: 5px !important;
 }
 
 .rounded-full {
@@ -2153,7 +2153,7 @@ label {
 }
 
 .logo-header img {
-  width: 110px;
+  width: 56px;
 }
 
 .box-nav-ul .menu-item {
@@ -2447,7 +2447,7 @@ label {
   min-height: 63px;
   border-top: solid 1px rgb(236, 236, 236);
   gap: 28px;
-  max-width: calc(100% - 20px);
+  max-width: 100%;
   display: flex;
   align-items: center;
 }
@@ -2468,7 +2468,7 @@ label {
   gap: 9px;
   background-color: rgb(242, 242, 242);
   color: var(--main);
-  border-radius: 0;
+  border-radius: 6px;
   display: inline-flex;
   align-items: center;
   font-size: 14px;
@@ -4378,6 +4378,7 @@ header.header-bg {
   border: 1px solid transparent;
   background-color: transparent;
   cursor: pointer;
+  border-radius: 5px;
 }
 
 .tf-btn.hover-icon .icon {
@@ -5045,8 +5046,8 @@ header.header-bg {
 }
 
 .tf-dropdown-sort {
-  border-radius: 0;
-  padding: 6px 8px;
+  border-radius: 5px;
+  padding: 4px 8px;
   min-width: 100px;
   border: 1px solid var(--line-2);
   cursor: pointer;
@@ -6365,7 +6366,7 @@ header.header-bg {
 .nav-sw.square {
   width: 30px;
   height: 30px;
-  border-radius: 0;
+  border-radius: 5px;
 }
 
 .nav-sw.round {
@@ -6895,7 +6896,7 @@ header.header-bg {
   padding: 0 50px 40px;
   background-color: var(--white);
   width: 100%;
-  border-radius: 0;
+  border-radius: 5px;
   margin: 0 30px;
   max-height: calc(100vh - 60px);
   border: 0;
@@ -7019,6 +7020,10 @@ header.header-bg {
 
 .tf-product-modal .tf-social-icon .box-icon.social-pinterest {
   background: var(--pinterest-cl);
+}
+
+.tf-product-modal .tf-social-icon .box-icon.social-telegram {
+  background: #00aeff;
 }
 
 .tf-product-modal .form-share {
@@ -7284,6 +7289,7 @@ header.header-bg {
 #quick_add .tf-product-info-item .image img {
   width: 70px;
   height: 98px;
+  border-radius: 5px;
 }
 
 #quick_add .tf-product-info-item .content {
@@ -7602,7 +7608,7 @@ header.header-bg {
 }
 
 .modal-shopping-cart .modal-content {
-  max-width: 477px !important;
+  max-width: 560px !important;
   cursor: default !important;
 }
 
@@ -8575,6 +8581,10 @@ header.header-bg {
   color: var(--white);
 }
 
+.tf-social-icon .social-telegram:hover {
+  background: #00aeff;
+}
+
 .tf-social-icon.style-white li a {
   border-color: var(--white);
   color: var(--white);
@@ -8666,7 +8676,7 @@ header.header-bg {
 .tf-icon-box.style-border-line {
   border: 1px solid #ececec;
   padding: 26px 20px;
-  border-radius: 10px;
+  border-radius: 5px;
 }
 
 .tf-icon-box.style-border-line .icon i {
@@ -9312,7 +9322,7 @@ header.header-bg {
   padding: 0 14px;
   line-height: 27px;
   font-size: 13px;
-  border-radius: 0;
+  border-radius: 5px;
   background-color: #f9f9f9;
   letter-spacing: 0.18em;
   -webkit-transition: all 0.3s ease;
@@ -9689,7 +9699,7 @@ header.header-bg {
 }
 
 .tf-product-media-thumbs .swiper-slide .item img {
-  border-radius: 0px;
+  border-radius: 5px;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -9703,6 +9713,7 @@ header.header-bg {
   left: 0;
   bottom: 0;
   border: 2px solid transparent;
+  border-radius: 5px;
   -webkit-transition: all 0.3s ease;
   -moz-transition: all 0.3s ease;
   -ms-transition: all 0.3s ease;
@@ -9806,7 +9817,7 @@ header.header-bg {
 .tf-product-media-main4,
 .tf-product-media-main {
   width: 100%;
-  border-radius: 0;
+  border-radius: 5px;
 }
 
 .tf-product-media-main1 .item,
@@ -10245,7 +10256,7 @@ header.header-bg {
 }
 
 .variant-picker-item .variant-picker-values label .btn-checkbox.square {
-  border-radius: 0;
+  border-radius: 5px;
 }
 
 .variant-picker-item .variant-picker-values label.style-text {
@@ -10684,7 +10695,7 @@ header.header-bg {
   top: 0;
   left: 0;
   bottom: 0;
-  background-color: var(--primary);
+  background-color: var(--main);
   border-radius: 3px;
 }
 
@@ -10695,8 +10706,8 @@ header.header-bg {
   transform: translateY(-50%);
   width: 36px;
   height: 26px;
-  color: var(--primary);
-  border: 1px solid var(--primary);
+  color: var(--main);
+  border: 1px solid var(--main);
   border-radius: 2.5px;
   background-color: var(--white);
   display: flex;
@@ -10884,7 +10895,8 @@ header.header-bg {
   width: 49px;
   height: 49px;
   flex-shrink: 0;
-  border-radius: 0;
+  border-radius: 5px;
+  margin-right: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -10939,7 +10951,7 @@ header.header-bg {
   display: flex;
   justify-content: space-between;
   background-color: transparent;
-  border-radius: 0;
+  border-radius: 5px;
   overflow: hidden;
 }
 
@@ -11128,6 +11140,8 @@ header.header-bg {
   height: 100%;
   position: relative;
   align-items: stretch;
+  border-radius: 5px;
+  overflow: hidden;
 }
 
 .card-product .card-product-wrapper {
@@ -11414,7 +11428,7 @@ header.header-bg {
 }
 
 .card-product.style-5 .list-product-btn .box-icon {
-  border-radius: 0;
+  border-radius: 5px;
 }
 
 .card-product.style-5 .list-product-btn .box-icon:first-child {
@@ -12127,7 +12141,7 @@ header.header-bg {
   width: 32px;
   height: 32px;
   min-width: 32px;
-  border-radius: 0;
+  border-radius: 5px;
   box-shadow: 0 8px 24px rgba(149, 157, 165, 0.2);
   background-color: rgb(242, 242, 242);
   position: relative;
@@ -13246,7 +13260,6 @@ blockquote .text {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  border-bottom: 1px solid rgb(201, 201, 201);
 }
 
 .tf-page-title .heading {
@@ -14307,6 +14320,7 @@ blockquote .text {
   line-height: 30px;
   color: var(--main);
   padding: 14px 20px;
+  border-radius: 5px;
   cursor: pointer;
   position: relative;
   -webkit-transition: all 0.3s ease;
@@ -17110,7 +17124,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
   justify-content: center;
   background-color: var(--main);
   color: var(--white);
-  border-radius: 0;
+  border-radius: 5px;
   padding: 0 35px;
   font-size: 20px;
   line-height: 36px;
@@ -17930,6 +17944,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 .form-checkout .tf-select {
   height: 50px;
   color: var(--main);
+  border-radius: 5px;
 }
 
 .form-checkout .select-custom::after {
@@ -17973,7 +17988,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
   width: 64px;
   height: 64px;
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 5px;
   position: relative;
 }
 
@@ -18075,7 +18090,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 }
 
 .widget-wrap-checkout .wd-check-payment .box-checkbox input {
-  border-radius: 0;
+  border-radius: 5px;
   width: 18px;
   height: 18px;
 }
@@ -18150,7 +18165,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
   width: 100%;
   border: 1px solid var(--line);
   padding: 15px 20px;
-  border-radius: 0;
+  border-radius: 5px;
   font-size: 16px;
   font-weight: 500;
   line-height: 20px;
@@ -18195,6 +18210,8 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 .account-order table {
   width: 100%;
   min-width: 700px;
+  border-radius: 5px;
+  overflow: hidden;
 }
 
 .account-order table thead,
@@ -19002,7 +19019,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     line-height: 24px;
   }
   .logo-header img {
-    width: 136px;
+    width: 80px;
   }
   .canvas-mb {
     width: 100% !important;
@@ -20545,7 +20562,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     border-color: var(--main);
   }
   .tf-dropdown-sort {
-    padding: 10px 18px;
+    padding: 4px 18px;
     min-width: 190px;
   }
   .tf-row-flex .tf-shop-sidebar {
@@ -22559,7 +22576,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     animation: slide-har 15s linear infinite !important;
   }
   .tf-slideshow .wrap-slider {
-    height: 450px;
+    height: auto;
   }
   .tf-slideshow .banner-wrapper {
     height: 500px;
@@ -22571,8 +22588,17 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     height: 350px;
   }
   .slider-home-2 .wrap-slider {
-    height: 300px;
     margin-right: -80px;
+  }
+  .slider-home-2 .wrap-slider .fade-item.fade-item-1 {
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+  .slider-home-2 .wrap-slider .tf-btn.btn-xl {
+    font-size: 14px;
+    line-height: 1;
+    padding: 10px 10px;
   }
   .slider-home-4 .wrap-slider {
     height: 250px;
@@ -24294,7 +24320,7 @@ html[dir=rtl] .swiper-wrapper {
 .radio-input-payment-method label {
   --border-color: #0000003b;
   border: 1px solid var(--border-color);
-  border-radius: 0;
+  border-radius: 5px;
   min-width: 5rem;
   width: 100%;
   margin-top: 0.5rem;
@@ -24435,6 +24461,69 @@ html[dir=rtl] .swiper-wrapper {
 .popup-cart-product-set .product-set-qty {
   margin-left: auto;
   margin-right: 0;
+}
+
+.bugger-mobile-btn {
+  border: 1px solid rgba(0, 0, 0, 0.6705882353);
+  border-radius: 5px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-languages.grid-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tf-languages.grid-btn .btn-flag {
+  background: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: solid 1px rgb(242, 242, 242);
+  background-color: rgb(242, 242, 242);
+  color: var(--main);
+  padding: 8px 16px;
+}
+
+.tf-languages.grid-btn .btn-flag img {
+  margin-right: 8px;
+  width: 25px;
+  border-radius: 2px;
+}
+
+.tf-languages .btn-flag {
+  background: none;
+  border: none;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 50%;
+  margin-left: 10px;
+  border: 1px solid transparent;
+}
+
+.tf-languages .btn-flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tf-languages .btn-flag.active, .tf-languages .btn-flag:hover {
+  border-color: rgba(0, 0, 0, 0.5568627451);
+}
+
+.modal-shopping-cart.fullRight .modal-dialog .modal-content {
+  right: 16px;
+  top: 16px;
+  bottom: 16px;
+  border-radius: 16px;
 }
 
 /*# sourceMappingURL=main.css.map */

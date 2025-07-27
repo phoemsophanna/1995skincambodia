@@ -5,8 +5,12 @@ import { useEffect, useState } from "react";
 import Pagination from "../common/Pagination";
 import Sorting from "./Sorting";
 import { products1 } from "@/data/products";
+import { Swiper, SwiperSlide } from "swiper/react";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+const LangText = dynamic(() => import("@/util/LangText"), {ssr: false});
 
-export default function ShopFullwidth({ defaultProducts = products1, categories, subcategories, productTypes, setProductTypes }) {
+export default function ShopFullwidth({ defaultProducts = products1, categories, subcategories, productTypes, setProductTypes, selectedCategories, searchBy }) {
 	const [gridItems, setGridItems] = useState(4);
 	const [products, setProducts] = useState([]);
 	const [finalSorted, setFinalSorted] = useState([]);
@@ -18,15 +22,9 @@ export default function ShopFullwidth({ defaultProducts = products1, categories,
 	return (
 		<>
 			<section className="flat-spacing-2">
-				<div className="container-full">
+				<div className="container">
 					<div className="tf-shop-control grid-3 align-items-center">
-						<div className="tf-control-filter">
-							<a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft" className="tf-btn-filter">
-								<span className="icon icon-filter" />
-								<span className="text">Filter</span>
-							</a>
-						</div>
-						<ul className="tf-control-layout d-flex justify-content-center">
+						<ul className="tf-control-layout d-flex justify-content-start">
 							{layouts.map((layout, index) => (
 								<li
 									key={index}
@@ -39,6 +37,46 @@ export default function ShopFullwidth({ defaultProducts = products1, categories,
 								</li>
 							))}
 						</ul>
+						{/* <div className="tf-control-filter">
+							<a href="#filterShop" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft" className="tf-btn-filter">
+								<span className="icon icon-filter" />
+								<span className="text">Filter</span>
+							</a>
+						</div> */}
+
+						<div className="d-flex justify-content-center">
+							<Swiper
+								slidesPerView="auto"
+								spaceBetween={10}
+								className="swiper tf-sw-collection sw-auto wow fadeInUp row align-items-center justify-content-center"
+							>
+								<SwiperSlide className="swiper-slide">
+									<Link
+										href={`/shop?filter_by=shop-all`}
+										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "shop-all" ? " active" : ""}`}
+									>
+										<LangText text="SHOW ALL" />
+									</Link>
+								</SwiperSlide>
+								<SwiperSlide className="swiper-slide">
+									<Link
+										href={`/shop?filter_by=bestseller`}
+										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "bestseller" ? " active" : ""}`}
+									>
+										<LangText text="BESTSELLER" />
+									</Link>
+								</SwiperSlide>
+								<SwiperSlide className="swiper-slide">
+									<Link
+										href={`/shop?filter_by=accessories`}
+										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "accessories" ? " active" : ""}`}
+									>
+										ACCESSORIES
+									</Link>
+								</SwiperSlide>
+							</Swiper>
+						</div>
+
 						<div className="tf-control-sorting d-flex justify-content-end">
 							<div className="tf-dropdown-sort" data-bs-toggle="dropdown">
 								<Sorting setFinalSorted={setFinalSorted} products={products} />

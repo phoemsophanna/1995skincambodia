@@ -12,46 +12,22 @@ export default function ToolbarBottom() {
 	return (
 		<div className="tf-toolbar-bottom type-1150">
 			<div className="toolbar-item">
+				<Link href="/">
+					<div className="toolbar-icon">
+						<i className="icon-home" />
+					</div>
+					<div className="toolbar-label">Home</div>
+				</Link>
+			</div>
+			<div className="toolbar-item">
 				<Link href="/shop?filter_by=shop-all">
 					<div className="toolbar-icon">
 						<i className="icon-shop" />
 					</div>
-					<div className="toolbar-label"><LangText text="Shop" /></div>
+					<div className="toolbar-label">Product</div>
 				</Link>
-			</div>
-			<div className="toolbar-item">
-				<a href="#canvasSearch" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft">
-					<div className="toolbar-icon">
-						<i className="icon-search" />
-					</div>
-					<div className="toolbar-label"><LangText text="Search" /></div>
-				</a>
-			</div>
-			
-			<div className="toolbar-item">
-				<a href="#shoppingCart" data-bs-toggle="modal">
-					<div className="toolbar-icon">
-						<i className="icon-bag" />
-						<div className="toolbar-count">
-							<CartLength />
-						</div>
-					</div>
-					<div className="toolbar-label"><LangText text="Cart" /></div>
-				</a>
 			</div>
 
-			<div className="toolbar-item">
-				<Link href={`/wishlist`}>
-					<div className="toolbar-icon">
-						<i className="icon-heart" />
-						<div className="toolbar-count">
-							<WishlistLength />
-						</div>
-					</div>
-					<div className="toolbar-label"><LangText text="Wishlist" /></div>
-				</Link>
-			</div>
-			
 			{user ? (
 				<div className="toolbar-item">
 					<Link href={`my-account`}>
@@ -71,6 +47,33 @@ export default function ToolbarBottom() {
 					</a>
 				</div>
 			)}
+			
+			
+
+			<div className="toolbar-item">
+				<Link href={`/wishlist`}>
+					<div className="toolbar-icon">
+						<i className="icon-heart" />
+						<div className="toolbar-count">
+							<WishlistLength />
+						</div>
+					</div>
+					<div className="toolbar-label"><LangText text="Wishlist" /></div>
+				</Link>
+			</div>
+			
+			<div className="toolbar-item">
+				<a href="#shoppingCart" data-bs-toggle="modal">
+					<div className="toolbar-icon">
+						<img src="/images/online-shopping.png" width={20} style={{width: "20px", maxWidth: 'none'}} />
+						<div className="toolbar-count">
+							<CartLength />
+						</div>
+					</div>
+					<div className="toolbar-label"><LangText text="Cart" /></div>
+				</a>
+			</div>
+			
 		</div>
 	);
 }
