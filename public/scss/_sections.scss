@@ -1666,6 +1666,11 @@
 .tf-timeline-image {
   max-width: 490px;
 }
+.tf-timeline-image {
+  img {
+    border-radius: 8px;
+  }
+}
 .tf-timeline-content {
   background-color: var(--white);
   text-align: center;

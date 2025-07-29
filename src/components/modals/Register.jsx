@@ -33,7 +33,7 @@ export default function Register() {
 		},
 		validationSchema: Yup.object().shape({
 			fullName: Yup.string().required("Please enter full name!"),
-			userLogin: Yup.string().required("Please enter your phone or email!"),
+			userLogin: Yup.string().required("Please enter your phone number!"),
 			// userPass: Yup.string().required("Please enter your password!"),
 		}),
 		onSubmit: async (values, { resetForm }) => {

@@ -82,6 +82,7 @@
     }
     .social-line {
         border: 1px solid var(--main);
+        border-radius: 50%;
         &.social-facebook {
             &:hover {
                 background: transparent;

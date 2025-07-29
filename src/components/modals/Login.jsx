@@ -32,7 +32,7 @@ export default function Login() {
 			// userPass: "",
 		},
 		validationSchema: Yup.object().shape({
-			userLogin: Yup.string().required("Please enter your phone or email!"),
+			userLogin: Yup.string().required("Please enter your phone number!"),
 			// userPass: Yup.string().required("Please enter your password!"),
 		}),
 		onSubmit: async (values) => {
@@ -151,10 +151,9 @@ export default function Login() {
 									onChange={loginForm.handleChange}
 									onBlur={loginForm.handleBlur}
 									value={loginForm.values.userLogin}
-									autoComplete="abc@xyz.com"
 								/>
 								<label className="tf-field-label" htmlFor="">
-									<LangText text="Email / Phone Number *" />
+									<LangText text="Phone Number *" />
 								</label>
 							</div>
 							{loginForm.errors.userLogin && loginForm.touched.userLogin ? <span className="error-input">{loginForm.errors.userLogin}</span> : null}

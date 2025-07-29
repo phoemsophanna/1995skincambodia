@@ -16,8 +16,8 @@ export default function BannerCountdown() {
       />
       <div className="box-content">
         <div className="container wow fadeInUp" data-wow-delay="0s">
-          <h2 className="heading">Last Chance Offers</h2>
-          <p>Get Them Before They're Gone</p>
+          <h2 className="heading">GET 30% OFF</h2>
+          <p>Sun Essence</p>
           <div className="tf-countdown">
             {/* style-rectangle */}
             {/* <div className="js-countdown">
@@ -25,10 +25,10 @@ export default function BannerCountdown() {
             </div> */}
           </div>
           <Link
-            href={`/shop-default`}
+            href={`/shop/35`}
             className="tf-btn btn-fill btn-md animate-hover-btn radius-3"
           >
-            Shop now - $129
+            Shop Now
           </Link>
         </div>
       </div>
