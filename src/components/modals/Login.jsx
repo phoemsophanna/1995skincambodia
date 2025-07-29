@@ -29,11 +29,11 @@ export default function Login() {
 
 		initialValues: {
 			userLogin: "",
-			userPass: "",
+			// userPass: "",
 		},
 		validationSchema: Yup.object().shape({
 			userLogin: Yup.string().required("Please enter your phone or email!"),
-			userPass: Yup.string().required("Please enter your password!"),
+			// userPass: Yup.string().required("Please enter your password!"),
 		}),
 		onSubmit: async (values) => {
 			setLoading(true);
@@ -158,7 +158,7 @@ export default function Login() {
 								</label>
 							</div>
 							{loginForm.errors.userLogin && loginForm.touched.userLogin ? <span className="error-input">{loginForm.errors.userLogin}</span> : null}
-							<div className="tf-field style-1">
+							{/* <div className="tf-field style-1">
 								<input
 									className="tf-field-input tf-input"
 									placeholder=" "
@@ -173,7 +173,7 @@ export default function Login() {
 									<LangText text="Password *" />
 								</label>
 							</div>
-							{loginForm.errors.userPass && loginForm.touched.userPass ? <span className="error-input">{loginForm.errors.userPass}</span> : null}
+							{loginForm.errors.userPass && loginForm.touched.userPass ? <span className="error-input">{loginForm.errors.userPass}</span> : null} */}
 							{/* <div>
 								<a href="#forgotPassword" data-bs-toggle="modal" className="btn-link link">
 									<LangText text="Forgot your password?" />
@@ -196,7 +196,7 @@ export default function Login() {
 										</button>
 									)}
 								</div>
-								<div className="w-100">
+								{/* <div className="w-100">
 									<button
 										type="button"
 										className="tf-btn btn-fill animate-hover-btn w-100 justify-content-center"
@@ -208,7 +208,7 @@ export default function Login() {
 											<LangText text="Log in with Google" />
 										</span>
 									</button>
-								</div>
+								</div> */}
 							</div>
 							<div className="w-100">
 								<a href="#register" data-bs-toggle="modal" className="btn-link fw-6 w-100 link">

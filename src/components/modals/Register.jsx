@@ -29,13 +29,12 @@ export default function Register() {
 			fullName: "",
 			firstName: "",
 			lastName: "",
-			userLogin: "",
-			userPass: "",
+			userLogin: ""
 		},
 		validationSchema: Yup.object().shape({
 			fullName: Yup.string().required("Please enter full name!"),
 			userLogin: Yup.string().required("Please enter your phone or email!"),
-			userPass: Yup.string().required("Please enter your password!"),
+			// userPass: Yup.string().required("Please enter your password!"),
 		}),
 		onSubmit: async (values, { resetForm }) => {
 			const name = values.fullName.split(" ");
@@ -55,6 +54,7 @@ export default function Register() {
 				.then((res) => {
 					if (res.data.status === 200) {
 						toast.success("Your account register successfully!");
+						dispatch(setToken(res.data.token));
 						closeModal("register");
 						resetForm();
 						if (afterLoginRegister) {
@@ -174,13 +174,13 @@ export default function Register() {
 									value={registerForm.values.userLogin}
 								/>
 								<label className="tf-field-label" htmlFor="">
-									<LangText text="Email / Phone Number *" />
+									<LangText text="Phone Number *" />
 								</label>
 							</div>
 							{registerForm.errors.userLogin && registerForm.touched.userLogin ? (
 								<span className="error-input">{registerForm.errors.userLogin}</span>
 							) : null}
-							<div className="tf-field style-1">
+							{/* <div className="tf-field style-1">
 								<input
 									className="tf-field-input tf-input"
 									placeholder=" "
@@ -197,7 +197,7 @@ export default function Register() {
 							</div>
 							{registerForm.errors.userPass && registerForm.touched.userPass ? (
 								<span className="error-input">{registerForm.errors.userPass}</span>
-							) : null}
+							) : null} */}
 							<div className="bottom">
 								<div className="w-100">
 									{isLoading ? (
@@ -215,7 +215,7 @@ export default function Register() {
 										</button>
 									)}
 								</div>
-								<div className="w-100">
+								{/* <div className="w-100">
 									<button
 										type="button"
 										className="tf-btn btn-fill animate-hover-btn w-100 justify-content-center"
@@ -227,7 +227,7 @@ export default function Register() {
 											<LangText text="Register with Google" />
 										</span>
 									</button>
-								</div>
+								</div> */}
 							</div>
 							<div className="w-100">
 								<a href="#login" data-bs-toggle="modal" className="btn-link fw-6 w-100 link">
