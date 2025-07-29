@@ -11,7 +11,7 @@ export default function ProductGrid({
   return (
     <>
       {gridItems == 1 ? (
-        <div className="grid-layout container" data-grid="grid-list">
+        <div className="grid-layout" data-grid="grid-list">
           {/* card product 1 */}
           {allproducts.map((elm, i) => (
             <Productcard23 product={elm} key={i} />
@@ -20,8 +20,7 @@ export default function ProductGrid({
         </div>
       ) : (
         <div
-          className="grid-layout container wrapper-shop"
-          style={{gap: "30px"}}
+          className="grid-layout wrapper-shop"
           data-grid={`grid-${gridItems}`}
         >
           {/* card product 1 */}

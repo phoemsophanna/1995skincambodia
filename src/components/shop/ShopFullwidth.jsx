@@ -23,6 +23,38 @@ export default function ShopFullwidth({ defaultProducts = products1, categories,
 		<>
 			<section className="flat-spacing-2">
 				<div className="container">
+					<div className="d-md-none d-flex justify-content-center">
+						<Swiper
+							slidesPerView="auto"
+							spaceBetween={10}
+							className="swiper tf-sw-collection sw-auto wow fadeInUp mb-3 mt-0"
+						>
+							<SwiperSlide className="swiper-slide">
+								<Link
+									href={`/shop?filter_by=shop-all`}
+									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "shop-all" ? " active" : ""}`}
+								>
+									<LangText text="SHOW ALL" />
+								</Link>
+							</SwiperSlide>
+							<SwiperSlide className="swiper-slide">
+								<Link
+									href={`/shop?filter_by=bestseller`}
+									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "bestseller" ? " active" : ""}`}
+								>
+									<LangText text="BESTSELLER" />
+								</Link>
+							</SwiperSlide>
+							<SwiperSlide className="swiper-slide">
+								<Link
+									href={`/shop?filter_by=accessories`}
+									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "accessories" ? " active" : ""}`}
+								>
+									ACCESSORIES
+								</Link>
+							</SwiperSlide>
+						</Swiper>
+					</div>
 					<div className="tf-shop-control grid-3 align-items-center">
 						<ul className="tf-control-layout d-flex justify-content-start">
 							{layouts.map((layout, index) => (
@@ -43,12 +75,12 @@ export default function ShopFullwidth({ defaultProducts = products1, categories,
 								<span className="text">Filter</span>
 							</a>
 						</div> */}
-
-						<div className="d-flex justify-content-center">
+						<div className="d-md-none"></div>
+						<div className="d-md-flex d-none justify-content-center">
 							<Swiper
 								slidesPerView="auto"
 								spaceBetween={10}
-								className="swiper tf-sw-collection sw-auto wow fadeInUp row align-items-center justify-content-center"
+								className="swiper tf-sw-collection sw-auto wow fadeInUp"
 							>
 								<SwiperSlide className="swiper-slide">
 									<Link
@@ -84,7 +116,7 @@ export default function ShopFullwidth({ defaultProducts = products1, categories,
 						</div>
 					</div>
 				</div>
-				<div className="wrapper-control-shop">
+				<div className="wrapper-control-shop container">
 					<ProductGrid allproducts={finalSorted} gridItems={gridItems} />
 					{/* pagination */}{" "}
 					{/* {finalSorted.length ? (

@@ -142,7 +142,7 @@ const ShopList = () => {
 	return (
 		<Layout>
 			<div className="tf-page-title">
-				<div className="container-full">
+				<div className="container">
 					<div className="heading text-center">{selectedCategory ? currentCategory?.title?.toUpperCase() : "SHOP ALL"}</div>
 					<p className="text-center text-2 text_black-2 mt_5">
 						Shop through our latest selection of Fashion
