@@ -2,8 +2,8 @@ import ShopList from "@/components/shop/ShopList";
 import { Suspense } from "react";
 
 export const metadata = {
-	title: "Shop | AMORE Beauty",
-	description: "AMORE Beauty",
+	title: "SHOP | HAILEY CAMBODIA",
+	description: "HAILEY CAMBODIA",
 };
 
 function SearchBarFallback() {

@@ -1,6 +1,7 @@
 import Layout from "@/components/layout/Layout";
 import Checkout from "@/components/othersPages/Checkout";
 import LangText from "@/util/LangText";
+import { api } from "@/utlis/config";
 import React from "react";
 
 const CheckoutPage = () => {
@@ -17,3 +18,17 @@ const CheckoutPage = () => {
 };
 
 export default CheckoutPage;
+
+export async function generateMetadata({ params, searchParams }, parent) {
+	return {
+		title: "CHECKOUT | HAILEY CAMBODIA",
+		description: "BEAUTY BEGINS HERE-DISCOVER, CREATES, GLOW",
+		keywords: ["Hailey Cambodia", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
+		siteName: "Hailey Cambodia",
+		url: api.APP_URL,
+		authors: [{ name: "Camgotech", url: "https://camgotech.com" }],
+		openGraph: {
+			images: ['images/logo/logo.png'],
+		},
+	};
+}

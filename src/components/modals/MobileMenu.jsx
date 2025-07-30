@@ -222,10 +222,10 @@ export default function MobileMenu() {
 							</a>
 						</div>
 						<div className="tf-languages">
-							<button type="button" className="btn-flag">
+							<button type="button" className="btn-flag  ms-0">
 								<img src="/images/country/kh.svg" alt="" />
 							</button>
-							<button type="button" className="btn-flag ms-0">
+							<button type="button" className="btn-flag">
 								<img src="/images/country/us.svg" alt="" />
 							</button>
 						</div>

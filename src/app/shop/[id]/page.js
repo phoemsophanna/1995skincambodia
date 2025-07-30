@@ -22,8 +22,8 @@ export async function generateMetadata({ params, searchParams }, parent) {
 	return {
 		title: product?.data?.title,
 		description: `Price: $${product?.data?.price}${categoriesTitle.length > 0 ? ` | ${categoriesTitle.join(", ")}` : ""}`,
-		keywords: ["Amore Beauty", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
-		siteName: "Amore Beauty",
+		keywords: ["Hailey Cambodia", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
+		siteName: "Hailey Cambodia",
 		url: api.APP_URL,
 		authors: [{ name: "Camgotech", url: "https://camgotech.com" }],
 		openGraph: {
