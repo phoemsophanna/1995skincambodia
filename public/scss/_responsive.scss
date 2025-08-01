@@ -2179,8 +2179,8 @@
       padding: 40px 30px;
     }
     .card-product-info {
-      padding-top: 20px;
-      gap: 12px;
+      padding-top: 14px;
+      gap: 5px;
       .price-primary {
         font-size: 20px;
         line-height: 20px;
@@ -2431,7 +2431,7 @@
     }
   }
   .tf-dropdown-sort {
-    padding: 4px 18px;
+    padding: 8px 18px;
     min-width: 190px;
   }
   // shop
@@ -5096,17 +5096,28 @@
     }
   }
   .tf-hero-image-liquid {
-    height: 350px;
+    height: auto;
     .box-content {
-      text-align: center;
+      // text-align: center;
       .heading {
-        font-size: 24px;
-        line-height: 28.8px;
+        font-size: 18px;
+        line-height: 1;
+      }
+      p {
+        margin: 0;
+        margin-top: 5px;
+      }
+      .tf-btn {
+        margin-top: 10px;
+        font-size: 12px;
+        line-height: 1;
+        min-height: auto;
+        padding: 10px 15px;
       }
     }
     .tf-countdown {
       .countdown__timer {
-        justify-content: center;
+        // justify-content: center;
         gap: 10px;
       }
       .countdown__item {

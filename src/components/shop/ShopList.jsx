@@ -141,11 +141,11 @@ const ShopList = () => {
 
 	return (
 		<Layout>
-			<div className="tf-page-title">
+			<div className="tf-page-title" style={{backgroundImage: "url('/images/banner-product-list.jpg')"}}>
 				<div className="container">
-					<div className="heading text-center">{selectedCategory ? currentCategory?.title?.toUpperCase() : "SHOP ALL"}</div>
+					<div className="heading text-center">{selectedCategory ? currentCategory?.title?.toUpperCase() : "ALL PRODUCTS"}</div>
 					<p className="text-center text-2 text_black-2 mt_5">
-						Shop through our latest selection of Fashion
+						Shop through our latest selection of our products.
 					</p>
 				</div>
 			</div>

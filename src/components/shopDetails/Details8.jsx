@@ -9,6 +9,7 @@ import { formatCurrency } from "@/utlis/numberFormat";
 import { api } from "@/utlis/config";
 import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
+import Tab2 from "./Tab2";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Details8({ product }) {
@@ -221,14 +222,16 @@ export default function Details8({ product }) {
 											<div className="price-on-sale">${product.price.toFixed(2)}</div>
 										)}
 									</div>
-									<p className="mb-3 product-desc">{product.overview}</p>
-									<div className="tf-product-info-badges">
-										{product?.tags?.split(",").map((tag, index) => (
-											<div className="badges" key={index}>
-												{tag}
-											</div>
-										))}
-									</div>
+									{/* <p className="mb-3 product-desc">{product.overview}</p> */}
+									{product?.tags ? (
+										<div className="tf-product-info-badges">
+											{product?.tags?.split(",").map((tag, index) => (
+												<div className="badges" key={index}>
+													{tag}
+												</div>
+											))}
+										</div>
+									) : null}
 									<div className="tf-product-info-variant-picker">
 										<div className="variant-picker-item">
 											<div className="variant-picker-label mb-0">
@@ -280,7 +283,7 @@ export default function Details8({ product }) {
 																	style={{
 																		background: `conic-gradient(${color.value} 0deg 360deg)`,
 																		width: "35px",
-																		height: "35px"
+																		height: "35px",
 																	}}
 																/>
 																<span className="variant-detail" onClick={() => (color.selectQty == 0 ? changeProductSetQty(color.id, 1) : null)}>
@@ -336,87 +339,98 @@ export default function Details8({ product }) {
 											</div>
 										) : null}
 									</div>
-									{product?.isSet ? (
-										<div className="tf-product-info-quantity">
-											<div className="quantity-title mb-3">
-												<LangText text="Quantity" />:
-											</div>
-											<div className="wg-quantity" style={{ backgroundColor: "#f1f1f1" }}>
-												<span className="btn-quantity minus-btn"></span>
-												<input min={1} type="text" onChange={(e) => setQuantity(quantity)} name="number" value={quantity} />
-												<span className="btn-quantity plus-btn"></span>
-											</div>
-										</div>
-									) : null}
 									{!product?.isSet ? (
-										<div className="tf-product-info-quantity">
-											<div className="quantity-title mb-3">
-												<LangText text="Quantity" />: {product?.productQty}
+										<div className="row align-items-end">
+											<div className="col-md-6">
+												<div className="tf-product-info-quantity">
+													<div className="quantity-title mb-3">
+														<LangText text="Quantity" />: {product?.productQty}
+													</div>
+													<Quantity setQuantity={setQuantity} bg="#f1f1f1" />
+												</div>
 											</div>
-											<Quantity setQuantity={setQuantity} bg="#f1f1f1" />
-										</div>
-									) : null}
-									{!product?.isSet ? (
-										<div className="tf-product-info-buy-button">
-											<form onSubmit={(e) => e.preventDefault()} className="">
-												<a
-													onClick={() => {
-														if (product?.productQty >= quantity && quantity > 0) {
-															if (product?.customPrices?.length > 0 && currentColor) {
-																addProductToCart(product.id, quantity ? quantity : 1, currentColor);
-															} else if (product?.customPrices?.length == 0) {
-																addProductToCart(product.id, quantity ? quantity : 1, currentColor);
-															} else {
-																toast.error("Please select color!");
+											<div className="col-md-6">
+												<div className="tf-product-info-buy-button">
+													<form onSubmit={(e) => e.preventDefault()} className="">
+														<a
+															onClick={() => {
+																if (product?.productQty >= quantity && quantity > 0) {
+																	if (product?.customPrices?.length > 0 && currentColor) {
+																		addProductToCart(product.id, quantity ? quantity : 1, currentColor);
+																	} else if (product?.customPrices?.length == 0) {
+																		addProductToCart(product.id, quantity ? quantity : 1, currentColor);
+																	} else {
+																		toast.error("Please select color!");
+																	}
+																} else {
+																	toast.error("Stock is not available!");
+																}
+															}}
+															className={
+																product?.productQty >= quantity && quantity > 0
+																	? "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn"
+																	: "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn disabled"
 															}
-														} else {
-															toast.error("Stock is not available!");
-														}
-													}}
-													className={
-														product?.productQty >= quantity && quantity > 0
-															? "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn"
-															: "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn disabled"
-													}
-												>
-													<span>{isAddedToCartProducts(product.id) ? <LangText text="Already Added" /> : <LangText text="Add to cart" />} - </span>
-													{selectedCurrency?.value == "kh" ? (
-														<span className="tf-qty-price">
-															{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
-														</span>
-													) : (
-														<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
-													)}
-												</a>
-											</form>
+														>
+															<span>
+																{isAddedToCartProducts(product.id) ? <LangText text="Already Added" /> : <LangText text="Add to cart" />} -{" "}
+															</span>
+															{selectedCurrency?.value == "kh" ? (
+																<span className="tf-qty-price">
+																	{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
+																</span>
+															) : (
+																<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
+															)}
+														</a>
+													</form>
+												</div>
+											</div>
 										</div>
 									) : (
-										<div className="tf-product-info-buy-button">
-											<form onSubmit={(e) => e.preventDefault()} className="">
-												<a
-													onClick={addProductSetToCart}
-													className={
-														productSets.reduce((prev, cur) => prev + cur.selectQty, 0) > 0 &&
-														productSets.reduce((prev, cur) => prev + cur.selectQty, 0) % product.minSelect == 0
-															? "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn"
-															: "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn disabled"
-													}
-												>
-													<span>
-														<LangText text="Add to cart" /> -{" "}
-													</span>
-													{selectedCurrency?.value == "kh" ? (
-														<span className="tf-qty-price">
-															{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
-														</span>
-													) : (
-														<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
-													)}
-												</a>
-											</form>
+										<div className="row align-items-end">
+											<div className="col-md-6">
+												<div className="tf-product-info-quantity">
+													<div className="quantity-title mb-3">
+														<LangText text="Quantity" />:
+													</div>
+													<div className="wg-quantity" style={{ backgroundColor: "#f1f1f1" }}>
+														<span className="btn-quantity minus-btn"></span>
+														<input min={1} type="text" onChange={(e) => setQuantity(quantity)} name="number" value={quantity} />
+														<span className="btn-quantity plus-btn"></span>
+													</div>
+												</div>
+											</div>
+											<div className="col-md-6">
+												<div className="tf-product-info-buy-button">
+													<form onSubmit={(e) => e.preventDefault()} className="">
+														<a
+															onClick={addProductSetToCart}
+															className={
+																productSets.reduce((prev, cur) => prev + cur.selectQty, 0) > 0 &&
+																productSets.reduce((prev, cur) => prev + cur.selectQty, 0) % product.minSelect == 0
+																	? "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn"
+																	: "tf-btn btn-fill justify-content-center fw-6 fs-16 flex-grow-1 animate-hover-btn disabled"
+															}
+														>
+															<span>
+																<LangText text="Add to cart" /> -{" "}
+															</span>
+															{selectedCurrency?.value == "kh" ? (
+																<span className="tf-qty-price">
+																	{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
+																</span>
+															) : (
+																<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
+															)}
+														</a>
+													</form>
+												</div>
+											</div>
 										</div>
 									)}
 
+									<p className="mb-2">Share product on social:</p>
 									<div className="tf-product-info-buy-button">
 										<a
 											onClick={() => addToWishlist(product.id)}
@@ -443,6 +457,12 @@ export default function Details8({ product }) {
 											<span className="icon icon-delete" />
 										</Link>
 									</div>
+									<Tab2
+										desc={product?.description}
+										howToUse={product?.howToUse}
+										shipping={product?.shipping}
+										termCondition={product?.termCondition}
+									/>
 								</div>
 							</div>
 						</div>

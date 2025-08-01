@@ -600,3 +600,18 @@ html[dir="rtl"] {
 		}
 	}
 }
+
+.tf-sw-categories {
+	.tf-sw-collection {
+		background-color: #f9f9f9;
+		padding: 5px 0px;
+		padding-left: 10px;
+		border-radius: 5px;
+		.swiper-slide {
+			a {
+				border: none;
+				padding: 2px 18px;
+			}
+		}
+	}
+}

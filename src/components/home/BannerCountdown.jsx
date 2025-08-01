@@ -16,7 +16,7 @@ export default function BannerCountdown() {
       />
       <div className="box-content">
         <div className="container wow fadeInUp" data-wow-delay="0s">
-          <h2 className="heading">GET 30% OFF</h2>
+          <h2 className="heading">GET <span>30%</span> OFF</h2>
           <p>Sun Essence</p>
           <div className="tf-countdown">
             {/* style-rectangle */}

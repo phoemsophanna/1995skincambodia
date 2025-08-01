@@ -57,6 +57,9 @@
         .heading{
             font-size: 52px;
             line-height: 62.4px;
+            span {
+                color: var(--primary);
+            }
         }
         p {
             margin-top: 16px;

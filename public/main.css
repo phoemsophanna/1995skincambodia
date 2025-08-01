@@ -2043,7 +2043,7 @@ label {
 }
 
 #header .box-nav-ul .item-link {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -2900,22 +2900,25 @@ header.header-bg {
   transform: translateX(-50%);
 }
 
+.footer .footer-wrap .footer-bottom {
+  background-color: #000;
+}
+
 .footer .footer-wrap .footer-bottom .footer-bottom-wrap {
   padding-top: 21px;
-  border-top: 1px solid rgb(201, 201, 201);
   padding-bottom: 20px;
 }
 
 .footer .footer-wrap .footer-bottom .footer-bottom-wrap .footer-menu_item {
-  color: rgb(84, 84, 84);
+  color: rgb(137, 137, 137);
 }
 
 .footer .footer-wrap .footer-bottom .footer-bottom-wrap .footer-menu_item a {
-  color: rgb(84, 84, 84);
+  color: rgb(137, 137, 137);
 }
 
 .footer .footer-wrap .footer-bottom .footer-bottom-wrap .footer-menu_item a:hover {
-  color: #000;
+  color: #fff;
 }
 
 .footer.has-border-full .footer-body::before {
@@ -5047,7 +5050,7 @@ header.header-bg {
 
 .tf-dropdown-sort {
   border-radius: 5px;
-  padding: 4px 8px;
+  padding: 8px 8px;
   min-width: 100px;
   border: 1px solid var(--line-2);
   cursor: pointer;
@@ -9846,7 +9849,7 @@ header.header-bg {
 }
 
 .tf-product-info-list > div:not(:last-child) {
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .tf-product-info-list h5 {
@@ -11319,8 +11322,9 @@ header.header-bg {
 }
 
 .card-product .card-product-info {
-  padding: 20px;
-  gap: 8px;
+  padding: 20px 0;
+  padding-top: 15px;
+  gap: 5px;
   display: grid;
 }
 
@@ -14176,6 +14180,10 @@ blockquote .text {
 .tf-hero-image-liquid .box-content .heading {
   font-size: 52px;
   line-height: 62.4px;
+}
+
+.tf-hero-image-liquid .box-content .heading span {
+  color: var(--primary);
 }
 
 .tf-hero-image-liquid .box-content p {
@@ -20365,8 +20373,8 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     padding: 40px 30px;
   }
   .card-product .card-product-info {
-    padding-top: 20px;
-    gap: 12px;
+    padding-top: 14px;
+    gap: 5px;
   }
   .card-product .card-product-info .price-primary {
     font-size: 20px;
@@ -20567,7 +20575,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     border-color: var(--main);
   }
   .tf-dropdown-sort {
-    padding: 4px 18px;
+    padding: 8px 18px;
     min-width: 190px;
   }
   .tf-row-flex .tf-shop-sidebar {
@@ -22619,17 +22627,24 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     height: 350px;
   }
   .tf-hero-image-liquid {
-    height: 350px;
-  }
-  .tf-hero-image-liquid .box-content {
-    text-align: center;
+    height: auto;
   }
   .tf-hero-image-liquid .box-content .heading {
-    font-size: 24px;
-    line-height: 28.8px;
+    font-size: 18px;
+    line-height: 1;
+  }
+  .tf-hero-image-liquid .box-content p {
+    margin: 0;
+    margin-top: 5px;
+  }
+  .tf-hero-image-liquid .box-content .tf-btn {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1;
+    min-height: auto;
+    padding: 10px 15px;
   }
   .tf-hero-image-liquid .tf-countdown .countdown__timer {
-    justify-content: center;
     gap: 10px;
   }
   .tf-hero-image-liquid .tf-countdown .countdown__item {
@@ -24529,6 +24544,18 @@ html[dir=rtl] .swiper-wrapper {
   top: 16px;
   bottom: 16px;
   border-radius: 16px;
+}
+
+.tf-sw-categories .tf-sw-collection {
+  background-color: #f9f9f9;
+  padding: 5px 0px;
+  padding-left: 10px;
+  border-radius: 5px;
+}
+
+.tf-sw-categories .tf-sw-collection .swiper-slide a {
+  border: none;
+  padding: 2px 18px;
 }
 
 /*# sourceMappingURL=main.css.map */

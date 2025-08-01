@@ -46,7 +46,7 @@ export default function Header2({
               </svg>
             </a>
           </div>
-          <div className="col-xl-3 col-md-4 col-6">
+          <div className="col-xl-auto col-md-4 col-6">
             <Link href={`/`} className="logo-header">
               <img
                 alt="logo"
@@ -57,7 +57,7 @@ export default function Header2({
               />
             </Link>
           </div>
-          <div className="col-xl-6 tf-md-hidden">
+          <div className="col-xl tf-md-hidden">
             <nav className="box-navigation text-center">
               <ul className="box-nav-ul d-flex align-items-center justify-content-center gap-30">
                 {/* <Nav isArrow={isArrow} Linkfs={Linkfs} /> */}
@@ -94,7 +94,7 @@ export default function Header2({
               </ul>
             </nav>
           </div>
-          <div className="col-xl-3 col-md-4 col-3">
+          <div className="col-xl-auto col-md-4 col-3">
             <ul className="nav-icon d-flex justify-content-end align-items-center gap-20">
               <li className="nav-search">
                 <a

@@ -64,7 +64,7 @@ const ShopDetail = ({ id }) => {
 
 	return product ? (
 		<Layout>
-			<div className="tf-page-title">
+			<div className="tf-page-title" style={{backgroundImage: "url('/images/banner-product-list-2.jpg')"}}>
 				<div className="container-full">
 					<div className="heading text-center">PRODUCT DETAIL</div>
 					<p className="text-center text-2 text_black-2 mt_5">
@@ -73,7 +73,7 @@ const ShopDetail = ({ id }) => {
 				</div>
 			</div>
 			<Details8 product={product} />
-			<Tab2 desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} />
+			{/* <Tab2 desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} /> */}
 			{/* <ShopDetailsTab desc={product?.description} howToUse={product?.howToUse} shipping={product?.shipping} termCondition={product?.termCondition} /> */}
 			{/* <ShopGram parentClass="flat-spacing-1 pt_0" title={<LangText text="Customer Feedback" />} desc="" /> */}
 			<Products products={productRelated} />
