@@ -341,7 +341,7 @@ export default function Details8({ product }) {
 									</div>
 									{!product?.isSet ? (
 										<div className="row align-items-end">
-											<div className="col-md-6">
+											<div className="col-lg-6 mb-3 mb-lg-0">
 												<div className="tf-product-info-quantity">
 													<div className="quantity-title mb-3">
 														<LangText text="Quantity" />: {product?.productQty}
@@ -349,7 +349,7 @@ export default function Details8({ product }) {
 													<Quantity setQuantity={setQuantity} bg="#f1f1f1" />
 												</div>
 											</div>
-											<div className="col-md-6">
+											<div className="col-lg-6">
 												<div className="tf-product-info-buy-button">
 													<form onSubmit={(e) => e.preventDefault()} className="">
 														<a
@@ -389,7 +389,7 @@ export default function Details8({ product }) {
 										</div>
 									) : (
 										<div className="row align-items-end">
-											<div className="col-md-6">
+											<div className="col-lg-6 mb-3 mb-lg-0">
 												<div className="tf-product-info-quantity">
 													<div className="quantity-title mb-3">
 														<LangText text="Quantity" />:
@@ -401,7 +401,7 @@ export default function Details8({ product }) {
 													</div>
 												</div>
 											</div>
-											<div className="col-md-6">
+											<div className="col-lg-6">
 												<div className="tf-product-info-buy-button">
 													<form onSubmit={(e) => e.preventDefault()} className="">
 														<a
