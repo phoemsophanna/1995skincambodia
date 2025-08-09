@@ -3,14 +3,14 @@
 @import "/css/bootstrap.min.css";
 @import "/css/swiper-bundle.min.css";
 @import "/css/animate.css";
-@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap");
 @import url(/css/bootstrap-select.min.css);
 :root {
   --main: #000000;
   --white: #ffffff;
-  --primary: #db1215;
-  --red_1: #db1215;
+  --primary: #ff0004;
+  --red_1: #ff0004;
   --backdrop: rgba(0, 0, 0, 0.5);
   --yellow: #ffb321;
   --main-rgba-1: rgba(0, 0, 0, 0.16);
@@ -219,7 +219,7 @@ html {
 }
 
 body {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
   font-size: 14px;
   line-height: 22px;
   font-weight: 400;
@@ -303,7 +303,7 @@ input[type=url],
 input[type=search],
 input[type=tel],
 input[type=color] {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
   border: 1px solid var(--line);
   outline: 0;
   -webkit-box-shadow: none;
@@ -387,31 +387,31 @@ textarea {
 /* Typography
 -------------------------------------------------------------- */
 .font-young-serif {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-gloock {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-caprasimo {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-poppins {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-libre-baskerville {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-sora {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 .font-readex-pro {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
 }
 
 h1,
@@ -420,7 +420,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+  font-family: "Jost", "Kantumruy Pro", sans-serif;
   text-rendering: optimizeLegibility;
   color: var(--main);
   font-weight: 400;
@@ -7708,6 +7708,7 @@ header.header-bg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 6px;
 }
 
 .modal-shopping-cart .tf-mini-cart-item .tf-mini-cart-info {
@@ -9080,6 +9081,16 @@ header.header-bg {
   line-height: 26.4px;
 }
 
+.collection-item-v4.style-2 .collection-content .heading span {
+  color: var(--primary);
+}
+
+.collection-item-v4.style-2 .collection-content.text-right {
+  left: auto !important;
+  text-align: right;
+  transform: translateY(-50%);
+}
+
 .collection-item-v4.style-3 .collection-content {
   text-align: left;
 }
@@ -9854,7 +9865,7 @@ header.header-bg {
 
 .tf-product-info-list h5 {
   font-size: 18px;
-  letter-spacing: 0.18em;
+  letter-spacing: 1px;
 }
 
 .tf-product-info-list .tf-product-info-price .price-on-sale {
@@ -11340,6 +11351,7 @@ header.header-bg {
   padding-top: 15px;
   gap: 5px;
   display: grid;
+  text-align: center;
 }
 
 .card-product .card-product-info .title {
@@ -11350,7 +11362,7 @@ header.header-bg {
   display: -webkit-box;
   overflow: hidden;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 1px;
 }
 
 .card-product .card-product-info .shade_count {
@@ -11394,6 +11406,12 @@ header.header-bg {
   padding-right: 15px;
   padding-left: 15px;
   padding-bottom: 30px;
+}
+
+.card-product .card-product-info .product-pricing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .card-product .countdown-box {
@@ -24292,7 +24310,7 @@ html[dir=rtl] .swiper-wrapper {
 }
 
 .ceramic-collection {
-  border-radius: 0;
+  border-radius: 20px;
 }
 
 .ceramic-hero .wrap-slider img {

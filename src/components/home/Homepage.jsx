@@ -14,6 +14,7 @@ import Hero2 from "./Hero2";
 import Bestseller from "./Bestseller";
 import BannerCountdown from "./BannerCountdown";
 import Banner from "./Banner";
+import Collections from "./Collections";
 
 const Homepage = () => {
 	const { lang } = useSelector((state) => state.master);
@@ -65,26 +66,28 @@ const Homepage = () => {
 				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />
 			) : null}
 
-			{result?.productPromotions?.length > 0 ? (
+			{/* {result?.productPromotions?.length > 0 ? (
 				<Products
 					parentClass="flat-spacing-15 pt_0 pb_40"
 					products={result?.productPromotions || []}
 					title={result?.setting?.pTil}
 					desc={result?.setting?.pDesc}
 				/>
-			) : null}
+			) : null} */}
 			{/* {result?.allCategories?.length > 0 ? (
 				<Categories2 collections2={result?.allCategories || []} title={result?.setting?.catTil} desc={result?.setting?.catDesc} />
 			) : null} */}
 
-			<BannerCountdown />
+			{/* <BannerCountdown /> */}
+
+			<Collections />
 
 			{/* {result?.topCategories?.length > 0 ? (
 				<Categories2 collections2={result?.topCategories || []} title={result?.setting?.sCatTil} desc={result?.setting?.sCatDesc} />
 			) : null} */}
 			{result?.feedbacks?.length > 0 ? (
 				<ShopGram
-					parentClass="flat-spacing-1 pb_0 pt_0"
+					parentClass="flat-spacing-1 bg_f3f5f5"
 					title={result?.setting?.sgTil}
 					desc={result?.setting?.sgDesc}
 					feedbacks={result?.feedbacks || []}

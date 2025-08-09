@@ -144,7 +144,7 @@
   }
   h5 {
     font-size: 18px;
-    letter-spacing: 0.18em;
+    letter-spacing: 1px;
   }
   .tf-product-info-price .price-on-sale {
     font-size: 18px;
@@ -1490,6 +1490,7 @@
     padding-top: 15px;
     gap: 5px;
     display: grid;
+    text-align: center;
     .title {
       font-size: calc(0.875rem * 0.9);
       line-height: 19.2px;
@@ -1498,7 +1499,7 @@
       display: -webkit-box;
       overflow: hidden;
       text-transform: uppercase;
-      letter-spacing: 0.18em;
+      letter-spacing: 1px;
     }
     .shade_count {
       line-height: 1;
@@ -1536,6 +1537,11 @@
       padding-right: 15px;
       padding-left: 15px;
       padding-bottom: 30px;
+    }
+    .product-pricing {
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
   }
   .countdown-box {

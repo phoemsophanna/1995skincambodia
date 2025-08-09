@@ -86,7 +86,7 @@ export const ProductCard = ({ product }) => {
 				
 				{selectedCurrency?.value == "kh" ? (
 					product?.discount ? (
-						<div style={{ display: "flex" }}>
+						<div className="product-pricing">
 							<span className="new-price">{formatCurrency((product.price - product.discount) * selectedCurrency.exchangeRate)}៛</span>
 							<span className="old-price" style={{ marginLeft: "25px" }}>
 								{formatCurrency(product.price * selectedCurrency.exchangeRate)}៛
@@ -96,7 +96,7 @@ export const ProductCard = ({ product }) => {
 						<span className="price">{formatCurrency(product.price * selectedCurrency.exchangeRate)}៛</span>
 					)
 				) : product?.discount ? (
-					<div style={{ display: "flex" }}>
+					<div className="product-pricing">
 						<span className="new-price">${(product.price - product.discount).toFixed(2)}</span>
 						<span className="old-price" style={{ marginLeft: "25px" }}>
 							${product.price.toFixed(2)}

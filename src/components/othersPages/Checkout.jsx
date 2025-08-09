@@ -401,12 +401,6 @@ export default function Checkout() {
 											value={checkoutForm.values.transactionNote}
 										/>
 									</fieldset>
-									<p className="text_black-2 mb_20">
-										<LangText text="privacy_policy_checkout" />{" "}
-										<Link href={`/privacy-policy`} className="text-decoration-underline">
-											<LangText text="privacy policy" />.
-										</Link>
-									</p>
 								</div>
 							</div>
 							<div className="tf-page-cart-footer">

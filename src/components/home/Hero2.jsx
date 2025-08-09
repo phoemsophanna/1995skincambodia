@@ -3,7 +3,7 @@ import { slidesData } from "@/data/heroslides";
 import { api } from "@/utlis/config";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
-import { Pagination } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 export default function Hero2() {
@@ -32,7 +32,7 @@ export default function Hero2() {
 				speed={1000}
 				centeredSlides={false}
 				modules={[Pagination]}
-				pagination={{ clickable: true, el: ".spb1" }}
+				pagination={{ clickable: true, el: ".sph6" }}
 				breakpoints={{
 					1024: {
 						slidesPerView: 1,
@@ -46,14 +46,21 @@ export default function Hero2() {
 				{sliders.map((slide, index) => (
 					<SwiperSlide key={index}>
 						<div className="wrap-slider">
-							<img className="lazyload" data-src={`${api.RESOURCE}${slide.image}`} src={`${api.RESOURCE}${slide.image}`} alt={slide.alt} width={2000} height={1034} />
+							<img
+								className="lazyload"
+								data-src={`${api.RESOURCE}${slide.image}`}
+								src={`${api.RESOURCE}${slide.image}`}
+								alt={slide.alt}
+								width={2000}
+								height={1034}
+							/>
 							<div className="box-content">
 								<div className="container">
 									<h1 className="fade-item fade-item-1">
-                                        Brow Sculpt <br /> Remastered
-                                    </h1>
+										Brow Sculpt <br /> Remastered
+									</h1>
 									<p className="fade-item fade-item-2">{slide.subtitle}</p>
-									<Link href={`/shop-default`} className="fade-item fade-item-3 tf-btn btn-fill animate-hover-btn btn-xl radius-3">
+									<Link href={`/shop?filter_by=shop-all`} className="fade-item fade-item-3 tf-btn btn-fill animate-hover-btn btn-xl radius-3">
 										<span>Shop Now</span>
 										<i className="icon icon-arrow-right" />
 									</Link>
@@ -63,9 +70,14 @@ export default function Hero2() {
 					</SwiperSlide>
 				))}
 			</Swiper>
-			<div className="wrap-pagination sw-absolute-2">
+			{/* <div className="wrap-pagination sw-absolute-2">
 				<div className="container">
 					<div className="sw-dots spb1 sw-pagination-slider" />
+				</div>
+			</div> */}
+			<div className="wrap-pagination">
+				<div className="container">
+					<div className="sw-dots sph6 line-pagination sw-pagination-slider" />
 				</div>
 			</div>
 		</div>

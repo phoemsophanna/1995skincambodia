@@ -2247,15 +2247,15 @@ export const collections11 = [
 
 export const slidesData2 = [
   {
-    imgSrc: "/images/collections/collection-ceramic-1.png",
-    imgAlt: "Ceramic Kitchenware",
-    heading: "Ceramic Kitchenware",
+    imgSrc: "/images/promotion.jpg",
+    imgAlt: "Sun Essence",
+    heading: "Sun Essence",
     subtext: "Elevate your living space with timeless ceramic pieces",
   },
   {
-    imgSrc: "/images/collections/collection-ceramic-2.png",
-    imgAlt: "Functional Art",
-    heading: "Functional Art for Everyday Life",
+    imgSrc: "/images/promotion-1.jpg",
+    imgAlt: "Glow Safely",
+    heading: "Glow Safely",
     subtext: "Bring the beauty of the outdoors inside",
   },
 ];

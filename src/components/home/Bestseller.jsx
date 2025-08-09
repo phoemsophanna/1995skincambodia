@@ -6,7 +6,7 @@ import { ProductCard } from "../shopCards/ProductCard";
 
 export default function Bestseller({ products, title, desc, parentClass = 'flat-spacing-15 pt_0' }) {
   return (
-    <section className="flat-spacing-1">
+    <section className="flat-spacing-1 bg_f3f5f5">
       <div className="container">
         <div className="flat-title flex-row justify-content-between px-0">
           <span className="title title h2 line-height-1 wow fadeInUp" data-wow-delay="0s">

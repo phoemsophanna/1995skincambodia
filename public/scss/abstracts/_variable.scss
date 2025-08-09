@@ -1,22 +1,22 @@
-@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
 @import url("https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap");
 //settings
-$font-main: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-Young-Serif: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-gloock: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-caprasimo: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-poppins: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-Libre-Baskerville: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-sora: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
-$font-readex-pro: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Kantumruy Pro", sans-serif;
+$font-main: "Jost", "Kantumruy Pro", sans-serif;
+$font-Young-Serif: "Jost", "Kantumruy Pro", sans-serif;
+$font-gloock: "Jost", "Kantumruy Pro", sans-serif;
+$font-caprasimo: "Jost", "Kantumruy Pro", sans-serif;
+$font-poppins: "Jost", "Kantumruy Pro", sans-serif;
+$font-Libre-Baskerville: "Jost", "Kantumruy Pro", sans-serif;
+$font-sora: "Jost", "Kantumruy Pro", sans-serif;
+$font-readex-pro: "Jost", "Kantumruy Pro", sans-serif;
 $fontIcon: "icomoon";
 
 :root {
 	// color
 	--main: #000000;
 	--white: #ffffff;
-	--primary: #db1215;
-	--red_1: #db1215;
+	--primary: #ff0004;
+	--red_1: #ff0004;
 	--backdrop: rgba(0, 0, 0, 0.5);
 	--yellow: #ffb321;
 

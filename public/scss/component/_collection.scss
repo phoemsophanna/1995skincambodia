@@ -60,7 +60,7 @@
 		}
 		.collection-item-p {
 			font-size: 0.75rem;
-			color: rgb(69 69 69 / .4);
+			color: rgb(69 69 69 / 0.4);
 			letter-spacing: 0.18em;
 			text-transform: uppercase;
 			margin-bottom: 0.5rem;
@@ -185,6 +185,14 @@
 			.heading {
 				font-size: 22px;
 				line-height: 26.4px;
+				span {
+					color: var(--primary);
+				}
+			}
+			&.text-right {
+				left: auto !important;
+				text-align: right;
+				transform: translateY(-50%);
 			}
 		}
 	}
