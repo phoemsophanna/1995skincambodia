@@ -24310,11 +24310,15 @@ html[dir=rtl] .swiper-wrapper {
 }
 
 .ceramic-collection {
-  border-radius: 20px;
+  border-radius: 8px;
 }
 
 .ceramic-hero .wrap-slider img {
   min-height: 430px;
+}
+
+.tf-slideshow .hover-sw-nav.hover-sw-3 .nav-sw {
+  top: 45%;
 }
 
 @media (max-width: 1150px) {

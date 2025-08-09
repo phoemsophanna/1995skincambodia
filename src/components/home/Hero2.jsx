@@ -1,5 +1,4 @@
 "use client";
-import { slidesData } from "@/data/heroslides";
 import { api } from "@/utlis/config";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -20,6 +19,8 @@ export default function Hero2() {
 
 	return (
 		<div className="tf-slideshow slider-home-2 slider-effect-fade position-relative">
+			<div className="hover-sw-nav hover-sw-3">
+
 			<Swiper
 				dir="ltr"
 				spaceBetween={0}
@@ -31,8 +32,12 @@ export default function Hero2() {
 				}}
 				speed={1000}
 				centeredSlides={false}
-				modules={[Pagination]}
-				pagination={{ clickable: true, el: ".sph6" }}
+				modules={[Pagination, Navigation]}
+				pagination={{ clickable: true, el: ".sph512" }}
+				navigation={{
+					prevEl: ".snbp512",
+					nextEl: ".snbn512",
+				}}
 				breakpoints={{
 					1024: {
 						slidesPerView: 1,
@@ -70,14 +75,16 @@ export default function Hero2() {
 					</SwiperSlide>
 				))}
 			</Swiper>
-			{/* <div className="wrap-pagination sw-absolute-2">
-				<div className="container">
-					<div className="sw-dots spb1 sw-pagination-slider" />
-				</div>
-			</div> */}
+			<div className="nav-sw nav-next-slider box-icon w_46 round snbp512">
+				<span className="icon icon-arrow-left" />
+			</div>
+			<div className="nav-sw nav-prev-slider box-icon w_46 round snbn512">
+				<span className="icon icon-arrow-right" />
+			</div>
+			</div>
 			<div className="wrap-pagination">
 				<div className="container">
-					<div className="sw-dots sph6 line-pagination sw-pagination-slider" />
+					<div className="sw-dots sph512 line-pagination sw-pagination-slider" />
 				</div>
 			</div>
 		</div>

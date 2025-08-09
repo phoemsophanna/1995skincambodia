@@ -11,7 +11,7 @@ export default function Collections() {
 				</div>
 				<div className="row">
 					{slidesData2.map((slide, index) => (
-						<div className="col-md-6 col-12 mt-md-0 mt-3">
+						<div key={index} className={`col-md-6 col-12${index === 0 ? '' : ' mt-md-0 mt-5'}`}>
 							<div className="collection-item-v4 st-lg style-2 hover-img">
 								<div className="collection-inner">
 									<Link href={`/shop/35`} className="collection-image img-style ceramic-collection o-hidden">

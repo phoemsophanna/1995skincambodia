@@ -286,12 +286,21 @@ html[dir="rtl"] {
 	}
 }
 .ceramic-collection {
-	border-radius: 20px;
+	border-radius: 8px;
 }
 .ceramic-hero {
 	.wrap-slider {
 		img {
 			min-height: 430px;
+		}
+	}
+}
+.tf-slideshow {
+	.hover-sw-nav {
+		&.hover-sw-3 {
+			.nav-sw {
+				top: 45%;
+			}
 		}
 	}
 }
@@ -581,12 +590,12 @@ html[dir="rtl"] {
 			object-fit: cover;
 		}
 		border: 1px solid transparent;
-		&.active, &:hover {
+		&.active,
+		&:hover {
 			border-color: #0000008e;
 		}
 	}
 }
-
 
 .modal-shopping-cart {
 	&.fullRight {
