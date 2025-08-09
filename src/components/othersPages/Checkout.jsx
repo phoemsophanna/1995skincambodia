@@ -389,20 +389,6 @@ export default function Checkout() {
 											<span className="error-input">{checkoutForm.errors.receiverPhone}</span>
 										) : null}
 									</fieldset>
-									{/* <fieldset className="box fieldset">
-										<label htmlFor="email">
-											<LangText text="Email" />
-										</label>
-										<input
-											type="email"
-											autoComplete="abc@xyz.com"
-											id="email"
-											name="receiverEmail"
-											onChange={checkoutForm.handleChange}
-											onBlur={checkoutForm.handleBlur}
-											value={checkoutForm.values.receiverEmail}
-										/>
-									</fieldset> */}
 									<fieldset className="box fieldset">
 										<label htmlFor="note">
 											<LangText text="Order notes (optional)" />
@@ -643,6 +629,7 @@ export default function Checkout() {
 													)}
 												</div>
 												<div className="wd-check-payment">
+													<p className="text_black-2 mb-2">By clicking submit order, you agree to Terms of Use and Privacy Policy.</p>
 													{checkoutForm.values.location != "Phnom Penh" ? (
 														<div className="radio-input-payment-method mb-1">
 															<Field type="radio" name="paymentOption" value="abapay_khqr" className="form-check-input" id={`value-1`} />

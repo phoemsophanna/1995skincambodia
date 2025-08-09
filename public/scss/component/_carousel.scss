@@ -392,7 +392,7 @@
         @include mixin.transition3;
     }
     &:hover {
-        background-color: var(--primary);
+        background-color: var(--main);
         &::after {
             color: var(--white);
         }

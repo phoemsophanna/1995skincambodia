@@ -149,52 +149,6 @@ const ShopList = () => {
 					</p>
 				</div>
 			</div>
-			{/* <div className="tf-page-title" style={{ background: "none" }}>
-				<div className="container-full">
-					<div className="heading text-center">
-						<span className="main-h2">
-							{selectedCategory ? currentCategory?.title?.toUpperCase() : "SHOP ALL"}
-							<span className="bage-title">{productList.length}</span>
-						</span>
-					</div>
-					<div className="d-flex justify-content-center" style={{ marginTop: "16px" }}>
-						<Swiper
-							slidesPerView="auto"
-							spaceBetween={10}
-							className="swiper tf-sw-collection sw-auto wow fadeInUp row align-items-center justify-content-center"
-						>
-							<SwiperSlide className="swiper-slide">
-								<Link
-									href={`/shop?filter_by=shop-all`}
-									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "shop-all" ? " active" : ""}`}
-								>
-									<LangText text="SHOW ALL" />
-								</Link>
-							</SwiperSlide>
-							<SwiperSlide className="swiper-slide">
-								<Link
-									href={`/shop?filter_by=bestseller`}
-									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "bestseller" ? " active" : ""}`}
-								>
-									<LangText text="BESTSELLER" />
-								</Link>
-							</SwiperSlide>
-							{categories.map((category, index) => category.countProducts > 0 ? (
-								<SwiperSlide className="swiper-slide" key={index}>
-									<Link
-										href={`/shop?category=${category.id}-${category.title}`}
-										className={`collection-title-v2${
-											selectedCategories.includes(category) || search == `${category.id}-${category.title}` ? " active" : ""
-										}`}
-									>
-										{category.title?.toUpperCase()}
-									</Link>
-								</SwiperSlide>
-							) : null)}
-						</Swiper>
-					</div>
-				</div>
-			</div> */}
 			<ShopFullwidth
 				defaultProducts={productList}
 				categories={currentCategory ? [] : categories}

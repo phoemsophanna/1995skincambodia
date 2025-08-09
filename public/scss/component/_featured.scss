@@ -43,11 +43,24 @@
 
 .tf-hero-image-liquid {
     position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 70px;
+    
     img{
+        transition: transform 1.5s cubic-bezier(0, 0, 0.44, 1.18);
         width: 100%;
-        height: 100%;
+        height: auto;
         object-fit: cover;
     }
+    
+    &.right {
+        img {
+            transform: scaleX(-1);
+        }
+    }
+    
     .box-content {
         position: absolute;
         left: 0;
@@ -57,8 +70,20 @@
         .heading{
             font-size: 52px;
             line-height: 62.4px;
+            position: relative;
+            display: inline-block;
             span {
                 color: var(--primary);
+            }
+            &::before {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                width: 0%;
+                height: 1.8px;
+                background-color: var(--main);
+                border-radius: 6px;
+                transition: width 1s cubic-bezier(0, 0, 0.25, 1);
             }
         }
         p {
@@ -70,7 +95,25 @@
         .tf-btn {
             margin-top: 20px;
         }
-    }   
+    }
+
+     &:hover {
+        img {
+            transform: scale(1.06);
+        }
+        &.right {
+            img {
+                transform: scaleX(-1.06) scaleY(1.06);
+            }
+        }
+        .box-content {
+            .heading {
+                &::before {
+                    width: 100%;
+                }
+            }
+        }
+    }
 }
 .banner-countdown-v2{
     .box-content{

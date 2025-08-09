@@ -34,6 +34,9 @@ export const ProductCard = ({ product }) => {
 						height={1005}
 					/>
 				</Link>
+				{product.discount ? <div className="on-sale-wrap">
+					<span className="discount">{parseInt((product.discount / product.price) * 100)}%</span>
+				</div> : null}
 				{product.soldOut ? (
 					<div className="sold-out">
 						<span>Sold out</span>

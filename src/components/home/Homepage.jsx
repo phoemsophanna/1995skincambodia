@@ -11,10 +11,9 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Layout from "../layout/Layout";
 import Hero2 from "./Hero2";
-import Collection from "./Collection";
 import Bestseller from "./Bestseller";
 import BannerCountdown from "./BannerCountdown";
-import SkinChange from "./SkinChange";
+import Banner from "./Banner";
 
 const Homepage = () => {
 	const { lang } = useSelector((state) => state.master);
@@ -49,6 +48,7 @@ const Homepage = () => {
 		<Layout>
 			{/* <Hero /> */}
 			<Hero2 />
+			<Banner />
 			{/* <div className="flat-title mt-4 mb-4">
 				<span className="title home-h3 text-center wow fadeInUp" data-wow-delay="0s">
 					{result?.setting?.wTil}
@@ -61,23 +61,36 @@ const Homepage = () => {
 				) : null}
 			</div> */}
 			{/* <Collection /> */}
-			{result?.bestsellers?.length > 0 ? <Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} /> : null}
-			
-			{result?.productPromotions?.length > 0 ? <Products parentClass="flat-spacing-15 pt_0 pb_40" products={result?.productPromotions || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} /> : null}
+			{result?.bestsellers?.length > 0 ? (
+				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />
+			) : null}
+
+			{result?.productPromotions?.length > 0 ? (
+				<Products
+					parentClass="flat-spacing-15 pt_0 pb_40"
+					products={result?.productPromotions || []}
+					title={result?.setting?.pTil}
+					desc={result?.setting?.pDesc}
+				/>
+			) : null}
 			{/* {result?.allCategories?.length > 0 ? (
 				<Categories2 collections2={result?.allCategories || []} title={result?.setting?.catTil} desc={result?.setting?.catDesc} />
 			) : null} */}
-			
+
 			<BannerCountdown />
-			
+
 			{/* {result?.topCategories?.length > 0 ? (
 				<Categories2 collections2={result?.topCategories || []} title={result?.setting?.sCatTil} desc={result?.setting?.sCatDesc} />
 			) : null} */}
-			<SkinChange />
 			{result?.feedbacks?.length > 0 ? (
-				<ShopGram parentClass="flat-spacing-1 pb_0" title={result?.setting?.sgTil} desc={result?.setting?.sgDesc} feedbacks={result?.feedbacks || []} />
+				<ShopGram
+					parentClass="flat-spacing-1 pb_0 pt_0"
+					title={result?.setting?.sgTil}
+					desc={result?.setting?.sgDesc}
+					feedbacks={result?.feedbacks || []}
+				/>
 			) : null}
-			
+
 			{result?.features?.length > 0 ? (
 				<Features parentClass="flat-spacing-1" features={result?.features || []} />
 			) : (
