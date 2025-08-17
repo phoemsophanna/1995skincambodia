@@ -25,7 +25,7 @@ import { openCartModal } from "@/utlis/openCartModal";
 export default function Checkout() {
 	const { cartProducts, setCartProducts, totalPrice, user, selectedCurrency } = useContextElement();
 	const { t } = useTranslation();
-	const { provinces, freeDeliveryCharge, paymentMethods } = useSelector((state) => state.master);
+	const { provinces, freeDeliveryCharge, paymentMethods, paymentNote } = useSelector((state) => state.master);
 	const [isFreeDelivery, setIsFreeDelivery] = useState(false);
 	const [deliveryFee, setDeliveryFee] = useState(0.0);
 	const [isLoading, setLoading] = useState(false);
@@ -623,7 +623,7 @@ export default function Checkout() {
 													)}
 												</div>
 												<div className="wd-check-payment">
-													<p className="text_black-2 mb-2">By clicking submit order, you agree to Terms of Use and Privacy Policy.</p>
+													<p className="text_black-2 mb-2">{paymentNote}</p>
 													{checkoutForm.values.location != "Phnom Penh" ? (
 														<div className="radio-input-payment-method mb-1">
 															<Field type="radio" name="paymentOption" value="abapay_khqr" className="form-check-input" id={`value-1`} />

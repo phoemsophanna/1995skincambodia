@@ -35,7 +35,7 @@ const DeliveryReturn = () => {
 	return (
 		<Layout>
 			{/* page-title */}
-			<div className="tf-page-title style-2">
+			<div className="tf-page-title style-2" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=RETURN_PAGE')`}}>
 				<div className="container-full">
 					<div className="heading text-center">
 						<LangText text="Delivery Return" />

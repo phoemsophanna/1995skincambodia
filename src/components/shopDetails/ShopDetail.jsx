@@ -64,7 +64,7 @@ const ShopDetail = ({ id }) => {
 
 	return product ? (
 		<Layout>
-			<div className="tf-page-title" style={{backgroundImage: "url('/images/banner-product-list-2.jpg')"}}>
+			<div className="tf-page-title" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=SHOPPING_DETAIL_PAGE')`}}>
 				<div className="container-full">
 					<div className="heading text-center">PRODUCT DETAIL</div>
 					<p className="text-center text-2 text_black-2 mt_5">

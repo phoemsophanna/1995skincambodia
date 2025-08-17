@@ -63,17 +63,17 @@ export default function Header2({
                 {/* <Nav isArrow={isArrow} Linkfs={Linkfs} /> */}
                 <li className="menu-item">
 									<Link href="/" className="item-link">
-										HOME
+										<LangText text='HOME' />
 									</Link>
 								</li>
                 <li className="menu-item">
 									<Link href="/shop?filter_by=shop-all" className="item-link">
-										PRODUCTS
+										<LangText text='PRODUCTS' />
 									</Link>
 								</li>
                 <li className="menu-item">
-									<Link href="/shop?filter_by=bestseller" className="item-link">
-										ACCESSORIES
+									<Link href="/shop?filter_by=accessories" className="item-link">
+										<LangText text='ACCESSORIES' />
 									</Link>
 								</li>
                 <li className="menu-item">
@@ -83,12 +83,12 @@ export default function Header2({
 								</li>
                 <li className="menu-item">
 									<Link href="/about-us" className="item-link">
-										ABOUT US
+										<LangText text='ABOUT US' />
 									</Link>
 								</li>
                 <li className="menu-item">
 									<Link href="/contact" className="item-link">
-										CONTACT US
+										<LangText text='CONTACT US' />
 									</Link>
 								</li>
               </ul>

@@ -1,6 +1,5 @@
 "use client";
 import Context from "@/context/Context";
-import Header from "../header/Header";
 import SearchModal from "../modals/SearchModal";
 import QuickView from "../modals/QuickView";
 import QuickAdd from "../modals/QuickAdd";
@@ -48,7 +47,6 @@ const Layout = ({ children }) => {
 				<div id="wrapper" className={a == 'KHM' ? 'khmer_language' : ''}>
 					<Topbar1 />
 					<Header2 />
-					{/* <Header /> */}
 					{children}
 					<Footer1 />
 				</div>

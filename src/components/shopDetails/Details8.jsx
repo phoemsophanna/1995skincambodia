@@ -461,7 +461,7 @@ export default function Details8({ product }) {
 										desc={product?.description}
 										howToUse={product?.howToUse}
 										shipping={product?.shipping}
-										termCondition={product?.termCondition}
+										returnPolicies={product?.returnPolicies}
 									/>
 								</div>
 							</div>

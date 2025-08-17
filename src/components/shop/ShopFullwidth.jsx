@@ -18,6 +18,7 @@ export default function ShopFullwidth({
 	setProductTypes,
 	selectedCategories,
 	searchBy,
+	isLoading,
 }) {
 	const [gridItems, setGridItems] = useState(4);
 	const [products, setProducts] = useState([]);
@@ -38,7 +39,7 @@ export default function ShopFullwidth({
 									href={`/shop?filter_by=shop-all`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "shop-all" ? " active" : ""}`}
 								>
-									ALL PRODUCTS
+									<LangText text="ALL_PRODUCTS" />
 								</Link>
 							</SwiperSlide>
 							<SwiperSlide className="swiper-slide">
@@ -46,7 +47,7 @@ export default function ShopFullwidth({
 									href={`/shop?filter_by=new-arrival`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "new-arrival" ? " active" : ""}`}
 								>
-									NEW ARRIVAL
+									<LangText text="NEW_ARRIVAL" />
 								</Link>
 							</SwiperSlide>
 							<SwiperSlide className="swiper-slide">
@@ -62,7 +63,7 @@ export default function ShopFullwidth({
 									href={`/shop?filter_by=accessories`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "accessories" ? " active" : ""}`}
 								>
-									ACCESSORIES
+									<LangText text="ACCESSORIES" />
 								</Link>
 							</SwiperSlide>
 						</Swiper>
@@ -132,7 +133,20 @@ export default function ShopFullwidth({
 					</div>
 				</div>
 				<div className="wrapper-control-shop container">
-					<ProductGrid allproducts={finalSorted} gridItems={gridItems} />
+					{isLoading ? (
+						<div className="text-center">
+							<img src="images/loading.gif" alt="" />
+							<p className="text-muted">Loading Products...</p>
+						</div>
+						
+					) : finalSorted.length > 0 ? (
+						<ProductGrid allproducts={finalSorted} gridItems={gridItems} />
+					) : (
+						<div className="text-center">
+							<img src="images/not-found-product.gif" alt="" />
+							<p className="text-muted">No products found here.</p>
+						</div>
+					)}
 					{/* pagination */}{" "}
 					{/* {finalSorted.length ? (
 						<ul className="tf-pagination-wrap tf-pagination-list tf-pagination-btn">

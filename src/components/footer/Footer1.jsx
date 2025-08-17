@@ -96,8 +96,7 @@ export default function Footer1({ bgColor = "" }) {
 										</Link>
 									</div>
 									<p style={{ maxWidth: "300px" }}>
-										Hello everyone who came to the page "Hailey Cambodia", our page offers high quality products at reasonable prices. Pure products
-										do not contain any mixed powder or cutting powder.
+										{contact?.aboutCompany}
 									</p>
 								</div>
 							</div>
@@ -198,65 +197,39 @@ export default function Footer1({ bgColor = "" }) {
 												</p>
 											</li>
 										</ul>
-										{/* <ul className="tf-social-icon d-flex gap-10">
+										<ul className="tf-top-bar_item tf-social-icon d-flex gap-10 mt-3">
 											{contact?.facebook ? (
 												<li>
-													<Link href={contact?.facebook} target="_blank" className="box-icon w_34 social-facebook social-line">
-														<i className="icon fs-14 icon-fb" />
-													</Link>
-												</li>
-											) : null}
-											{contact?.telegram ? (
-												<li>
-													<Link href={contact?.telegram} target="_blank" className="box-icon w_34 social-twiter social-line">
-														<img src="/images/telegram-plane-brands-solid.svg" width={16} alt="" />
+													<Link href={contact?.facebook} target="_blank" className="box-icon w_28 round social-facebook bg_line">
+														<i className="icon fs-12 icon-fb" />
 													</Link>
 												</li>
 											) : null}
 											{contact?.instagram ? (
 												<li>
-													<Link href={contact?.instagram} target="_blank" className="box-icon w_34 social-instagram social-line">
-														<i className="icon fs-14 icon-instagram" />
+													<Link href={contact?.instagram} target="_blank" className="box-icon w_28 round social-instagram bg_line">
+														<i className="icon fs-12 icon-instagram" />
 													</Link>
 												</li>
 											) : null}
-											{contact?.tiktok ? (
+											{contact?.telegram ? (
 												<li>
-													<Link href={contact?.tiktok} target="_blank" className="box-icon w_34 social-tiktok social-line">
-														<i className="icon fs-14 icon-tiktok" />
+													<Link href={contact?.telegram} target="_blank" className="box-icon w_28 round social-telegram bg_line">
+														<img width="14" alt="" src="/images/telegram-plane-brands-solid.svg" />
 													</Link>
 												</li>
 											) : null}
-											{contact?.youtube ? (
-												<li>
-													<Link href={contact?.youtube} target="_blank" className="box-icon w_34 social-pinterest social-line">
-														<i className="icon fs-14 icon-youtube" />
-													</Link>
-												</li>
-											) : null}
-										</ul> */}
-										<ul className="tf-top-bar_item tf-social-icon d-flex gap-10 mt-3">
-											<li>
-												<a href="#" className="box-icon w_28 round social-facebook bg_line">
-													<i className="icon fs-12 icon-fb" />
-												</a>
-											</li>
-											<li>
-												<a href="#" className="box-icon w_28 round social-instagram bg_line">
-													<i className="icon fs-12 icon-instagram" />
-												</a>
-											</li>
-											<li>
-												<a href="#" className="box-icon w_28 round social-telegram bg_line">
-													<img width="14" alt="" src="/images/telegram-plane-brands-solid.svg" />
-												</a>
-											</li>
-
-											<li>
-												<a href="#" className="box-icon w_28 round social-tiktok bg_line">
+											{contact?.tiktok ? <li>
+												<Link href={contact?.tiktok} target="_blank" className="box-icon w_28 round social-tiktok bg_line">
 													<i className="icon fs-12 icon-tiktok" />
-												</a>
-											</li>
+												</Link>
+											</li> : null}
+
+											{contact?.youtube ? <li>
+												<Link href={contact?.youtube} target="_blank" className="box-icon w_28 round social-pinterest bg_line">
+													<i className="icon fs-12 icon-youtube" />
+												</Link>
+											</li> : null}
 										</ul>
 									</div>
 								</div>

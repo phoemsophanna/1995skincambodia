@@ -22,7 +22,9 @@ const ShopList = () => {
 	const [currentCategory, setCurrentCategory] = useState(null);
 	const [productList, setProductList] = useState([]);
 	const [productTypes, setProductTypes] = useState([]);
+	const [isLoadingProduct, setLoadingProduct] = useState(false);
 	const fetchProducts = async (param) => {
+		setLoadingProduct(true);
 		await axios
 			.request({
 				method: "get",
@@ -39,7 +41,8 @@ const ShopList = () => {
 			})
 			.catch((err) => {
 				console.error("Error:", err);
-			});
+			})
+			.finally(() => setLoadingProduct(false));
 	};
 
 	const [categories, setCategories] = useState([]);
@@ -141,11 +144,11 @@ const ShopList = () => {
 
 	return (
 		<Layout>
-			<div className="tf-page-title" style={{backgroundImage: "url('/images/banner-product-list.jpg')"}}>
+			<div className="tf-page-title" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=SHOPPING_LIST_PAGE')`}}>
 				<div className="container">
 					<div className="heading text-center">{selectedCategory ? currentCategory?.title?.toUpperCase() : "ALL PRODUCTS"}</div>
 					<p className="text-center text-2 text_black-2 mt_5">
-						Shop through our latest selection of our products.
+						<LangText text="shop_list_banner" />
 					</p>
 				</div>
 			</div>
@@ -157,6 +160,7 @@ const ShopList = () => {
 				setProductTypes={setProductTypes}
 				selectedCategories={selectedCategories}
 				searchBy={searchBy}
+				isLoading={isLoadingProduct}
 			/>
 			<div className="offcanvas offcanvas-start canvas-filter" id="filterShop">
 				<div className="canvas-wrapper">

@@ -9734,7 +9734,7 @@ header.header-bg {
   -ms-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease;
-  border-radius: 0px;
+  border-radius: 5px;
 }
 
 .tf-product-media-thumbs .swiper-slide.swiper-slide-thumb-active .item::after {
@@ -24001,11 +24001,11 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 }
 /* CSS for circular zoom pane */
 #wrapper.khmer_language .title.home-h3 {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .flat-title .title {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .menu-heading {
@@ -24013,27 +24013,27 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 }
 
 #wrapper.khmer_language .heading {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .collection-title-v2 {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .card-product .card-product-info .title {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .flat-title .sub-title.line-height-1_6 {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .tf-product-info-list h5 {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 #wrapper.khmer_language .widget-tabs .widget-menu-tab .item-title span {
-  letter-spacing: 0px !important;
+  letter-spacing: 1px !important;
 }
 
 .zoom-magnifier-containing .drift-zoom-pane {

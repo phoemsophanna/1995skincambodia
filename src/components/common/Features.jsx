@@ -1,5 +1,4 @@
 "use client";
-import { iconBoxData } from "@/data/features";
 import { api } from "@/utlis/config";
 import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";

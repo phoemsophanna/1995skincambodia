@@ -22,11 +22,13 @@ const initialState = {
 	// isRegisterAd: typeof window !== "undefined" ? JSON.parse(localStorage.getItem("REGISTER_AD")) : false,
 	isRegisterAd: false,
 	afterLoginRegister: null,
+	paymentNote: null,
 	deliveryNote: null,
 	deliveryNoteZero: null,
 	deliveryInformation: null,
 	textViewCart: null,
 	textLoginViewCart: null,
+	announcement: [],
 	exchange: 0.0,
 	orderNumber: typeof window !== "undefined" ? localStorage.getItem("ORDER_NUMBER") : "",
 };
@@ -97,11 +99,13 @@ export const masterSlice = createSlice({
 				state.maxPrice = 0;
 				state.exchange = 0.0;
 				state.promotion = null;
+				state.paymentNote = null;
 				state.deliveryNote = null;
 				state.deliveryNoteZero = null;
 				state.deliveryInformation = null;
 				state.textViewCart = null;
 				state.textLoginViewCart = null;
+				state.announcement = [];
 				state.promotions = [];
 				state.advertisement = [];
 				state.freeDeliveryCharge = {
@@ -118,6 +122,7 @@ export const masterSlice = createSlice({
 				state.maxPrice = action.payload.maxPrice;
 				state.exchange = parseInt(action.payload.exchangeRate);
 				state.promotion = action.payload.promotion;
+				state.paymentNote = action.payload.paymentNote;
 				state.deliveryNote = action.payload.deliveryNote;
 				state.deliveryNoteZero = action.payload.deliveryNoteZero;
 				state.deliveryInformation = action.payload.deliveryInformation;
@@ -125,6 +130,7 @@ export const masterSlice = createSlice({
 				state.textLoginViewCart = action.payload.textLoginViewCart;
 				state.promotions = action.payload.promotionPlans;
 				state.advertisement = action.payload.advertisement;
+				state.announcement = action.payload.announcement;
 				state.freeDeliveryCharge = {
 					from: action.payload.maxDeliveryFree,
 					to: 0.0,
@@ -139,6 +145,7 @@ export const masterSlice = createSlice({
 				state.maxPrice = 0;
 				state.exchange = 0;
 				state.promotion = null;
+				state.paymentNote = null;
 				state.deliveryNote = null;
 				state.deliveryNoteZero = null;
 				state.deliveryInformation = null;
@@ -146,6 +153,7 @@ export const masterSlice = createSlice({
 				state.textLoginViewCart = null;
 				state.promotions = [];
 				state.advertisement = [];
+				state.announcement = [];
 				state.freeDeliveryCharge = {
 					from: 0.0,
 					to: 0.0,

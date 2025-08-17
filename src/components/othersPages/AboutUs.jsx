@@ -44,7 +44,7 @@ const AboutUs = () => {
 
 	return (
 		<Layout>
-			<div className="tf-page-title style-2">
+			<div className="tf-page-title style-2" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=ABOUT_PAGE')`}}>
 				<div className="container">
 					<div className="heading text-center">ABOUT US</div>
 				</div>

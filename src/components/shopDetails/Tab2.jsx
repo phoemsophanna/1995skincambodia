@@ -1,36 +1,9 @@
 "use client";
-import { api } from "@/utlis/config";
-import axios from "axios";
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useState } from "react";
 
-export default function Tab2({ desc, howToUse, shipping, termCondition }) {
+export default function Tab2({ desc, howToUse, returnPolicies, shipping }) {
   const [activeTab, setActiveTab] = useState(1);
-  const [returnPolicy, setReturnPolicy] = useState(null);
-	const { lang } = useSelector((state) => state.master);
 
-	const fetchData = async () => {
-		await axios
-			.request({
-				method: "get",
-				maxBodyLength: Infinity,
-				url: `${api.BASE_URL}/delivery-information-page`,
-				headers: {
-					"Content-Type": "application/json",
-					"Accept-Language": lang,
-				},
-			})
-			.then((res) => {
-				setReturnPolicy(res.data.data);
-			})
-			.catch((err) => {
-				console.error("Error:", err);
-			});
-	};
-
-	useEffect(() => {
-		fetchData();
-	}, [lang]);
   return (
     <section className="flat-spacing-1 pt_0">
       <div className="row">
@@ -87,7 +60,7 @@ export default function Tab2({ desc, howToUse, shipping, termCondition }) {
                 className={`toggle-content ${activeTab == 3 ? "active" : ""}`}
                 style={{ display: "block" }}
               >
-                <div dangerouslySetInnerHTML={{ __html: termCondition ? termCondition : returnPolicy?.description }}></div>
+                <div dangerouslySetInnerHTML={{ __html: returnPolicies }}></div>
               </div>
             </div>
             <div
@@ -105,7 +78,7 @@ export default function Tab2({ desc, howToUse, shipping, termCondition }) {
                 className={`toggle-content ${activeTab == 4 ? "active" : ""}`}
                 style={{ display: "block" }}
               >
-                <div className="tf-page-privacy-policy" dangerouslySetInnerHTML={{ __html: shipping ? shipping : "" }}></div>
+                <div className="tf-page-privacy-policy" dangerouslySetInnerHTML={{ __html: shipping }}></div>
               </div>
             </div>
           </div>

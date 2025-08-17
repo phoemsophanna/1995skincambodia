@@ -35,7 +35,7 @@ const TermCondition = () => {
 	return (
 		<Layout>
 			{/* page-title */}
-			<div className="tf-page-title style-2">
+			<div className="tf-page-title style-2" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=TERM_CONDITION_PAGE')`}}>
 				<div className="container-full">
 					<div className="heading text-center">
 						<LangText text="Terms &amp; Conditions" />
