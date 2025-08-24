@@ -17,7 +17,7 @@ const MyAccountWishlist = () => {
 						<div className="col-lg-3">
 							<DashboardNav />
 						</div>
-						<div className="col-lg-9">
+						<div className="col-lg-9 mt-4 mt-md-0">
 							<Wishlist />
 						</div>
 					</div>

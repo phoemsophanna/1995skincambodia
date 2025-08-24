@@ -46,7 +46,7 @@ const AboutUs = () => {
 		<Layout>
 			<div className="tf-page-title style-2" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=ABOUT_PAGE')`}}>
 				<div className="container">
-					<div className="heading text-center">ABOUT US</div>
+					<div className="heading text-center text-uppercase">{model?.title}</div>
 				</div>
 			</div>
 			<section className="flat-spacing-12">
@@ -56,9 +56,8 @@ const AboutUs = () => {
 						{model ? (
 							<div className="tf-timeline-item z-2 position-relative">
 								<div className="tf-timeline-inner d-flex align-items-center justify-content-between tf-timeline-content-end">
-									<span className="tf-timeline-time">ABOUT US</span>
+									<span className="tf-timeline-time">{model?.title}</span>
 									<div className="tf-timeline-content">
-										<div className="tf-timeline-label fw-7">{model?.title}</div>
 										<h4 className="tf-timeline-title" dangerouslySetInnerHTML={{ __html: model?.bannerTitle }}></h4>
 										<div className="tf-timeline-description">{model?.description}</div>
 									</div>
@@ -74,7 +73,6 @@ const AboutUs = () => {
 									<div className="tf-timeline-inner d-flex align-items-center justify-content-between">
 										<span className="tf-timeline-time">{value?.title}</span>
 										<div className="tf-timeline-content">
-											<div className="tf-timeline-label fw-7">PHASE {index + 1}</div>
 											<h4 className="tf-timeline-title">{value?.title}</h4>
 											<div className="tf-timeline-description" dangerouslySetInnerHTML={{ __html: value?.desc }}></div>
 										</div>
@@ -95,7 +93,6 @@ const AboutUs = () => {
 									<div className="tf-timeline-inner d-flex align-items-center justify-content-between tf-timeline-content-end">
 										<span className="tf-timeline-time">{value?.title}</span>
 										<div className="tf-timeline-content">
-											<div className="tf-timeline-label fw-7">PHASE {index + 1}</div>
 											<h4 className="tf-timeline-title">{value?.title}</h4>
 											<div className="tf-timeline-description" dangerouslySetInnerHTML={{ __html: value?.desc }}></div>
 										</div>

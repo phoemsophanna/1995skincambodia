@@ -74,7 +74,7 @@ export default function SearchModal() {
   }, [lang]);
 
 	return (
-		<div className="offcanvas offcanvas-end canvas-search" id="canvasSearch">
+		<div className="offcanvas offcanvas-bottom canvas-search" id="canvasSearch">
 			<div className="canvas-wrapper">
 				<header className="tf-search-head">
 					<div className="title fw-5">
@@ -151,7 +151,7 @@ export default function SearchModal() {
 					<div className="canvas-body p-0">
 						<div className="tf-search-content">
 							<div className="tf-cart-hide-has-results">
-								<div className="tf-col-quicklink">
+								{/* <div className="tf-col-quicklink">
 									<div className="tf-search-content-title fw-5"><LangText text="Quick link" /></div>
 									<ul className="tf-quicklink-list">
 										<li className="tf-quicklink-item">
@@ -165,7 +165,7 @@ export default function SearchModal() {
 											</Link>
 										</li>
 									</ul>
-								</div>
+								</div> */}
 								{productRecommend.length > 0 ? (
 									<div className="tf-col-content">
 										<div className="tf-search-content-title fw-5"><LangText text="Need some inspiration?" /></div>

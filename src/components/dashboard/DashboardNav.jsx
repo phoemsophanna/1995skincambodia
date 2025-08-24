@@ -5,36 +5,51 @@ import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useDispatch } from "react-redux";
 import dynamic from "next/dynamic";
+import { useContextElement } from "@/context/Context";
+import { api } from "@/utlis/config";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function DashboardNav() {
 	const pathname = usePathname();
 	const dispatch = useDispatch();
 	const router = useRouter();
+	const { user } = useContextElement();
 	const logout = () => {
 		dispatch(removeToken());
 		router.push("/");
 		toast.success("Logout successfully.");
 	};
 	return (
-		<ul className="my-account-nav">
-			{[
-				{ href: "/my-account", label: <LangText text="Dashboard" /> },
-				{ href: "/my-account-orders", label: <LangText text="Orders" /> },
-				{ href: "/my-account-edit", label: <LangText text="Account Details" /> },
-				{ href: "/my-account-wishlist", label: <LangText text="Wishlist" /> },
-			].map((link, index) => (
-				<li key={index}>
-					<Link href={link.href} className={`my-account-nav-item ${pathname == link.href ? "active" : ""}`}>
-						{link.label}
+		<div className="dashboard-nav">
+			<div className="my-account-profile-wrapper">
+				<div className="profile-image">
+					<img src={user?.image ? `${api.RESOURCE}${user.image}` : "images/dummy.jpeg"} alt="" />
+					<Link href={"/my-account-edit"}>
+						<span class="icon icon-edit"></span>
 					</Link>
+				</div>
+				<h1>{user?.name}</h1>
+			</div>
+			<ul className="my-account-nav">
+				{[
+					{ href: "/my-account", label: <LangText text="Dashboard" />, icon: 'icon-home' },
+					{ href: "/my-account-orders", label: <LangText text="Orders" />, icon: 'icon-shopping' },
+					{ href: "/my-account-edit", label: <LangText text="Account Details" />, icon: 'icon-user' },
+					{ href: "/my-account-wishlist", label: <LangText text="Wishlist" />, icon: 'icon-heart' },
+				].map((link, index) => (
+					<li key={index}>
+						<Link href={link.href} className={`my-account-nav-item ${pathname == link.href ? "active" : ""}`}>
+							<span class={`icon ${link.icon} me-3`}></span>
+							<span style={{marginBottom: "-2.5px"}}>{link.label}</span>
+						</Link>
+					</li>
+				))}
+				<li>
+					<button onClick={() => logout()} className="my-account-nav-item">
+						<span class="icon icon-logout me-3"></span> <span style={{marginBottom: "-2.5px"}}><LangText text="Logout" /></span>
+					</button>
 				</li>
-			))}
-			<li>
-				<button onClick={() => logout()} className="my-account-nav-item" style={{ background: "transparent" }}>
-					<LangText text="Logout" />
-				</button>
-			</li>
-		</ul>
+			</ul>
+		</div>
 	);
 }

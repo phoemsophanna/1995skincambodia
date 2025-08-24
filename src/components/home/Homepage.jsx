@@ -47,14 +47,13 @@ const Homepage = () => {
 			{result?.bestsellers?.length > 0 ? (
 				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />
 			) : null}
-			<Collections 
-				products={result?.productPromotions || []}
-				title={result?.setting?.pTil}
-				desc={result?.setting?.pDesc}
-			/>
+			{result?.productPromotions?.length > 0 ? (
+				<Collections products={result?.productPromotions || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} />
+			) : null}
+
 			{result?.feedbacks?.length > 0 ? (
 				<ShopGram
-					parentClass="flat-spacing-1 bg_f3f5f5"
+					parentClass={`flat-spacing-1 ${result?.productPromotions?.length > 0 ? 'bg_f3f5f5' : 'pb_0' }`}
 					title={result?.setting?.sgTil}
 					desc={result?.setting?.sgDesc}
 					feedbacks={result?.feedbacks || []}

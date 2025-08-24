@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import HoverVideoPlayer from "react-hover-video-player";
 import { api } from "@/utlis/config";
+import Link from "next/link";
 export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-spacing-1 pt_0", }) {
 	return (
 		<section className={parentClass}>
@@ -31,7 +32,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 						pagination={{ clickable: true, el: ".spd304" }}
 					>
 						{feedbacks?.map((image, index) => (
-							<SwiperSlide key={index}>
+							<SwiperSlide key={index} className="customer-feedback-item">
 								<HoverVideoPlayer
 									className="video-hover"
 									style={{
@@ -53,6 +54,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 									videoSrc={`${api.RESOURCE}${image.videoSrc}`}
 									restartOnPaused
 								/>
+								{image.linkTo ? <Link href={image.linkTo} target="_blank" className="btn-light">View More</Link> : null}
 							</SwiperSlide>
 						))}
 					</Swiper>

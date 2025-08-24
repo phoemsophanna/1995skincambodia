@@ -624,3 +624,116 @@ html[dir="rtl"] {
 		}
 	}
 }
+
+.customer-feedback-item {
+	position: relative;
+	overflow: hidden;
+	.btn-light {
+		padding: 0.25rem 1.25rem;
+		position: absolute;
+		bottom: 2em;
+		left: 50%;
+		transform: translateX(-50%) translateY(200%);
+		border-radius: 13px;
+		z-index: 1000;
+		transition: transform 0.3s ease-in-out;
+	}
+	&:hover {
+		.btn-light {
+			transform: translateX(-50%) translateY(0);
+		}
+	}
+}
+
+#canvasSearch {
+	border-radius: 12px !important;
+	overflow: hidden;
+	&.canvas-search {
+		max-width: 900px;
+		min-height: 50vh;
+		height: fit-content;
+		max-height: 100vh;
+		.tf-loop-item .image {
+			img {
+				border-radius: 8px;
+			}
+		}
+	}
+	&.offcanvas.offcanvas-bottom {
+		top: 50%;
+		transform: translateY(200%) translateX(59%);
+	}
+	&.offcanvas.show:not(.hiding), &.offcanvas.showing {
+		transform: translateY(-50%) translateX(59%);
+	}
+}
+
+.dashboard-nav {
+	background-color: #f1f1f1;
+	padding: 1.25rem 1rem;
+	border-radius: 1rem;
+	.my-account-profile-wrapper {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		.profile-image {
+			position: relative;
+			img {
+				width: 160px;
+				height: 160px;
+				border-radius: 50%;
+				object-fit: cover;
+			}
+			a {
+				position: absolute;
+				background-color: #000;
+				color: #fff;
+				font-size: 12px;
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				bottom: 0;
+				right: 15%;
+				border: 1px solid #fff;
+				transition: all 0.3s ease-in-out;
+				&:hover {
+					background-color: #fff;
+					color: #000;
+				}
+			}
+		}
+		h1 {
+			font-size: 1rem;
+			line-height: 1;
+			font-weight: 700;
+			margin-top: 1.25rem;
+			margin-bottom: 1.25rem;
+		}
+	}
+	.my-account-nav {
+		gap: 10px;
+		// .my-account-nav .my-account-nav-item:hover, .my-account-nav .my-account-nav-item.active
+		.my-account-nav-item {
+			background-color: transparent;
+			border: none;
+			border-radius: 20px;
+			padding: 0.75rem 1.5rem;
+			display: flex;
+			align-items: center;
+			line-height: 1;
+			&:hover {
+				background-color: #000;
+				color: #fff;
+				font-weight: 500;
+			}
+			&.active {
+				background-color: #000;
+				color: #fff;
+				font-weight: 500;
+			}
+		}
+	}
+}
