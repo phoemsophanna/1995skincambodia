@@ -155,8 +155,9 @@ export default function Register() {
 									onChange={registerForm.handleChange}
 									onBlur={registerForm.handleBlur}
 									value={registerForm.values.fullName}
+									id="reg_fullname"
 								/>
-								<label className="tf-field-label" htmlFor="">
+								<label className="tf-field-label" htmlFor="reg_fullname">
 									<LangText text="Full name" />
 								</label>
 							</div>
@@ -172,8 +173,9 @@ export default function Register() {
 									onChange={registerForm.handleChange}
 									onBlur={registerForm.handleBlur}
 									value={registerForm.values.userLogin}
+									id="rg_user_login"
 								/>
-								<label className="tf-field-label" htmlFor="">
+								<label className="tf-field-label" htmlFor="rg_user_login">
 									<LangText text="Phone Number *" />
 								</label>
 							</div>

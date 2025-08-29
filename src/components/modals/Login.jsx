@@ -151,8 +151,9 @@ export default function Login() {
 									onChange={loginForm.handleChange}
 									onBlur={loginForm.handleBlur}
 									value={loginForm.values.userLogin}
+									id="phone_number_login"
 								/>
-								<label className="tf-field-label" htmlFor="">
+								<label className="tf-field-label" htmlFor="phone_number_login">
 									<LangText text="Phone Number *" />
 								</label>
 							</div>

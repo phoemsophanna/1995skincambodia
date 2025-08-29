@@ -185,7 +185,7 @@ export default function AccountEdit() {
 							Address
 						</label>
 					</div>
-					<h6 className="mb_20">Account Security</h6>
+					{/* <h6 className="mb_20">Account Security</h6>
 					<div className="tf-field style-1 mb_15">
 						<input
 							className="tf-field-input tf-input"
@@ -236,9 +236,9 @@ export default function AccountEdit() {
 					</div>
 					{userUpdateForm.errors.confirmPass && userUpdateForm.touched.confirmPass ? (
 						<span className="error-input">{userUpdateForm.errors.confirmPass}</span>
-					) : null}
+					) : null} */}
 					<div className="mb_15 mt-3">
-						<button type="submit" className="tf-btn w-100 radius-3 btn-fill animate-hover-btn justify-content-center">
+						<button type="submit" className="tf-btn w-100 radius-15 btn-fill animate-hover-btn justify-content-center">
 							Save Changes
 						</button>
 					</div>
