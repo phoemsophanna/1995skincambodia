@@ -1,20 +1,11 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect } from "react";
 
-import axios from "axios";
-import LanguageSelect from "../common/LanguageSelect";
-import CurrencySelect from "../common/CurrencySelect";
-
-import { aboutLinks, footerLinks, paymentImages } from "@/data/footerLinks";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { useContextElement } from "@/context/Context";
 
 import dynamic from "next/dynamic";
-import toast from "react-hot-toast";
-import { api } from "@/utlis/config";
-import { useFormik } from "formik";
-import * as Yup from "yup";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Footer1({ bgColor = "" }) {
@@ -41,47 +32,6 @@ export default function Footer1({ bgColor = "" }) {
 		};
 	}, []); // Empty dependency array means this will run only once on mount
 
-	const [isLoading, setLoading] = useState(false);
-	const contactForm = useFormik({
-		enableReinitialize: true,
-
-		initialValues: {
-			email: "",
-		},
-		validationSchema: Yup.object().shape({
-			email: Yup.string().required("Please enter your email!"),
-		}),
-		onSubmit: async (values) => {
-			setLoading(true);
-			await axios
-				.request({
-					method: "post",
-					maxBodyLength: Infinity,
-					url: `${api.BASE_URL}/subscript-email`,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					data: values,
-				})
-				.then((res) => {
-					if (res.data.status === 200) {
-						toast.success(res.data.message);
-						values.email = "";
-					} else {
-						toast.error(res.data.message);
-					}
-				})
-				.catch((err) => {
-					console.error("Error:", err);
-					toast.error("Something went wrong!");
-					setLoading(false);
-				})
-				.finally(() => {
-					setLoading(false);
-				});
-		},
-	});
-
 	return (
 		<footer id="footer" className={`footer md-pb-70 ${bgColor}`}>
 			<div className="footer-wrap">
@@ -90,10 +40,10 @@ export default function Footer1({ bgColor = "" }) {
 						<div className="row">
 							<div className="col-xl-3 col-12">
 								<div className="footer-infor">
-									<div className="footer-logo">
-										<Link href={`/`}>
-											<img alt="image" src="/images/logo/logo.svg" width="80" height="80" />
-										</Link>
+									<div className="footer-heading">
+										<h6>
+											HAILEY CAMBODIA
+										</h6>
 									</div>
 									<p style={{ maxWidth: "300px" }}>
 										{contact?.aboutCompany}
@@ -183,7 +133,7 @@ export default function Footer1({ bgColor = "" }) {
 										<ul>
 											<li>
 												<p>
-													<LangText text="Address" />: {contact?.address}
+													<LangText text="Phone" />: <Link href={`tel:${contact?.phoneNumber}`}>{contact?.phoneNumber}</Link>
 												</p>
 											</li>
 											<li>
@@ -193,7 +143,7 @@ export default function Footer1({ bgColor = "" }) {
 											</li>
 											<li>
 												<p>
-													<LangText text="Phone" />: <Link href={`tel:${contact?.phoneNumber}`}>{contact?.phoneNumber}</Link>
+													<LangText text="Address" />: {contact?.address}
 												</p>
 											</li>
 										</ul>

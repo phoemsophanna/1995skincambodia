@@ -32,7 +32,7 @@ export default function Topbar1() {
 			<div className="px_15 lg-px_40">
 				<div className="tf-top-bar_wrap grid-3 gap-30 align-items-center">
 					<ul className="tf-top-bar_item tf-social-icon d-flex gap-10">
-						{contact?.facebook ? (
+						{/* {contact?.facebook ? (
 							<li>
 								<Link href={contact?.facebook} target="_blank" className="box-icon w_28 round social-facebook bg_line">
 									<i className="icon fs-12 icon-fb" />
@@ -67,7 +67,7 @@ export default function Topbar1() {
 									<i className="icon fs-12 icon-youtube" />
 								</Link>
 							</li>
-						) : null}
+						) : null} */}
 					</ul>
 					<div className="text-center overflow-hidden">
 						{announcement?.length > 0 ? (
@@ -91,14 +91,14 @@ export default function Topbar1() {
 						) : null}
 					</div>
 					<div className="top-bar-language tf-cur justify-content-end">
-						<div className="tf-languages">
+						{/* <div className="tf-languages">
 							<button type="button" className={selected === "KHM" ? "btn-flag active" : "btn-flag"} onClick={() => toggleLanguage("KHM")}>
 								<img src="/images/country/kh.svg" alt="" />
 							</button>
 							<button type="button" className={selected === "ENG" ? "btn-flag active" : "btn-flag"} onClick={() => toggleLanguage("ENG")}>
 								<img src="/images/country/us.svg" alt="" />
 							</button>
-						</div>
+						</div> */}
 					</div>
 				</div>
 			</div>

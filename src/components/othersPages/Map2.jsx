@@ -24,14 +24,6 @@ export default function Map2() {
 							<div className="mb_20">
 								<p className="mb_15">
 									<strong>
-										<LangText text="Address" />
-									</strong>
-								</p>
-								<p style={{ maxWidth: "400px" }}>{c?.address}</p>
-							</div>
-							<div className="mb_20">
-								<p className="mb_15">
-									<strong>
 										<LangText text="Phone" />
 									</strong>
 								</p>
@@ -52,6 +44,14 @@ export default function Map2() {
 									</strong>
 								</p>
 								<p>{c?.workingDay}</p>
+							</div>
+							<div className="mb_20">
+								<p className="mb_15">
+									<strong>
+										<LangText text="Address" />
+									</strong>
+								</p>
+								<p style={{ maxWidth: "400px" }}>{c?.address}</p>
 							</div>
 							<div>
 								<ul className="tf-social-icon d-flex gap-10">

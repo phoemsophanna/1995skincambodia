@@ -41,6 +41,7 @@ export default function Hero2() {
 					dir="ltr"
 					spaceBetween={0}
 					slidesPerView={1}
+					loop={true}
 					autoplay={{
 						delay: 10000,
 						disableOnInteraction: false,

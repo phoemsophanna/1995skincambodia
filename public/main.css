@@ -2971,7 +2971,8 @@ header.header-bg {
 }
 
 .footer ul.footer-menu-list li a:hover {
-  color: var(--primary);
+  color: var(--main);
+  text-decoration: underline;
 }
 
 .footer .footer-newsletter form {

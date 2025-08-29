@@ -90,7 +90,8 @@
         li {
             a {
                 &:hover {
-                    color: var(--primary);
+                    color: var(--main);
+                    text-decoration: underline;
                 }
             }
         }
