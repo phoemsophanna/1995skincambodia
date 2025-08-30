@@ -134,10 +134,11 @@ export default function ShopFullwidth({
 				</div>
 				<div className="wrapper-control-shop container">
 					{isLoading ? (
-						<div className="text-center">
-							<img src="images/loading.gif" alt="" />
-							<p className="text-muted">Loading Products...</p>
-						</div>
+						<></>
+						// <div className="text-center">
+						// 	<img src="images/loading.gif" alt="" />
+						// 	<p className="text-muted">Loading Products...</p>
+						// </div>
 						
 					) : finalSorted.length > 0 ? (
 						<ProductGrid allproducts={finalSorted} gridItems={gridItems} />

@@ -69,7 +69,7 @@ export default function Topbar1() {
 							</li>
 						) : null} */}
 					</ul>
-					<div className="text-center overflow-hidden">
+					<div className="text-center overflow-hidden" style={{minHeight: '22px'}}>
 						{announcement?.length > 0 ? (
 							<Swiper
 								dir="ltr"
