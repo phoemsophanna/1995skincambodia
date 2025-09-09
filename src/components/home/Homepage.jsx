@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Layout from "../layout/Layout";
 import Hero2 from "./Hero2";
+import Hero3 from "./Hero3";
 import Bestseller from "./Bestseller";
 import Banner from "./Banner";
 import Collections from "./Collections";
@@ -47,6 +48,7 @@ const Homepage = () => {
 			{result?.bestsellers?.length > 0 ? (
 				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />
 			) : null}
+			<Hero3 />
 			{result?.productPromotions?.length > 0 ? (
 				<Collections products={result?.productPromotions || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} />
 			) : null}

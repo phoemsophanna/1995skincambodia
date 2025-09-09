@@ -24596,22 +24596,21 @@ html[dir=rtl] .swiper-wrapper {
 .tf-languages .btn-flag {
   background: none;
   border: none;
-  width: 26px;
-  height: 26px;
-  overflow: hidden;
-  border-radius: 50%;
   margin-left: 10px;
-  border: 1px solid transparent;
 }
 
 .tf-languages .btn-flag img {
-  width: 100%;
-  height: 100%;
+  border-radius: 50%;
+  height: 26px;
+  width: 26px;
   object-fit: cover;
 }
 
-.tf-languages .btn-flag.active, .tf-languages .btn-flag:hover {
-  border-color: rgba(0, 0, 0, 0.5568627451);
+.tf-languages .btn-flag.active img, .tf-languages .btn-flag:hover img {
+  height: 26px;
+  width: 26px;
+  padding: 1px;
+  border: 3px solid rgba(0, 0, 0, 0.7725490196);
 }
 
 .modal-shopping-cart.fullRight .modal-dialog .modal-content {
@@ -24671,11 +24670,12 @@ html[dir=rtl] .swiper-wrapper {
 
 #canvasSearch.offcanvas.offcanvas-bottom {
   top: 50%;
-  transform: translateY(200%) translateX(59%);
+  left: 50%;
+  transform: translateY(200%) translateX(-50%);
 }
 
 #canvasSearch.offcanvas.show:not(.hiding), #canvasSearch.offcanvas.showing {
-  transform: translateY(-50%) translateX(59%);
+  transform: translateY(-50%) translateX(-50%);
 }
 
 .dashboard-nav {

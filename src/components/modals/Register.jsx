@@ -13,11 +13,13 @@ import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { setAfterLoginRegister } from "@/features/masterSlice";
+import { validatePhoneNumber } from "@/util/Validation";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Register() {
 	const { afterLoginRegister } = useSelector((state) => state.master);
 	const router = useRouter();
+	const [userLoginErrorMessage, setUserLoginErrorMessage] = useState("");
 	const [showHide, setShowHid] = useState(false);
 	const { t } = useTranslation();
 	const dispatch = useDispatch();
@@ -40,36 +42,49 @@ export default function Register() {
 			const name = values.fullName.split(" ");
 			values.firstName = name.length > 0 ? name[0] : "";
 			values.lastName = name.length > 1 ? name[1] : "";
-			setLoading(true);
-			await axios
-				.request({
-					method: "post",
-					maxBodyLength: Infinity,
-					url: `${api.BASE_URL}/register`,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					data: values,
-				})
-				.then((res) => {
-					if (res.data.status === 200) {
-						toast.success("Your account register successfully!");
-						dispatch(setToken(res.data.token));
-						closeModal("register");
-						resetForm();
-						if (afterLoginRegister) {
-							router.push(afterLoginRegister);
+
+			var isAllowLogin = true;
+			if (validatePhoneNumber(values.userLogin)) {
+				isAllowLogin = true;
+			} else {
+				isAllowLogin = false;
+			}
+
+			if (isAllowLogin) {
+				setLoading(true);
+				setUserLoginErrorMessage("");
+				await axios
+					.request({
+						method: "post",
+						maxBodyLength: Infinity,
+						url: `${api.BASE_URL}/register`,
+						headers: {
+							"Content-Type": "application/json",
+						},
+						data: values,
+					})
+					.then((res) => {
+						if (res.data.status === 200) {
+							toast.success("Your account register successfully!");
+							dispatch(setToken(res.data.token));
+							closeModal("register");
+							resetForm();
+							if (afterLoginRegister) {
+								router.push(afterLoginRegister);
+							}
+							dispatch(setAfterLoginRegister(""));
+						} else {
+							toast.error(res.data.message);
 						}
-						dispatch(setAfterLoginRegister(""));
-					} else {
-						toast.error(res.data.message);
-					}
-				})
-				.catch((err) => {
-					console.error("Error:", err);
-					toast.error("Something went wrong!");
-				})
-				.finally(() => setLoading(false));
+					})
+					.catch((err) => {
+						console.error("Error:", err);
+						toast.error("Something went wrong!");
+					})
+					.finally(() => setLoading(false));
+			} else {
+				setUserLoginErrorMessage(t("validate_phone"));
+			}
 		},
 	});
 
@@ -127,6 +142,14 @@ export default function Register() {
 		onError: (error) => console.log("Login Failed:", error),
 	});
 
+	function onPhoneNumberEmailChange(e) {
+		if (validatePhoneNumber(e.target.value)) {
+			setUserLoginErrorMessage("");
+		} else {
+			setUserLoginErrorMessage(t("validate_phone"));
+		}
+	}
+
 	return (
 		<div className="modal modalCentered fade form-sign-in modal-part-content" id="register">
 			<div className="modal-dialog modal-dialog-centered">
@@ -174,6 +197,7 @@ export default function Register() {
 									onBlur={registerForm.handleBlur}
 									value={registerForm.values.userLogin}
 									id="rg_user_login"
+									onKeyUp={onPhoneNumberEmailChange}
 								/>
 								<label className="tf-field-label" htmlFor="rg_user_login">
 									<LangText text="Phone Number *" />
@@ -182,6 +206,7 @@ export default function Register() {
 							{registerForm.errors.userLogin && registerForm.touched.userLogin ? (
 								<span className="error-input">{registerForm.errors.userLogin}</span>
 							) : null}
+							{userLoginErrorMessage && !registerForm.errors.userLogin ? <p className="error-input">{userLoginErrorMessage}</p> : null}
 							{/* <div className="tf-field style-1">
 								<input
 									className="tf-field-input tf-input"

@@ -222,7 +222,7 @@ export default function Details8({ product }) {
 											<div className="price-on-sale">${product.price.toFixed(2)}</div>
 										)}
 									</div>
-									{/* <p className="mb-3 product-desc">{product.overview}</p> */}
+									<p className="mb-3 product-desc">{product.overview}</p>
 									{product?.tags ? (
 										<div className="tf-product-info-badges">
 											{product?.tags?.split(",").map((tag, index) => (

@@ -130,6 +130,7 @@
 	"shipping and billing addresses": "shipping and billing addresses",
 	"and": "and",
 	"edit your password and account details": "edit your password and account details",
+	"validate_phone": "Phone number is invalid.",
 	"wxyz": "wxyz",
 	"xyz": "xyz"
 }

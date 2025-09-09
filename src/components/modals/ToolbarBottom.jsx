@@ -34,7 +34,7 @@ export default function ToolbarBottom() {
 						<div className="toolbar-icon">
 							<i className="icon-account" />
 						</div>
-						<div className="toolbar-label"><LangText text="Log in" /></div>
+						<div className="toolbar-label"><LangText text="Account" /></div>
 					</Link>
 				</div>
 			) : (
@@ -43,7 +43,7 @@ export default function ToolbarBottom() {
 						<div className="toolbar-icon">
 							<i className="icon-account" />
 						</div>
-						<div className="toolbar-label"><LangText text="Account" /></div>
+						<div className="toolbar-label"><LangText text="Log in" /></div>
 					</a>
 				</div>
 			)}

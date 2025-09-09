@@ -14,10 +14,12 @@ import { closeModal } from "@/utlis/closeModal";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { setAfterLoginRegister } from "@/features/masterSlice";
+import { validatePhoneNumber } from "@/util/Validation";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Login() {
 	const [showHide, setShowHid] = useState(false);
+	const [userLoginErrorMessage, setUserLoginErrorMessage] = useState("");
 	const { afterLoginRegister } = useSelector((state) => state.master);
 	const router = useRouter();
 	const { t } = useTranslation();
@@ -36,35 +38,48 @@ export default function Login() {
 			// userPass: Yup.string().required("Please enter your password!"),
 		}),
 		onSubmit: async (values) => {
-			setLoading(true);
-			await axios
-				.request({
-					method: "post",
-					maxBodyLength: Infinity,
-					url: `${api.BASE_URL}/login`,
-					headers: {
-						"Content-Type": "application/json",
-					},
-					data: values,
-				})
-				.then((res) => {
-					if (res.data.status === 200) {
-						toast.success("Your account login successfully!");
-						dispatch(setToken(res.data.token));
-						closeModal("login");
-						if (afterLoginRegister) {
-							router.push(afterLoginRegister);
+			var isAllowLogin = true;
+			
+			if (validatePhoneNumber(values.userLogin)) {
+				isAllowLogin = true;
+			} else {
+				isAllowLogin = false;
+			}
+
+			if (isAllowLogin) {
+				setLoading(true);
+				setUserLoginErrorMessage("");
+				await axios
+					.request({
+						method: "post",
+						maxBodyLength: Infinity,
+						url: `${api.BASE_URL}/login`,
+						headers: {
+							"Content-Type": "application/json",
+						},
+						data: values,
+					})
+					.then((res) => {
+						if (res.data.status === 200) {
+							toast.success("Your account login successfully!");
+							dispatch(setToken(res.data.token));
+							closeModal("login");
+							if (afterLoginRegister) {
+								router.push(afterLoginRegister);
+							}
+							dispatch(setAfterLoginRegister(""));
+						} else {
+							toast.error(res.data.message);
 						}
-						dispatch(setAfterLoginRegister(""));
-					} else {
-						toast.error(res.data.message);
-					}
-				})
-				.catch((err) => {
-					console.error("Error:", err);
-					toast.error("Something went wrong!");
-				})
-				.finally(() => setLoading(false));
+					})
+					.catch((err) => {
+						console.error("Error:", err);
+						toast.error("Something went wrong!");
+					})
+					.finally(() => setLoading(false));
+			} else {
+				setUserLoginErrorMessage(t("validate_phone"));
+			}
 		},
 	});
 
@@ -122,6 +137,14 @@ export default function Login() {
 		onError: (error) => console.log("Login Failed:", error),
 	});
 
+	function onPhoneNumberEmailChange(e) {
+		if (validatePhoneNumber(e.target.value)) {
+			setUserLoginErrorMessage("");
+		} else {
+			setUserLoginErrorMessage(t("validate_phone"));
+		}
+	}
+
 	return (
 		<div className="modal modalCentered fade form-sign-in modal-part-content" id="login">
 			<div className="modal-dialog modal-dialog-centered">
@@ -152,12 +175,14 @@ export default function Login() {
 									onBlur={loginForm.handleBlur}
 									value={loginForm.values.userLogin}
 									id="phone_number_login"
+									onKeyUp={onPhoneNumberEmailChange}
 								/>
 								<label className="tf-field-label" htmlFor="phone_number_login">
 									<LangText text="Phone Number *" />
 								</label>
 							</div>
 							{loginForm.errors.userLogin && loginForm.touched.userLogin ? <span className="error-input">{loginForm.errors.userLogin}</span> : null}
+							{userLoginErrorMessage && !loginForm.errors.userLogin ? <p className="error-input">{userLoginErrorMessage}</p> : null}
 							{/* <div className="tf-field style-1">
 								<input
 									className="tf-field-input tf-input"
