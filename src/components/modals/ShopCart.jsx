@@ -317,6 +317,17 @@ export default function ShopCart() {
 												</div>
 											</div>
 										)}
+
+										{promotion && (
+											<div className="container">
+												<div className="row align-items-center mt-5 mb-5">
+													<div className="col-12 fs-16"><strong>Promotion Gift</strong>: {promotion.planName}</div>
+													<div className="col-12 mt-3">
+														<img src={`${api.RESOURCE}${promotion.gift}`} alt="promotion" style={{width: "100%", borderRadius: "16px"}} />
+													</div>
+												</div>
+											</div>
+										)}
 									</div>
 								</div>
 							</div>
@@ -345,7 +356,7 @@ export default function ShopCart() {
 											<div className="tf-cart-total">
 												<LangText text="Promotion" />
 											</div>
-											<div className="tf-totals-total-value">{promotion.discountPrice}%</div>
+											<div className="tf-totals-total-value">{promotion.planName}</div>
 										</div>
 									) : null}
 

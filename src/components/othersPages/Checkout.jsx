@@ -92,14 +92,18 @@ export default function Checkout() {
 			values.grandTotalPrice = totalPrice;
 			if (promotion) {
 				values.promotionPlanId = promotion.id;
-				const discountPrice = promotion ? totalPrice * (promotion.discountPrice / 100.0) : 0.0;
-				values.youSave += discountPrice;
+				if (promotion.discountPrice > 0) {
+					const discountPrice = promotion ? totalPrice * (promotion.discountPrice / 100.0) : 0.0;
+					values.youSave += discountPrice;
+				}
 			}
 
 			if (coupon) {
 				const couponPrice = coupon.type === "USD" ? coupon.couponPrice : (coupon.couponPrice / 100.0) * totalPrice;
 				values.youSave += couponPrice;
 				values.coupon = coupon.couponCode;
+			} else {
+				values.coupon = "";
 			}
 			values.grandTotalPrice = values.grandTotalPrice - values.youSave;
 
@@ -111,7 +115,7 @@ export default function Checkout() {
 			const TOKEN = Cookies.get("USER_TOKEN");
 
 			if (inactiveProduct.length > 0) {
-				toast.error('Please remove close product before checkout.');
+				toast.error("Please remove close product before checkout.");
 				openCartModal();
 			} else {
 				if (TOKEN && TOKEN != "") {
@@ -224,6 +228,7 @@ export default function Checkout() {
 				.catch((err) => {
 					console.error("Error:", err);
 					toast.error("Something went wrong!");
+					setErrMessage("Coupon is invalid!");
 				})
 				.finally(() => setApplying(false));
 		} else {
@@ -236,7 +241,6 @@ export default function Checkout() {
 		if (productQty > 0) {
 			checkPromotion(productQty);
 		}
-		
 	}, [cartProducts, totalPrice]);
 
 	useEffect(() => {
@@ -421,7 +425,14 @@ export default function Checkout() {
 															<div className="info">
 																<p className="name">
 																	{elm.title}
-																	{inactiveProduct.includes(elm.id) ? <small className="text-danger" style={{fontWeight: "bold"}}>{" "}(CLOSED)</small> : ''}
+																	{inactiveProduct.includes(elm.id) ? (
+																		<small className="text-danger" style={{ fontWeight: "bold" }}>
+																			{" "}
+																			(CLOSED)
+																		</small>
+																	) : (
+																		""
+																	)}
 																</p>
 																{elm.color ? (
 																	<div className="variant" style={{ "--meta-variant-color": elm.color.value }}>
@@ -459,8 +470,15 @@ export default function Checkout() {
 														<div className="content">
 															<div className="info">
 																<p className="name">
-																	{elm.title} 
-																	{inactiveProduct.includes(elm.id) ? <small className="text-danger" style={{fontWeight: "bold"}}>{" "}(CLOSED)</small> : ''}
+																	{elm.title}
+																	{inactiveProduct.includes(elm.id) ? (
+																		<small className="text-danger" style={{ fontWeight: "bold" }}>
+																			{" "}
+																			(CLOSED)
+																		</small>
+																	) : (
+																		""
+																	)}
 																</p>
 																{elm.color ? (
 																	<div className="variant" style={{ "--meta-variant-color": elm.color.value }}>
