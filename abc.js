@@ -1,8 +1,8 @@
 module.exports = {
   apps: [{
-    name: "hailey-app",
+    name: "hailey-production-app",
     script: "npm",
-    args: "start",
+    args: "start-production",
     instances: 1,
     autorestart: true,
     watch: false,
