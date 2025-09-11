@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start --port=3002",
-    "start-production": "next start --port=3003",
+    "start": "next start -p",
     "lint": "next lint"
   },
   "dependencies": {
@@ -23,7 +22,7 @@
     "i18next-browser-languagedetector": "^8.1.0",
     "i18next-http-backend": "^3.0.2",
     "js-cookie": "^3.0.5",
-    "next": "15.3.2",
+    "next": "^15.5.3",
     "nextjs-toploader": "^3.8.16",
     "photoswipe": "^5.4.4",
     "rc-slider": "^11.1.8",
