@@ -2970,9 +2970,31 @@ header.header-bg {
   margin-bottom: 28px;
 }
 
+.footer ul.footer-menu-list li a {
+  position: relative;
+}
+
+.footer ul.footer-menu-list li a::before {
+  content: "";
+  width: 0;
+  height: 1px;
+  top: 80%;
+  position: absolute;
+  left: auto;
+  right: 0;
+  z-index: 1;
+  transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) 0s;
+  background: var(--main);
+}
+
 .footer ul.footer-menu-list li a:hover {
   color: var(--main);
-  text-decoration: underline;
+}
+
+.footer ul.footer-menu-list li a:hover::before {
+  width: 100%;
+  left: 0;
+  right: auto;
 }
 
 .footer .footer-newsletter form {
@@ -3113,7 +3135,7 @@ header.header-bg {
 }
 
 .footer.background-gray {
-  background-color: #F6F6F6;
+  background-color: #f6f6f6;
 }
 
 .footer.background-gray .footer-body::before {
@@ -6769,7 +6791,6 @@ header.header-bg {
 
 .offcanvas-backdrop {
   background-color: var(--backdrop);
-  cursor: url("/images/item/cursor-close.svg"), auto;
 }
 
 .offcanvas-backdrop.show {
@@ -6787,10 +6808,6 @@ header.header-bg {
 
 .modal-backdrop.show {
   opacity: 1;
-}
-
-.modal {
-  cursor: url("/images/item/cursor-close.svg"), auto;
 }
 
 .modal.show .modal-dialog {
@@ -24610,7 +24627,7 @@ html[dir=rtl] .swiper-wrapper {
   height: 26px;
   width: 26px;
   padding: 1px;
-  border: 3px solid rgba(0, 0, 0, 0.7725490196);
+  border: 2px solid rgba(0, 0, 0, 0.7725490196);
 }
 
 .modal-shopping-cart.fullRight .modal-dialog .modal-content {

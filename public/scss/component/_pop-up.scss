@@ -7,7 +7,7 @@
 
 .offcanvas-backdrop {
 	background-color: var(--backdrop);
-	cursor: url("/images/item/cursor-close.svg"), auto;
+	// cursor: url("/images/item/cursor-close.svg"), auto;
 
 	&.show {
 		opacity: 1;
@@ -36,7 +36,7 @@
 //     z-index: 1061 !important;
 // }
 .modal {
-	cursor: url("/images/item/cursor-close.svg"), auto;
+	// cursor: url("/images/item/cursor-close.svg"), auto;
 	&.show {
 		.modal-dialog {
 			transform: none;
