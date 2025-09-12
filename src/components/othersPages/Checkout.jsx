@@ -531,7 +531,7 @@ export default function Checkout() {
 												</div>
 											</div>
 										)}
-										{promotion && promotion?.discountPrice == 0 ? (
+										{promotion && promotion?.gift ? (
 											<div className="promotion-gift" style={{backgroundImage: `url(${api.RESOURCE}${promotion.gift})`}}>
 												<img src={`${api.RESOURCE}${promotion.gift}`} alt="" />
 												<div className="promotion-gift-content">
