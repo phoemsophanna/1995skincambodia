@@ -318,7 +318,7 @@ export default function ShopCart() {
 											</div>
 										)}
 
-										{promotion && (
+										{promotion && promotion.gift ? (
 											<div className="container">
 												<div className="row align-items-center mt-5 mb-5">
 													<div className="col-12 fs-16"><strong>Promotion Gift</strong>: {promotion.planName}</div>
@@ -327,7 +327,7 @@ export default function ShopCart() {
 													</div>
 												</div>
 											</div>
-										)}
+										) : null}
 									</div>
 								</div>
 							</div>

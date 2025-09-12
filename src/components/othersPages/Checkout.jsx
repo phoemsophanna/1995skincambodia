@@ -143,7 +143,8 @@ export default function Checkout() {
 	const checkout = async () => {
 		const formData = new FormData();
 
-		formData.append("currency", selectedCurrency?.value);
+		// formData.append("currency", selectedCurrency?.value);
+		formData.append("currency", "us");
 		formData.append("paymentOption", checkoutForm.values.paymentOption);
 		formData.append("acceptTermCondition", checkoutForm.values.acceptTermCondition);
 		formData.append("location", checkoutForm.values.location);
@@ -530,6 +531,15 @@ export default function Checkout() {
 												</div>
 											</div>
 										)}
+										{promotion && promotion?.discountPrice == 0 ? (
+											<div className="promotion-gift" style={{backgroundImage: `url(${api.RESOURCE}${promotion.gift})`}}>
+												<img src={`${api.RESOURCE}${promotion.gift}`} alt="" />
+												<div className="promotion-gift-content">
+													<p>Promotion Gift</p>
+													<h3>{promotion.planName}</h3>
+												</div>
+											</div>
+										) : null}
 										{cartProducts.length > 0 && (
 											<>
 												<div className="coupon-box" style={{ alignItems: "flex-start" }}>
@@ -563,7 +573,7 @@ export default function Checkout() {
 														<p className="total">${totalPrice.toFixed(2)}</p>
 													)}
 												</div>
-												{promotion ? (
+												{promotion && promotion?.discountPrice > 0 ? (
 													<div className="d-flex justify-content-between line pb_20">
 														<p>
 															<LangText text="Promotion" /> (
