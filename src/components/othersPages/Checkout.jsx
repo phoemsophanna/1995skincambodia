@@ -58,7 +58,7 @@ export default function Checkout() {
 			acceptTermCondition: [],
 			location: user ? user.location : "",
 			address: user ? user.address : "",
-			fullName: user ? `${user.firstName} ${user.lastName}` : "",
+			fullName: user ? user.name : "",
 			firstName: user ? user.firstName : "",
 			lastName: user ? user.lastName : "",
 			receiverPhone: user ? user.phone : "",
@@ -82,10 +82,6 @@ export default function Checkout() {
 			paymentOption: Yup.string().required(t("Please select your payment method!")),
 		}),
 		onSubmit: async (values) => {
-			const name = values.fullName.split(" ");
-			values.firstName = name.length > 0 ? name[0] : "";
-			values.lastName = name.length > 1 ? name[1] : "";
-
 			values.products = cartProducts?.map((value) => ({ ...value, color: value?.color ? value?.color : null }));
 			values.subTotalPrice = totalPrice;
 			values.shippingType = isFreeDelivery;

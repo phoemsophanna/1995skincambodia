@@ -155,7 +155,7 @@ export default function AccountEdit() {
 							Phone Number
 						</label>
 					</div>
-					<div className="tf-field style-1 mb_15">
+					{/* <div className="tf-field style-1 mb_15">
 						<input
 							className="tf-field-input tf-input"
 							placeholder=" "
@@ -169,7 +169,7 @@ export default function AccountEdit() {
 						<label className="tf-field-label fw-4 text_black-2" htmlFor="property3">
 							Email
 						</label>
-					</div>
+					</div> */}
 					<div className="tf-field style-1 mb_15">
 						<input
 							className="tf-field-input tf-input"

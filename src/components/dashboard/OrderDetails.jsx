@@ -119,6 +119,17 @@ export default function OrderDetails({ orderNumber }) {
 						"FREE"
 					)}
 				</div>
+				<div className="item">
+					{order?.promotion && order?.promotion?.gift ? (
+						<div className="promotion-gift" style={{backgroundImage: `url(${api.RESOURCE}${order?.promotion?.gift})`}}>
+							<img src={`${api.RESOURCE}${order?.promotion?.gift}`} alt="" />
+							<div className="promotion-gift-content">
+								<p>Promotion Gift</p>
+								<h3>{order?.promotion?.planName}</h3>
+							</div>
+						</div>
+					) : null}
+				</div>
 			</div>
 			<div className="widget-tabs style-has-border widget-order-tab">
 				<ul className="widget-menu-tab">
