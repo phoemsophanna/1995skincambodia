@@ -39,7 +39,9 @@ export const userSlice = createSlice({
 	reducers: {
 		setToken: (state, { payload }) => {
 			state.token = payload;
-			Cookies.set("USER_TOKEN", payload);
+			const expirationDate = new Date();
+			expirationDate.setDate(expirationDate.getDate() + 30);
+			Cookies.set("USER_TOKEN", payload, { expires: expirationDate, secure: true, sameSite: 'Strict' });
 		},
 		removeToken: (state, { payload }) => {
 			state.token = "";
