@@ -37,7 +37,7 @@ export default function Checkout() {
 	const [coupon, setCoupon] = useState(null);
 	const [payment, setPayment] = useState(null);
 	const [payWayObj, setPayWayObj] = useState(null);
-	const [minusTotal, setMinusTotal] = useState(0.0);
+	const [minusPromotionPrice, setMinusPromotionPrice] = useState(0.0);
 	const [inactiveProduct, setInactiveProduct] = useState([]);
 	const dispatch = useDispatch();
 
@@ -49,7 +49,6 @@ export default function Checkout() {
 			}
 			return accumulator + (!product?.isFreeDelivery ? product.quantity * price : 0.0);
 		}, 0);
-		setMinusTotal(notIncludeFreeDelivery);
 		setIsFreeDelivery(freeDeliveryCharge.from < (totalPrice - notIncludeFreeDelivery) ? "FREE" : "PAID");
 	}, [freeDeliveryCharge, totalPrice]);
 
@@ -263,7 +262,14 @@ export default function Checkout() {
 			})
 			.then((res) => {
 				const pL = res.data.result;
-				setPromotionPrice(pL ? (pL.discountPrice / 100.0) * totalPrice : 0.0);
+				const notIncludePromotion = cartProducts?.reduce((accumulator, product) => {
+					let price = product.price;
+					if (product.discount > 0) {
+						price = product.price - product.discount;
+					}
+					return accumulator + (!product?.isPromotionGift ? product.quantity * price : 0.0);
+				}, 0);
+				setPromotionPrice(pL ? (pL.discountPrice / 100.0) * (totalPrice - notIncludePromotion) : 0.0);
 				setPromotion(pL);
 			})
 			.catch((err) => {
