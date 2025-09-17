@@ -26,7 +26,7 @@ export default function Checkout() {
 	const { cartProducts, setCartProducts, totalPrice, user, selectedCurrency } = useContextElement();
 	const { t } = useTranslation();
 	const { provinces, freeDeliveryCharge, paymentMethods, paymentNote } = useSelector((state) => state.master);
-	const [isFreeDelivery, setIsFreeDelivery] = useState(false);
+	const [isFreeDelivery, setIsFreeDelivery] = useState('');
 	const [deliveryFee, setDeliveryFee] = useState(0.0);
 	const [isLoading, setLoading] = useState(false);
 	const router = useRouter();
@@ -37,11 +37,20 @@ export default function Checkout() {
 	const [coupon, setCoupon] = useState(null);
 	const [payment, setPayment] = useState(null);
 	const [payWayObj, setPayWayObj] = useState(null);
+	const [minusTotal, setMinusTotal] = useState(0.0);
 	const [inactiveProduct, setInactiveProduct] = useState([]);
 	const dispatch = useDispatch();
 
 	useEffect(() => {
-		setIsFreeDelivery(freeDeliveryCharge.from < totalPrice ? "FREE" : "PAID");
+		const notIncludeFreeDelivery = cartProducts?.reduce((accumulator, product) => {
+			let price = product.price;
+			if (product.discount > 0) {
+				price = product.price - product.discount;
+			}
+			return accumulator + (!product?.isFreeDelivery ? product.quantity * price : 0.0);
+		}, 0);
+		setMinusTotal(notIncludeFreeDelivery);
+		setIsFreeDelivery(freeDeliveryCharge.from < (totalPrice - notIncludeFreeDelivery) ? "FREE" : "PAID");
 	}, [freeDeliveryCharge, totalPrice]);
 
 	useEffect(() => {
@@ -234,10 +243,8 @@ export default function Checkout() {
 	};
 
 	useEffect(() => {
-		const productQty = cartProducts?.reduce((ac, c) => ac + c.quantity, 0);
-		if (productQty > 0) {
-			checkPromotion(productQty);
-		}
+		const productQty = cartProducts?.reduce((ac, c) => ac + (c?.isPromotionGift ? c.quantity : 0), 0);
+		checkPromotion(productQty);
 	}, [cartProducts, totalPrice]);
 
 	useEffect(() => {
@@ -261,6 +268,8 @@ export default function Checkout() {
 			})
 			.catch((err) => {
 				console.error("Error:", err);
+				setPromotionPrice(0.0);
+				setPromotion(null);
 			});
 	};
 

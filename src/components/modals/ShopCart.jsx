@@ -14,6 +14,7 @@ export default function ShopCart() {
 	const router = useRouter();
 	const dispatch = useDispatch();
 	const [promotionPrice, setPromotionPrice] = useState(0.0);
+	const [minusTotal, setMinusTotal] = useState(0.0);
 	const [promotion, setPromotion] = useState(null);
 	const { cartProducts, totalPrice, setCartProducts, selectedCurrency, user } = useContextElement();
 	const { freeDeliveryCharge, deliveryNote, deliveryNoteZero, textViewCart, textLoginViewCart } = useSelector((state) => state.master);
@@ -47,10 +48,16 @@ export default function ShopCart() {
 	};
 
 	useEffect(() => {
-		const productQty = cartProducts?.reduce((ac, c) => ac + c.quantity, 0);
-		if (productQty > 0) {
-			checkPromotion(productQty);
-		}
+		const productQty = cartProducts?.reduce((ac, c) => ac + (c?.isPromotionGift ? c.quantity : 0), 0);
+		const notIncludeFreeDelivery = cartProducts?.reduce((accumulator, product) => {
+			let price = product.price;
+			if (product.discount > 0) {
+				price = product.price - product.discount;
+			}
+			return accumulator + (!product?.isFreeDelivery ? product.quantity * price : 0.0);
+		}, 0);
+		setMinusTotal(notIncludeFreeDelivery);
+		checkPromotion(productQty);
 	}, [cartProducts, totalPrice]);
 
 	const checkPromotion = async (qty) => {
@@ -70,6 +77,8 @@ export default function ShopCart() {
 			})
 			.catch((err) => {
 				console.error("Error:", err);
+				setPromotionPrice(0.0);
+				setPromotion(null);
 			});
 	};
 
@@ -90,9 +99,9 @@ export default function ShopCart() {
 									<span
 										style={{
 											width:
-												(totalPrice / parseFloat(freeDeliveryCharge.from)) * 100 >= 100
+												((totalPrice - minusTotal) / parseFloat(freeDeliveryCharge.from)) * 100 >= 100
 													? "calc(100% + 21px)"
-													: `calc(${(totalPrice / parseFloat(freeDeliveryCharge.from)) * 100}% + 21px)`,
+													: `calc(${((totalPrice - minusTotal) / parseFloat(freeDeliveryCharge.from)) * 100}% + 21px)`,
 										}}
 									>
 										<div className="progress-car">
@@ -321,9 +330,11 @@ export default function ShopCart() {
 										{promotion && promotion.gift ? (
 											<div className="container">
 												<div className="row align-items-center mt-5 mb-5">
-													<div className="col-12 fs-16"><strong>Promotion Gift</strong>: {promotion.planName}</div>
+													<div className="col-12 fs-16">
+														<strong>Promotion Gift</strong>: {promotion.planName}
+													</div>
 													<div className="col-12 mt-3">
-														<img src={`${api.RESOURCE}${promotion.gift}`} alt="promotion" style={{width: "100%", borderRadius: "16px"}} />
+														<img src={`${api.RESOURCE}${promotion.gift}`} alt="promotion" style={{ width: "100%", borderRadius: "16px" }} />
 													</div>
 												</div>
 											</div>
