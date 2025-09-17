@@ -97,7 +97,14 @@ export default function Checkout() {
 			if (promotion) {
 				values.promotionPlanId = promotion.id;
 				if (promotion.discountPrice > 0) {
-					const discountPrice = promotion ? totalPrice * (promotion.discountPrice / 100.0) : 0.0;
+					const notIncludePromotion = cartProducts?.reduce((accumulator, product) => {
+						let price = product.price;
+						if (product.discount > 0) {
+							price = product.price - product.discount;
+						}
+						return accumulator + (!product?.isPromotionGift ? product.quantity * price : 0.0);
+					}, 0);
+					const discountPrice = promotion ? (totalPrice - notIncludePromotion) * (promotion.discountPrice / 100.0) : 0.0;
 					values.youSave += discountPrice;
 				}
 			}
