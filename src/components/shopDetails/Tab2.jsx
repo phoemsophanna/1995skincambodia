@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-export default function Tab2({ desc, howToUse, returnPolicies, shipping }) {
+export default function Tab2({ desc, additionalInformation, howToUse, returnPolicies, shipping }) {
 	const [activeTab, setActiveTab] = useState(1);
 
 	return (
@@ -19,32 +19,42 @@ export default function Tab2({ desc, howToUse, returnPolicies, shipping }) {
 								</div>
 							</div>
 						) : null}
-						{howToUse ? (
+						{additionalInformation ? (
 							<div className={`flat-toggle style-2 ${activeTab == 2 ? "active" : ""}`}>
 								<div onClick={() => setActiveTab((pre) => (pre == 2 ? -1 : 2))} className={`toggle-title ${activeTab == 2 ? "active" : ""}`}>
 									Additional Information
 								</div>
 								<div className={`toggle-content ${activeTab == 2 ? "active" : ""}`} style={{ display: "block" }}>
+									<div dangerouslySetInnerHTML={{ __html: additionalInformation }}></div>
+								</div>
+							</div>
+						) : null}
+						{howToUse ? (
+							<div className={`flat-toggle style-2 ${activeTab == 3 ? "active" : ""}`}>
+								<div onClick={() => setActiveTab((pre) => (pre == 3 ? -1 : 3))} className={`toggle-title ${activeTab == 3 ? "active" : ""}`}>
+									How To Use
+								</div>
+								<div className={`toggle-content ${activeTab == 3 ? "active" : ""}`} style={{ display: "block" }}>
 									<div dangerouslySetInnerHTML={{ __html: howToUse }}></div>
 								</div>
 							</div>
 						) : null}
 						{returnPolicies ? (
-							<div className={`flat-toggle style-2 ${activeTab == 3 ? "active" : ""}`}>
-								<div onClick={() => setActiveTab((pre) => (pre == 3 ? -1 : 3))} className={`toggle-title ${activeTab == 3 ? "active" : ""}`}>
+							<div className={`flat-toggle style-2 ${activeTab == 4 ? "active" : ""}`}>
+								<div onClick={() => setActiveTab((pre) => (pre == 4 ? -1 : 4))} className={`toggle-title ${activeTab == 4 ? "active" : ""}`}>
 									Return Policies
 								</div>
-								<div className={`toggle-content ${activeTab == 3 ? "active" : ""}`} style={{ display: "block" }}>
+								<div className={`toggle-content ${activeTab == 4 ? "active" : ""}`} style={{ display: "block" }}>
 									<div dangerouslySetInnerHTML={{ __html: returnPolicies }}></div>
 								</div>
 							</div>
 						) : null}
 						{shipping ? (
-							<div className={`flat-toggle style-2 ${activeTab == 4 ? "active" : ""}`}>
-								<div onClick={() => setActiveTab((pre) => (pre == 4 ? -1 : 4))} className={`toggle-title ${activeTab == 4 ? "active" : ""}`}>
+							<div className={`flat-toggle style-2 ${activeTab == 5 ? "active" : ""}`}>
+								<div onClick={() => setActiveTab((pre) => (pre == 5 ? -1 : 5))} className={`toggle-title ${activeTab == 5 ? "active" : ""}`}>
 									Shipping
 								</div>
-								<div className={`toggle-content ${activeTab == 4 ? "active" : ""}`} style={{ display: "block" }}>
+								<div className={`toggle-content ${activeTab == 5 ? "active" : ""}`} style={{ display: "block" }}>
 									<div className="tf-page-privacy-policy" dangerouslySetInnerHTML={{ __html: shipping }}></div>
 								</div>
 							</div>

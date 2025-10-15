@@ -459,6 +459,7 @@ export default function Details8({ product }) {
 									</div>
 									<Tab2
 										desc={product?.description}
+										additionalInformation={product?.additionalInformation}
 										howToUse={product?.howToUse}
 										shipping={product?.shipping}
 										returnPolicies={product?.returnPolicies}
