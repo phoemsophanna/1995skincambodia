@@ -24074,6 +24074,10 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
   padding-bottom: 22px !important;
 }
 
+.toggle-description-tab .toggle-content ul, .toggle-description-tab .toggle-content li {
+  list-style: inside;
+}
+
 #wrapper-menu-navigation ul li {
   position: relative !important;
 }

@@ -5,17 +5,38 @@ import CurrencySelect from "../common/CurrencySelect";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useContextElement } from "@/context/Context";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { closeModal } from "@/utlis/closeModal";
 import dynamic from "next/dynamic";
+import { useTranslation } from "react-i18next";
+import { fetchCategoryData, switchLang } from "@/features/masterSlice";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function MobileMenu() {
 	const router = useRouter();
-	const { categories, contact } = useSelector((state) => state.master);
+	const { categories, contact, lang } = useSelector((state) => state.master);
 	const [menuList, setMenuList] = useState([]);
 	const { user } = useContextElement();
 	const pathname = usePathname();
+
+	const { i18n } = useTranslation();
+	const [selected, setSelected] = useState(null);
+	const dispatch = useDispatch();
+
+	const toggleLanguage = (language) => {
+		dispatch(switchLang(language));
+		dispatch(fetchCategoryData(language));
+		i18n.changeLanguage(language);
+	};
+
+	useEffect(() => {
+		if (lang) {
+			setSelected(lang);
+		} else {
+			setSelected("ENG");
+		}
+	}, [lang]);
+
 	const isMenuActive = (menuItem) => {
 		let active = false;
 		if (menuItem.href?.includes("/")) {
@@ -222,10 +243,10 @@ export default function MobileMenu() {
 							</a>
 						</div>
 						<div className="tf-languages">
-							<button type="button" className="btn-flag  ms-0">
+							<button type="button" className={`btn-flag${selected === "KHM" ? ' active' : ''} ms-0`} onClick={() => toggleLanguage("KHM")}>
 								<img src="/images/country/kh.svg" alt="" />
 							</button>
-							<button type="button" className="btn-flag">
+							<button type="button" className={`btn-flag${selected === "ENG" ? ' active' : ''}`} onClick={() => toggleLanguage("ENG")}>
 								<img src="/images/country/us.svg" alt="" />
 							</button>
 						</div>
