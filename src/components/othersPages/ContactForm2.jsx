@@ -157,7 +157,7 @@ export default function ContactForm2() {
 						</div>
 						<div className="send-wrap row justify-content-between align-items-center">
 							<div className="col-lg-6">
-								<ReCAPTCHA ref={recaptchaRef} sitekey="6LcfXFYrAAAAAEnPo5R773zI8_CZskVXioTPhdim" onChange={handleRecaptcha} />
+								<ReCAPTCHA ref={recaptchaRef} sitekey="6LeClfErAAAAAOJY-JROPsjQX4GcCZovJuDV2A4x" onChange={handleRecaptcha} />
 							</div>
 							<div className="col-lg-4">
 								{isLoading ? (
