@@ -24748,9 +24748,14 @@ html[dir=rtl] .swiper-wrapper {
 }
 
 .dashboard-nav {
-  background-color: #f1f1f1;
+  /* background-color: #f1f1f1;
+  padding: 1.25rem 1rem;
+  border-radius: 1rem; */
+  background-color: #fffaf6;
   padding: 1.25rem 1rem;
   border-radius: 1rem;
+  border: 1px solid #fff3ea;
+  box-shadow: 1px 1px 10px #efefef;
 }
 
 .dashboard-nav .my-account-profile-wrapper {
@@ -24812,16 +24817,19 @@ html[dir=rtl] .swiper-wrapper {
   display: flex;
   align-items: center;
   line-height: 1;
+  color: #47341e;
 }
 
 .dashboard-nav .my-account-nav .my-account-nav-item:hover {
-  background-color: #000;
+  background-color: #47341e;
+  /* background-color: #000; */
   color: #fff;
   font-weight: 500;
 }
 
 .dashboard-nav .my-account-nav .my-account-nav-item.active {
-  background-color: #000;
+  background-color: #47341e;
+  /* background-color: #000; */
   color: #fff;
   font-weight: 500;
 }
@@ -25015,4 +25023,8 @@ html[dir=rtl] .swiper-wrapper {
 
 .tf-product-media-wrap .thumbs-slider #gallery-swiper-started {
   height: auto !important;
+}
+
+#embed_map iframe {
+  border-radius: 25px;
 }

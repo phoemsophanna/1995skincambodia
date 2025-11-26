@@ -35,7 +35,7 @@ export default function DashboardNav() {
 					{ href: "/my-account", label: <LangText text="Dashboard" />, icon: 'icon-home' },
 					{ href: "/my-account-orders", label: <LangText text="Orders" />, icon: 'icon-shopping' },
 					{ href: "/my-account-edit", label: <LangText text="Account Details" />, icon: 'icon-user' },
-					{ href: "/my-account-wishlist", label: <LangText text="Wishlist" />, icon: 'icon-heart' },
+					// { href: "/my-account-wishlist", label: <LangText text="Wishlist" />, icon: 'icon-heart' },
 				].map((link, index) => (
 					<li key={index}>
 						<Link href={link.href} className={`my-account-nav-item ${pathname == link.href ? "active" : ""}`}>

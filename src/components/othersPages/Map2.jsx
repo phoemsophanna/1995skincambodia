@@ -12,11 +12,10 @@ export default function Map2() {
 		setC(contact);
 	}, [contact]);
 	return (
-		<section className="flat-spacing-9">
+		<section className="flat-spacing-9 bg_f3f5f5">
 			<div className="container">
 				<div className="tf-grid-layout gap-0 lg-col-2">
-          <div id="embed_map" className="w-100" dangerouslySetInnerHTML={{__html: contact?.embedMap }}></div>
-					<div className="tf-content-left">
+					<div className="tf-content-right">
 						<div className="sticky-top">
 							<h5 className="mb_20">
 								<LangText text="Visit Our Store" />
@@ -94,6 +93,7 @@ export default function Map2() {
 							</div>
 						</div>
 					</div>
+          			<div id="embed_map" className="w-100" dangerouslySetInnerHTML={{__html: contact?.embedMap }}></div>
 				</div>
 			</div>
 		</section>

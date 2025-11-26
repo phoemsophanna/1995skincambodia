@@ -20,7 +20,7 @@ const Contact = () => {
 			{/* <ContactForm /> */}
 			{/* <Map /> */}
 			<Map2 />
-      		<ContactForm2 />
+      		{/* <ContactForm2 /> */}
 		</Layout>
 	);
 };
