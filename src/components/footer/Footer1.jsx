@@ -38,7 +38,7 @@ export default function Footer1({ bgColor = "" }) {
 				<div className="footer-body">
 					<div className="container">
 						<div className="row">
-							<div className="col-xl-3 col-12">
+							{/* <div className="col-xl-3 col-12">
 								<div className="footer-infor">
 									<div className="footer-heading">
 										<h6>
@@ -49,16 +49,18 @@ export default function Footer1({ bgColor = "" }) {
 										{contact?.aboutCompany}
 									</p>
 								</div>
-							</div>
-							<div className="col-xl-3 col-12 footer-col-block">
+							</div> */}
+							<div className="col-xl-4 col-12 footer-col-block">
 								<div className="footer-heading footer-heading-desktop">
 									<h6>
-										<LangText text="ABOUT US" />
+										{/* <LangText text="ABOUT US" /> */}
+										1995SKIN
 									</h6>
 								</div>
 								<div className="footer-heading footer-heading-moblie">
 									<h6>
-										<LangText text="ABOUT US" />
+										{/* <LangText text="ABOUT US" /> */}
+										1995SKIN
 									</h6>
 								</div>
 								<ul className="footer-menu-list tf-collapse-content">
@@ -76,15 +78,15 @@ export default function Footer1({ bgColor = "" }) {
 									))}
 								</ul>
 							</div>
-							<div className="col-xl-3 col-12 footer-col-block">
+							<div className="col-xl-4 col-12 footer-col-block">
 								<div className="footer-heading footer-heading-desktop">
 									<h6>
-										<LangText text="CUSTOMER CARE" />
+										<LangText text="ORDER" />
 									</h6>
 								</div>
 								<div className="footer-heading footer-heading-moblie">
 									<h6>
-										<LangText text="CUSTOMER CARE" />
+										<LangText text="ORDER" />
 									</h6>
 								</div>
 								<ul className="footer-menu-list tf-collapse-content">
@@ -117,7 +119,7 @@ export default function Footer1({ bgColor = "" }) {
 								</ul>
 							</div>
 
-							<div className="col-xl-3 col-12">
+							<div className="col-xl-4 col-12">
 								<div className="footer-newsletter footer-col-block">
 									<div className="footer-heading footer-heading-desktop">
 										<h6 style={{ textTransform: "uppercase" }}>
@@ -193,7 +195,7 @@ export default function Footer1({ bgColor = "" }) {
 							<div className="col-12">
 								<div className="footer-bottom-wrap d-flex gap-20 flex-wrap justify-content-between align-items-center">
 									<div className="footer-menu_item">
-										© {new Date().getFullYear()} HAILEY CAMBODIA. All Rights Reserved | Designed by:{" "}
+										© {new Date().getFullYear()} 1995SKIN CAMBODIA. All Rights Reserved | Designed by:{" "}
 										<a href="https://www.camgotech.com" target="_blank">
 											www.camgotech.com
 										</a>

@@ -6,7 +6,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 	const howToUseRef = useRef();
 
 	return (
-		<section className="flat-spacing-1 pt_0">
+		<section className="flat-spacing-1 pt_0 pb_0">
 			<div className="row" ref={howToUseRef}>
 				<div className="col-12">
 					<div className="flat-accordion has-btns toggle-description-tab">
@@ -17,7 +17,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 										setActiveTab((pre) => (pre == 1 ? -1 : 1));
 										howToUseRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
 									}}
-									className={`toggle-title ${activeTab == 1 ? "active" : ""}`}
+									className={`toggle-title bg_fff8f4 ${activeTab == 1 ? "active" : ""}`}
 								>
 									Description
 								</div>
@@ -33,7 +33,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 										setActiveTab((pre) => (pre == 2 ? -1 : 2));
 										howToUseRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
 									}}
-									className={`toggle-title ${activeTab == 2 ? "active" : ""}`}
+									className={`toggle-title bg_fff8f4 ${activeTab == 2 ? "active" : ""}`}
 								>
 									Additional Information
 								</div>
@@ -49,7 +49,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 										setActiveTab((pre) => (pre == 3 ? -1 : 3));
 										howToUseRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
 									}}
-									className={`toggle-title ${activeTab == 3 ? "active" : ""}`}
+									className={`toggle-title bg_fff8f4 ${activeTab == 3 ? "active" : ""}`}
 								>
 									How To Use
 								</div>
@@ -65,7 +65,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 										setActiveTab((pre) => (pre == 4 ? -1 : 4));
 										howToUseRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
 									}}
-									className={`toggle-title ${activeTab == 4 ? "active" : ""}`}
+									className={`toggle-title bg_fff8f4 ${activeTab == 4 ? "active" : ""}`}
 								>
 									Return Policies
 								</div>
@@ -81,7 +81,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 										setActiveTab((pre) => (pre == 5 ? -1 : 5));
 										howToUseRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
 									}}
-									className={`toggle-title ${activeTab == 5 ? "active" : ""}`}
+									className={`toggle-title bg_fff8f4 ${activeTab == 5 ? "active" : ""}`}
 								>
 									Shipping
 								</div>

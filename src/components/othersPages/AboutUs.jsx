@@ -49,19 +49,18 @@ const AboutUs = () => {
 					<div className="heading text-center text-uppercase">{model?.title}</div>
 				</div>
 			</div>
-			<section className="flat-spacing-12">
+			<section className="flat-spacing-12 bg_f3f5f5" style={{paddingBottom: "1px", paddingTop: "1px"}}>
 				<div className="container">
-					<div className="tf-timeline-wrap position-relative">
-						<div className="tf-timeline-line" />
+					<div className="position-relative">
+						<div />
 						{model ? (
-							<div className="tf-timeline-item z-2 position-relative">
-								<div className="tf-timeline-inner d-flex align-items-center justify-content-between tf-timeline-content-end">
-									<span className="tf-timeline-time">{model?.title}</span>
-									<div className="tf-timeline-content">
+							<div className="z-2 position-relative">
+								<div className="tf-timeline-inner d-flex align-items-center justify-content-center tf-timeline-content-end">
+									<div className="tf-timeline-content order-lg-1 order-2">
 										<h4 className="tf-timeline-title" dangerouslySetInnerHTML={{ __html: model?.bannerTitle }}></h4>
 										<div className="tf-timeline-description">{model?.description}</div>
 									</div>
-									<div className="tf-timeline-image">
+									<div className="tf-timeline-image order-1 order-lg-2">
 										<img className="lazyload" data-="" alt="image" src={`${api.RESOURCE}${model?.image}`} width={800} height={593} />
 									</div>
 								</div>
@@ -69,14 +68,13 @@ const AboutUs = () => {
 						) : null}
 						{aboutList.map((value, index) =>
 							index % 2 == 0 ? (
-								<div className="tf-timeline-item z-2 position-relative" key={index}>
+								<div className="z-2 position-relative" key={index}>
 									<div className="tf-timeline-inner d-flex align-items-center justify-content-between">
-										<span className="tf-timeline-time">{value?.title}</span>
-										<div className="tf-timeline-content">
+										<div className="tf-timeline-content order-lg-1 order-2">
 											<h4 className="tf-timeline-title">{value?.title}</h4>
 											<div className="tf-timeline-description" dangerouslySetInnerHTML={{ __html: value?.desc }}></div>
 										</div>
-										<div className="tf-timeline-image">
+										<div className="tf-timeline-image order-lg-2 order-1">
 											<img
 												className="lazyload"
 												data-=""
@@ -89,14 +87,13 @@ const AboutUs = () => {
 									</div>
 								</div>
 							) : (
-								<div className="tf-timeline-item z-2 position-relative" key={index}>
+								<div className="z-2 position-relative" key={index}>
 									<div className="tf-timeline-inner d-flex align-items-center justify-content-between tf-timeline-content-end">
-										<span className="tf-timeline-time">{value?.title}</span>
-										<div className="tf-timeline-content">
+										<div className="tf-timeline-content order-lg-1 order-2">
 											<h4 className="tf-timeline-title">{value?.title}</h4>
 											<div className="tf-timeline-description" dangerouslySetInnerHTML={{ __html: value?.desc }}></div>
 										</div>
-										<div className="tf-timeline-image">
+										<div className="tf-timeline-image order-1 order-lg-2">
 											<img
 												className="lazyload"
 												data-=""

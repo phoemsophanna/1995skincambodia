@@ -40,7 +40,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										height: "370.97px",
 										width: "100%",
 										cursor: "pointer",
-										borderRadius: '5px'
+										borderRadius: '30px'
 									}}
 									pausedOverlay={
 										image.image ? (

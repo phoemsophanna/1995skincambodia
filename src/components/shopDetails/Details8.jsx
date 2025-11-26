@@ -77,7 +77,7 @@ export default function Details8({ product }) {
 	}, [product]);
 
 	return (
-		<section className="flat-spacing-1" style={{ maxWidth: "100vw", overflow: "clip" }}>
+		<section className="flat-spacing-1 bg_f3f5f5" style={{ maxWidth: "100vw", overflow: "clip" }}>
 			<div className="tf-main-product section-image-zoom">
 				<div className="container">
 					<div className="row">
@@ -341,7 +341,7 @@ export default function Details8({ product }) {
 									</div>
 									{!product?.isSet ? (
 										<div className="row align-items-end">
-											<div className="col-lg-6 mb-3 mb-lg-0">
+											<div className="col-lg-12 mb-3 mb-lg-0">
 												<div className="tf-product-info-quantity">
 													<div className="quantity-title mb-3">
 														<LangText text="Quantity" />: {product?.productQty}
@@ -349,7 +349,7 @@ export default function Details8({ product }) {
 													<Quantity setQuantity={setQuantity} bg="#f1f1f1" />
 												</div>
 											</div>
-											<div className="col-lg-6">
+											<div className="col-lg-12 add-to-cart-style" style={{marginTop: "20px"}}>
 												<div className="tf-product-info-buy-button">
 													<form onSubmit={(e) => e.preventDefault()} className="">
 														<a
@@ -389,7 +389,7 @@ export default function Details8({ product }) {
 										</div>
 									) : (
 										<div className="row align-items-end">
-											<div className="col-lg-6 mb-3 mb-lg-0">
+											<div className="col-lg-12 mb-3 mb-lg-0">
 												<div className="tf-product-info-quantity">
 													<div className="quantity-title mb-3">
 														<LangText text="Quantity" />:
@@ -401,7 +401,7 @@ export default function Details8({ product }) {
 													</div>
 												</div>
 											</div>
-											<div className="col-lg-6">
+											<div className="col-lg-12 add-to-cart-style" style={{marginTop: "20px"}}>
 												<div className="tf-product-info-buy-button">
 													<form onSubmit={(e) => e.preventDefault()} className="">
 														<a
@@ -432,14 +432,14 @@ export default function Details8({ product }) {
 
 									<p className="mb-2">Share product on social:</p>
 									<div className="tf-product-info-buy-button">
-										<a
+										{/* <a
 											onClick={() => addToWishlist(product.id)}
 											className="tf-product-btn-wishlist hover-tooltip box-icon bg_white wishlist btn-icon-action d-inline-flex"
 										>
 											<span className={`icon icon-heart ${isAddedtoWishlist(product.id) ? "added" : ""}`} />
 											<span className="tooltip"> {isAddedtoWishlist(product.id) ? "Already Wishlisted" : "Add to Wishlist"}</span>
 											<span className="icon icon-delete" />
-										</a>{" "}
+										</a>{" "} */}
 										<Link
 											href={`https://www.facebook.com/sharer/sharer.php?u=${api.APP_URL}/shop/${product?.id}`}
 											target="_blank"

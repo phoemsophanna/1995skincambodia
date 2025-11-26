@@ -10,27 +10,27 @@ import { Swiper, SwiperSlide } from "swiper/react";
 export default function Hero3() {
 	const [promotionsets, setPromotionsets] = useState([]);
 
-	const fetchPromotionSet = async () => {
-		await axios
-			.request({
-				method: "get",
-				maxBodyLength: Infinity,
-				url: `${api.BASE_URL}/promotionsets`,
-				headers: {
-					"Content-Type": "application/json",
-				},
-			})
-			.then((res) => {
-				setPromotionsets(res.data.data.promotionsets);
-			})
-			.catch((err) => {
-				console.error("Error:", err);
-			});
-	};
+	// const fetchPromotionSet = async () => {
+	// 	await axios
+	// 		.request({
+	// 			method: "get",
+	// 			maxBodyLength: Infinity,
+	// 			url: `${api.BASE_URL}/promotionsets`,
+	// 			headers: {
+	// 				"Content-Type": "application/json",
+	// 			},
+	// 		})
+	// 		.then((res) => {
+	// 			setPromotionsets(res.data.data.promotionsets);
+	// 		})
+	// 		.catch((err) => {
+	// 			console.error("Error:", err);
+	// 		});
+	// };
 
-	useEffect(() => {
-		fetchPromotionSet();
-	}, []);
+	// useEffect(() => {
+	// 	fetchPromotionSet();
+	// }, []);
 
 	return promotionsets.length > 0 ? (
 		<section className="flat-spacing-1 pb_0">

@@ -3,8 +3,8 @@ import TermCondition from "@/components/othersPages/TermCondition";
 import React from "react";
 
 export const metadata = {
-	title: "TERM & CONDITION | HAILEY CAMBODIA",
-	description: "HAILEY CAMBODIA",
+	title: "TERM & CONDITION | 1995Skin CAMBODIA",
+	description: "1995Skin CAMBODIA",
 };
 
 const TermConditionPage = () => {

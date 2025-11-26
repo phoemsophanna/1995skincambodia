@@ -8,7 +8,7 @@ import { api } from "@/utlis/config";
 import { formatCurrency } from "@/utlis/numberFormat";
 export const ProductCard = ({ product }) => {
 	const [currentImage, setCurrentImage] = useState(product.imgSrc);
-	const { setQuickAddItem, addToWishlist, isAddedtoWishlist, selectedCurrency } = useContextElement();
+	const { setQuickAddItem, addToWishlist, addProductToCart, isAddedtoWishlist, selectedCurrency } = useContextElement();
 	useEffect(() => {
 		setCurrentImage(product.imgSrc);
 	}, [product]);
@@ -43,23 +43,13 @@ export const ProductCard = ({ product }) => {
 					</div>
 				) : (
 					<>
-						<div className="list-product-btn">
-							{!product.isSet ? <a
-								href="#quick_add"
-								onClick={() => setQuickAddItem(product.id)}
-								data-bs-toggle="modal"
-								className="box-icon bg_white quick-add tf-btn-loading"
-							>
-								<span className="icon icon-bag" />
-								<span className="tooltip">Quick Add</span>
-							</a> : null}
-							
-							<a onClick={() => addToWishlist(product.id)} className="box-icon bg_white wishlist btn-icon-action">
+						{/* <div className="list-product-btn">
+							<a onClick={() => addToWishlist(product.id)} className="bg_white wishlist btn-icon-action">
 								<span className={`icon icon-heart ${isAddedtoWishlist(product.id) ? "added" : ""}`} />
 								<span className="tooltip">{isAddedtoWishlist(product.id) ? "Already Wishlisted" : "Add to Wishlist"}</span>
 								<span className="icon icon-delete" />
 							</a>
-						</div>
+						</div> */}
 						{product.countdown && (
 							<div className="countdown-box">
 								<div className="js-countdown">
@@ -97,14 +87,22 @@ export const ProductCard = ({ product }) => {
 					)
 				) : product?.discount ? (
 					<div className="product-pricing">
-						<span className="new-price">${(product.price - product.discount).toFixed(2)}</span>
-						<span className="old-price" style={{ marginLeft: "25px" }}>
+						<span className="old-price">
 							${product.price.toFixed(2)}
 						</span>
+						<span  style={{ marginLeft: "25px" }} className="new-price">${(product.price - product.discount).toFixed(2)}</span>
 					</div>
 				) : (
 					<span className="price">${product.price.toFixed(2)}</span>
 				)}
+
+				{!product.isSet ? <a
+					href="#"
+					onClick={() => addProductToCart(product.id, 1, null)}
+					className="bg_white quick-add tf-btn-loading"
+				>
+					Add To Cart
+				</a> : null}
 			</div>
 		</div>
 	);

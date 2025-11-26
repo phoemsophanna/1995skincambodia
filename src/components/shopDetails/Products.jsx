@@ -7,7 +7,7 @@ const LangText = dynamic(() => import("@/util/LangText"), {ssr: false});
 
 export default function Products({products}) {
 	return (
-		<section className="flat-spacing-1 pt_0">
+		<section className="flat-spacing-1 bg_fff8f4">
 			<div className="container">
 				<div className="flat-title mb-4">
 					<span className="title h2 line-height-1">RELATED PRODUCTS</span>

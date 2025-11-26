@@ -8,14 +8,14 @@ export default function Home() {
 export async function generateMetadata({ params, searchParams }, parent) {
 
 	return {
-		title: "HOME | HAILEY CAMBODIA",
+		title: "HOME | 1995SKIN CAMBODIA",
 		description: "BEAUTY BEGINS HERE-DISCOVER, CREATES, GLOW",
-		keywords: ["Hailey Cambodia", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
-		siteName: "Hailey Cambodia",
+		keywords: ["1995Skin Cambodia", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
+		siteName: "1995Skin Cambodia",
 		url: api.APP_URL,
 		authors: [{ name: "Camgotech", url: "https://camgotech.com" }],
 		openGraph: {
-			images: ['images/logo/logo.png'],
+			images: ['images/logo/1995-SKin-camboida.png'],
 		},
 	};
 }

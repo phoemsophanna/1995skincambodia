@@ -45,7 +45,7 @@ const Layout = ({ children }) => {
 		<>
 			<Context>
 				<div id="wrapper" className={a == 'KHM' ? 'khmer_language' : ''}>
-					<Topbar1 />
+					{/* <Topbar1 /> */}
 					<Header2 />
 					{children}
 					<Footer1 />

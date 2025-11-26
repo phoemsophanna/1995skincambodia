@@ -1,8 +1,8 @@
 import PrivacyPolicy from "@/components/othersPages/PrivacyPolicy";
 
 export const metadata = {
-	title: "PRIVACY POLICY | HAILEY CAMBODIA",
-	description: "HAILEY CAMBODIA",
+	title: "PRIVACY POLICY | 1995SKIN CAMBODIA",
+	description: "BEAUTY BEGINS HERE-DISCOVER, CREATES, GLOW",
 };
 
 const PrivacyPolicyPage = () => {

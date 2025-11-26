@@ -8,7 +8,7 @@ const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Collections({ products, title, desc }) {
 	return (
-		<section className="flat-spacing-1">
+		<section className="flat-spacing-1 bg_fff8f4">
 			<div className="container">
 				<div className="flat-title mb-5" style={{ gap: 0 }}>
 					<span className="title h2 line-height-1">{title}</span>
@@ -35,11 +35,19 @@ export default function Collections({ products, title, desc }) {
 									<div className="collection-item-v4 st-lg style-2 hover-img">
 										<div className="collection-inner">
 											<Link href={`/shop/${product.id}`} className="collection-image img-style ceramic-collection o-hidden">
-												<img
+												{/* <img
 													className="lazyload"
 													data-src={`${api.RESOURCE}${product.promotionThumb}`}
 													alt={product.promotionHeadText}
 													src={`${api.RESOURCE}${product.promotionThumb}`}
+													width={800}
+													height={584}
+												/> */}
+												<img
+													className="lazyload"
+													data-src={`${product.promotionThumb}`}
+													alt={product.promotionHeadText}
+													src={`${product.promotionThumb}`}
 													width={800}
 													height={584}
 												/>
@@ -67,11 +75,19 @@ export default function Collections({ products, title, desc }) {
 								<div className="collection-item-v4 st-lg style-2 hover-img">
 									<div className="collection-inner">
 										<Link href={`/shop/${product.id}`} className="collection-image img-style ceramic-collection o-hidden">
-											<img
+											{/* <img
 												className="lazyload"
 												data-src={`${api.RESOURCE}${product.promotionThumb}`}
 												alt={product.promotionHeadText}
 												src={`${api.RESOURCE}${product.promotionThumb}`}
+												width={800}
+												height={584}
+											/> */}
+											<img
+												className="lazyload"
+												data-src={`${product.promotionThumb}`}
+												alt={product.promotionHeadText}
+												src={`${product.promotionThumb}`}
 												width={800}
 												height={584}
 											/>

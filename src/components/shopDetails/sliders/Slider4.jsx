@@ -26,6 +26,7 @@ export default function Slider4({ currentColor = "", handleColor = () => {}, ima
 				direction="vertical"
 				spaceBetween={10}
 				slidesPerView={6}
+				autoHeight={true}
 				className="tf-product-media-thumbs other-image-zoom"
 				onSwiper={setThumbsSwiper}
 				modules={[Thumbs]}

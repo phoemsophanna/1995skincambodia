@@ -50,7 +50,7 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 					</div>
 					<div className="col-xl-auto col-md-4 col-6">
 						<Link href={`/`} className="logo-header">
-							<img alt="logo" className="logo" src="/images/logo/logo.svg" width="80" height="80" />
+							<img alt="logo" className="logo" src="/images/logo/1995-SKin-camboida.png" width="80" height="80" />
 						</Link>
 					</div>
 					<div className="col-xl tf-md-hidden">
@@ -63,25 +63,25 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 									</Link>
 								</li>
 								<li className="menu-item">
+									<Link href="/about-us" className="item-link">
+										<LangText text="ABOUT US" />
+									</Link>
+								</li>
+								<li className="menu-item">
 									<Link href="/shop?filter_by=shop-all" className="item-link">
 										<LangText text="PRODUCTS" />
 									</Link>
 								</li>
 								<li className="menu-item">
-									<Link href="/shop?filter_by=accessories" className="item-link">
-										<LangText text="ACCESSORIES" />
+									<Link href="/shop?filter_by=promotion" className="item-link">
+										<LangText text="PROMOTION" />
 									</Link>
 								</li>
-								<li className="menu-item">
+								{/* <li className="menu-item">
 									<Link href="/shop?filter_by=bestseller" className="item-link">
 										<LangText text="BEST SELLERS" />
 									</Link>
-								</li>
-								<li className="menu-item">
-									<Link href="/about-us" className="item-link">
-										<LangText text="ABOUT US" />
-									</Link>
-								</li>
+								</li> */}
 								<li className="menu-item">
 									<Link href="/contact" className="item-link">
 										<LangText text="CONTACT US" />
@@ -94,19 +94,24 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 						<ul className="nav-icon d-flex justify-content-end align-items-center gap-20">
 							<li className="d-md-inline-block d-none">
 								<div className="tf-languages">
-									<button type="button" className={selected === "KHM" ? "btn-flag active" : "btn-flag"} onClick={() => toggleLanguage("KHM")}>
-										<img src="/images/country/kh.svg" alt="" />
-									</button>
-									<button type="button" className={selected === "ENG" ? "btn-flag active" : "btn-flag"} onClick={() => toggleLanguage("ENG")}>
-										<img src="/images/country/us.svg" alt="" />
-									</button>
+									{
+										selected === "ENG" ? (
+											<button type="button" className={"btn-flag"} onClick={() => toggleLanguage("KHM")}>
+												<img src="/images/country/kh.svg" alt="" />
+											</button>
+										) : (
+											<button type="button" className={"btn-flag"} onClick={() => toggleLanguage("ENG")}>
+												<img src="/images/country/us.svg" alt="" />
+											</button>
+										) 
+									}
 								</div>
 							</li>
-							<li className="nav-search">
+							{/* <li className="nav-search">
 								<a href="#canvasSearch" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft" className="nav-icon-item">
 									<i className="icon icon-search" />
 								</a>
-							</li>
+							</li> */}
 							{user ? (
 								<li className="nav-account">
 									<Link href="/my-account" className="nav-icon-item">
@@ -128,17 +133,17 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 									</a>
 								</li>
 							)}
-							<li className="nav-wishlist">
+							{/* <li className="nav-wishlist">
 								<Link href={`/wishlist`} className="nav-icon-item">
 									<i className="icon icon-heart" />
 									<span className={`count-box ${bgColor} ${textClass}`}>
 										<WishlistLength />
 									</span>
 								</Link>
-							</li>
+							</li> */}
 							<li className="nav-cart">
 								<a href="#shoppingCart" data-bs-toggle="modal" className="nav-icon-item">
-									<img src="/images/online-shopping.png" width={20} style={{ width: "20px", maxWidth: "none" }} />
+									<img src="/images/shopping-bag.png" width={15} style={{ width: "15px", height: "15px", maxWidth: "none" }} />
 									<span className={`count-box ${bgColor} ${textClass}`}>
 										<CartLength />
 									</span>

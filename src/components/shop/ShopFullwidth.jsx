@@ -30,7 +30,7 @@ export default function ShopFullwidth({
 
 	return (
 		<>
-			<section className="flat-spacing-2">
+			<section className="flat-spacing-2 bg_f3f5f5">
 				<div className="container">
 					<div className="d-md-none d-flex justify-content-center tf-sw-categories">
 						<Swiper slidesPerView="auto" spaceBetween={10} className="swiper tf-sw-collection sw-auto wow fadeInUp mb-3 mt-0">
@@ -42,28 +42,36 @@ export default function ShopFullwidth({
 									<LangText text="ALL_PRODUCTS" />
 								</Link>
 							</SwiperSlide>
-							<SwiperSlide className="swiper-slide">
+							{/* <SwiperSlide className="swiper-slide">
 								<Link
 									href={`/shop?filter_by=new-arrival`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "new-arrival" ? " active" : ""}`}
 								>
 									<LangText text="NEW_ARRIVAL" />
 								</Link>
-							</SwiperSlide>
-							<SwiperSlide className="swiper-slide">
+							</SwiperSlide> */}
+							{/* <SwiperSlide className="swiper-slide">
 								<Link
 									href={`/shop?filter_by=bestseller`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "bestseller" ? " active" : ""}`}
 								>
 									<LangText text="BESTSELLER" />
 								</Link>
-							</SwiperSlide>
+							</SwiperSlide> */}
 							<SwiperSlide className="swiper-slide">
 								<Link
 									href={`/shop?filter_by=accessories`}
 									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "accessories" ? " active" : ""}`}
 								>
 									<LangText text="ACCESSORIES" />
+								</Link>
+							</SwiperSlide>
+							<SwiperSlide className="swiper-slide">
+								<Link
+									href={`/shop?filter_by=promotion`}
+									className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "promotion" ? " active" : ""}`}
+								>
+									<LangText text="PROMOTION" />
 								</Link>
 							</SwiperSlide>
 						</Swiper>
@@ -91,7 +99,7 @@ export default function ShopFullwidth({
 										<LangText text="ALL_PRODUCTS" />
 									</Link>
 								</SwiperSlide>
-								<SwiperSlide className="swiper-slide">
+								{/* <SwiperSlide className="swiper-slide">
 									<Link
 										href={`/shop?filter_by=new-arrival`}
 										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "new-arrival" ? " active" : ""}`}
@@ -106,13 +114,21 @@ export default function ShopFullwidth({
 									>
 										<LangText text="BESTSELLER" />
 									</Link>
-								</SwiperSlide>
+								</SwiperSlide> */}
 								<SwiperSlide className="swiper-slide">
 									<Link
 										href={`/shop?filter_by=accessories`}
 										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "accessories" ? " active" : ""}`}
 									>
 										<LangText text="ACCESSORIES" />
+									</Link>
+								</SwiperSlide>
+								<SwiperSlide className="swiper-slide">
+									<Link
+										href={`/shop?filter_by=promotion`}
+										className={`collection-title-v2${selectedCategories.length == 0 && searchBy == "promotion" ? " active" : ""}`}
+									>
+										<LangText text="PROMOTION" />
 									</Link>
 								</SwiperSlide>
 							</Swiper>

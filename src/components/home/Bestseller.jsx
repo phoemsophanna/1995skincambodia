@@ -32,7 +32,7 @@ export default function Bestseller({ products, title, desc, parentClass = 'flat-
                 slidesPerView: 4, // Equivalent to data-tablet={3}
               },
               640: {
-                slidesPerView: 3, // Equivalent to data-tablet={3}
+                slidesPerView: 4, // Equivalent to data-tablet={3}
               },
               0: {
                 slidesPerView: 2, // Equivalent to data-mobile={2}

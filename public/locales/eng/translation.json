@@ -132,5 +132,7 @@
 	"edit your password and account details": "edit your password and account details",
 	"validate_phone": "Phone number is invalid.",
 	"wxyz": "wxyz",
-	"xyz": "xyz"
+	"xyz": "xyz",
+	"ORDER": "ORDER",
+	"PROMOTION": "PROMOTION"
 }

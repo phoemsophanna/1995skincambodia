@@ -171,10 +171,10 @@ export default function QuickAdd() {
 											<span className="tf-qty-price">${item.price.toFixed(2)}</span>
 										)}
 									</a>
-									<div className="tf-product-btn-wishlist btn-icon-action" onClick={() => addToWishlist(item.id)}>
+									{/* <div className="tf-product-btn-wishlist btn-icon-action" onClick={() => addToWishlist(item.id)}>
 										<i className="icon-heart" />
 										<i className="icon-delete" />
-									</div>
+									</div> */}
 								</form>
 							</div>
 						</div>
