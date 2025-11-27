@@ -16,10 +16,6 @@ const Homepage = () => {
 	const { lang } = useSelector((state) => state.master);
 	const [loading, setLoading] = useState(false);
 	const [result, setResult] = useState(null);
-	const promotion = [
-		{ id: 1, promotionThumb: "/images/Promo-1.jpg", promotionHeadText: "" },
-		{ id: 2, promotionThumb: "/images/Promo-2.jpg", promotionHeadText: "" }
-	];
 	const fetchSliders = async () => {
 		setLoading(true);
 		await axios
@@ -69,10 +65,10 @@ const Homepage = () => {
 			{result?.bestsellers?.length > 0 ? (
 				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />
 			) : null}
-			<Hero3 />
-			<Collections products={promotion || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} />
-			{result?.productPromotions?.length > 0 ? (
-				<Collections products={result?.productPromotions || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} />
+			{/* <Hero3 /> */}
+			{/* <Collections products={promotion || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} /> */}
+			{result?.promotions?.length > 0 ? (
+				<Collections products={result?.promotions || []} title={result?.setting?.pTil} desc={result?.setting?.pDesc} />
 			) : null}
 
 			{result?.feedbacks?.length > 0 ? (

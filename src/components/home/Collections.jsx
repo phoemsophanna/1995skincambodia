@@ -34,7 +34,7 @@ export default function Collections({ products, title, desc }) {
 								<SwiperSlide key={index}>
 									<div className="collection-item-v4 st-lg style-2 hover-img">
 										<div className="collection-inner">
-											<Link href={`/shop/${product.id}`} className="collection-image img-style ceramic-collection o-hidden">
+											<Link href={`${product.redirectTo ? product.redirectTo : "#"}`} className="collection-image img-style ceramic-collection o-hidden">
 												{/* <img
 													className="lazyload"
 													data-src={`${api.RESOURCE}${product.promotionThumb}`}
@@ -45,9 +45,9 @@ export default function Collections({ products, title, desc }) {
 												/> */}
 												<img
 													className="lazyload"
-													data-src={`${product.promotionThumb}`}
-													alt={product.promotionHeadText}
-													src={`${product.promotionThumb}`}
+													data-src={`${api.RESOURCE}${product.image}`}
+													alt={product.image}
+													src={`${api.RESOURCE}${product.image}`}
 													width={800}
 													height={584}
 												/>
@@ -74,7 +74,7 @@ export default function Collections({ products, title, desc }) {
 							<div key={index} className={`col-md-${12 / products.length} mt-md-0 mt-3`}>
 								<div className="collection-item-v4 st-lg style-2 hover-img">
 									<div className="collection-inner">
-										<Link href={`/shop/${product.id}`} className="collection-image img-style ceramic-collection o-hidden">
+										<Link href={`${product.redirectTo ? product.redirectTo : "#"}`} className="collection-image img-style ceramic-collection o-hidden">
 											{/* <img
 												className="lazyload"
 												data-src={`${api.RESOURCE}${product.promotionThumb}`}
@@ -85,9 +85,9 @@ export default function Collections({ products, title, desc }) {
 											/> */}
 											<img
 												className="lazyload"
-												data-src={`${product.promotionThumb}`}
-												alt={product.promotionHeadText}
-												src={`${product.promotionThumb}`}
+												data-src={`${api.RESOURCE}${product.image}`}
+												alt={product.image}
+												src={`${api.RESOURCE}${product.image}`}
 												width={800}
 												height={584}
 											/>

@@ -41,8 +41,8 @@ export const userSlice = createSlice({
 			state.token = payload;
 			const expirationDate = new Date();
 			expirationDate.setDate(expirationDate.getDate() + 30);
-			// Cookies.set("USER_TOKEN", payload, { expires: expirationDate, secure: true, sameSite: 'Strict' });
-			Cookies.set("USER_TOKEN", payload, { expires: expirationDate, sameSite: 'Strict' });
+			Cookies.set("USER_TOKEN", payload, { expires: expirationDate, secure: true, sameSite: 'Strict' });
+			// Cookies.set("USER_TOKEN", payload, { expires: expirationDate, sameSite: 'Strict' });
 		},
 		removeToken: (state, { payload }) => {
 			state.token = "";

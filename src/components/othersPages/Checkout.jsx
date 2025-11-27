@@ -130,7 +130,7 @@ export default function Checkout() {
 				openCartModal();
 			} else {
 				if (TOKEN && TOKEN != "") {
-					checkout();
+					// checkout();
 				} else {
 					openLogin();
 				}

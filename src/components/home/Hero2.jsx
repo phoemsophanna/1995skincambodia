@@ -32,11 +32,6 @@ export default function Hero2() {
 			});
 	};
 
-	const slidersTest = [
-		{ src: "/images/video.mp4" },
-		{ src: "/images/video-2.mp4" }
-	]
-
 	useEffect(() => {
 		fetchSliders();
 	}, [lang]);
@@ -73,34 +68,39 @@ export default function Hero2() {
 					onSwiper={swiper => setActiveIndex(swiper.realIndex)}
 					className="tf-sw-slideshow"
 				>
-					{slidersTest.map((slide, index) => (
+					{sliders.map((slide, index) => (
 						<SwiperSlide key={index}>
 							<div className="wrap-slider">
-								{/* <img
-									className="lazyload"
-									data-src={`${api.RESOURCE}${slide.image}`}
-									src={`${api.RESOURCE}${slide.image}`}
-									alt={slide.alt}
-									width={2000}
-									height={1034}
-								/> */}
-								 <ReactPlayer
-									src={`${slide.src}`}
-									width="100%"
-									height="100vh"
-									controls={false}
-									muted={true}
-									playing={activeIndex == index}
-									loop
-									config={{
-										file: {
-										attributes: {
-											playsInline: true,
-											preload: "auto",
-										},
-										},
-									}}
-								/>
+								{
+									slide.image && slide.image.includes('.mp4') ? (
+										<ReactPlayer
+											src={`${api.RESOURCE}${slide.image}`}
+											width="100%"
+											height="100vh"
+											controls={false}
+											muted={true}
+											playing={activeIndex == index}
+											loop
+											config={{
+												file: {
+												attributes: {
+													playsInline: true,
+													preload: "auto",
+												},
+												},
+											}}
+										/>
+									) : (
+										<img
+											className="lazyload"
+											data-src={`${api.RESOURCE}${slide.image}`}
+											src={`${api.RESOURCE}${slide.image}`}
+											alt={slide.alt}
+											width="100%"
+											height="100vh"
+										/>
+									)
+								}
 								{/* <div className="box-content">
 									<div className="container">
 										<h1 className="fade-item fade-item-1" dangerouslySetInnerHTML={{ __html: slide.title }}></h1>
