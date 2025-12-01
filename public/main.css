@@ -2975,7 +2975,7 @@ header.header-bg {
 .footer .footer-infor ul li p a {
   color: #47341e;
   /* color: rgb(84, 84, 84); */
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .footer .footer-infor .box-icon {
@@ -3749,6 +3749,7 @@ header.header-bg {
 
 .tf-slideshow .wrap-pagination .sw-dots {
   margin-top: 0;
+  justify-content: center;
 }
 
 .tf-slideshow .sw-absolute-3 {

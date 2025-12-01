@@ -203,10 +203,10 @@ export default function MobileMenu() {
 						</div>
 						<ul className="mb-info">
 							<li>
-								<LangText text="Email" />: <b>{contact?.email}</b>
+								<LangText text="Email" />: {contact?.email}
 							</li>
 							<li>
-								<LangText text="Phone" />: <b>{contact?.phoneNumber}</b>
+								<LangText text="Phone" />: {contact?.phoneNumber}
 							</li>
 						</ul>
 						<ul className="tf-top-bar_item tf-social-icon d-flex gap-10 mt-3">
