@@ -3,6 +3,7 @@ import { galleryImages } from "@/data/gallery";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import ReactPlayer from "react-player";
 import { Pagination } from "swiper/modules";
 import HoverVideoPlayer from "react-hover-video-player";
 import { api } from "@/utlis/config";

@@ -195,10 +195,11 @@ export default function Footer1({ bgColor = "" }) {
 							<div className="col-12">
 								<div className="footer-bottom-wrap d-flex gap-20 flex-wrap justify-content-between align-items-center">
 									<div className="footer-menu_item">
-										© {new Date().getFullYear()} 1995SKIN CAMBODIA. All Rights Reserved | Designed by:{" "}
+										© {new Date().getFullYear()} 1995SKIN CAMBODIA. All Rights Reserved <span className="copy-right-split">|</span> <span className="copy-right"> Designed by:{" "}
 										<a href="https://www.camgotech.com" target="_blank">
 											www.camgotech.com
 										</a>
+										</span>
 									</div>
 									<div className="footer-menu_item">
 										We accept:{" "}

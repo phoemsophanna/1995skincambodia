@@ -4,6 +4,7 @@
 @import "/css/swiper-bundle.min.css";
 @import "/css/animate.css";
 @import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
 @import url("https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap");
 @import url(/css/bootstrap-select.min.css);
 :root {
@@ -220,7 +221,7 @@ html {
 }
 
 body {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
   font-size: 14px;
   line-height: 22px;
   font-weight: 400;
@@ -304,7 +305,7 @@ input[type=url],
 input[type=search],
 input[type=tel],
 input[type=color] {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
   border: 1px solid var(--line);
   outline: 0;
   -webkit-box-shadow: none;
@@ -389,31 +390,31 @@ textarea {
 /* Typography
 -------------------------------------------------------------- */
 .font-young-serif {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-gloock {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-caprasimo {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-poppins {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-libre-baskerville {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-sora {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 .font-readex-pro {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
 }
 
 h1,
@@ -422,7 +423,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Jost", "Kantumruy Pro", sans-serif;
+  font-family: "Fredoka", "Kantumruy Pro", sans-serif;
   text-rendering: optimizeLegibility;
   color: var(--main);
   font-weight: 400;
@@ -11073,6 +11074,8 @@ header.header-bg {
   width: 27px;
   height: 30px;
   font-size: 20px;
+  position: relative;
+  top: -2px;
 }
 
 .wg-quantity.small input {
@@ -25059,6 +25062,18 @@ html[dir=rtl] .swiper-wrapper {
 
   .customer-feedback-item .btn-light {
     white-space: nowrap;
+  }
+
+  .collection-item-v4 {
+    margin-top: 25px;
+  }
+
+  .copy-right {
+    display: block;
+  }
+
+  .copy-right-split {
+    display: none;
   }
 }
 
