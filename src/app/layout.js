@@ -130,7 +130,7 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en" suppressHydrationWarning={true}>
 			<head>
-				<title>HAILEY CAMBODIA</title>
+				<title>1995Skin CAMBODIA</title>
 			</head>
 			<body className="preload-wrapper">
 				<NextTopLoader color="#000" showSpinner={false}/>
