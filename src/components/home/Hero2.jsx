@@ -80,6 +80,7 @@ export default function Hero2() {
 											controls={false}
 											muted={true}
 											playing={activeIndex == index}
+											playsInline
 											loop
 											config={{
 												file: {
