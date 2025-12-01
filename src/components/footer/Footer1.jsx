@@ -91,6 +91,11 @@ export default function Footer1({ bgColor = "" }) {
 								</div>
 								<ul className="footer-menu-list tf-collapse-content">
 									<li>
+										<Link href="/shop?filter_by=shop-all" className="footer-menu_item">
+											<LangText text="Products" />
+										</Link>
+									</li>
+									<li>
 										{user ? (
 											<Link href="/my-account" className="footer-menu_item">
 												<LangText text="My Account" />
@@ -100,11 +105,6 @@ export default function Footer1({ bgColor = "" }) {
 												<LangText text="My Account" />
 											</a>
 										)}
-									</li>
-									<li>
-										<Link href="/wishlist" className="footer-menu_item">
-											<LangText text="My Wishlist" />
-										</Link>
 									</li>
 									<li>
 										<Link href="/privacy-policy" className="footer-menu_item">
@@ -131,7 +131,7 @@ export default function Footer1({ bgColor = "" }) {
 											<LangText text="Contact Us" />
 										</h6>
 									</div>
-									<div className="footer-infor">
+									<div className="footer-infor tf-collapse-content">
 										<ul>
 											<li>
 												<p>

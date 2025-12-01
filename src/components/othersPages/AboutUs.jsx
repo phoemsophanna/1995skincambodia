@@ -58,7 +58,7 @@ const AboutUs = () => {
 								<div className="tf-timeline-inner d-flex align-items-center justify-content-center tf-timeline-content-end">
 									<div className="tf-timeline-content order-lg-1 order-2">
 										<h4 className="tf-timeline-title" dangerouslySetInnerHTML={{ __html: model?.bannerTitle }}></h4>
-										<div className="tf-timeline-description">{model?.description}</div>
+										<div className="tf-timeline-description"  dangerouslySetInnerHTML={{ __html: model?.description }}></div>
 									</div>
 									<div className="tf-timeline-image order-1 order-lg-2">
 										<img className="lazyload" data-="" alt="image" src={`${api.RESOURCE}${model?.image}`} width={800} height={593} />

@@ -312,7 +312,8 @@ input[type=color] {
   box-shadow: none;
   font-size: 14px;
   line-height: 24px;
-  border-radius: 5px;
+  border-radius: 25px;
+  /* border-radius: 5px; */
   padding: 12px 18px;
   width: 100%;
   background: var(--white);
@@ -5105,7 +5106,8 @@ header.header-bg {
 }
 
 .tf-dropdown-sort {
-  border-radius: 5px;
+  /* border-radius: 5px; */
+  border-radius: 50px;
   padding: 8px 8px;
   min-width: 100px;
   border: 1px solid var(--line-2);
@@ -5144,7 +5146,8 @@ header.header-bg {
   border: 0;
   padding-top: 15px;
   padding-bottom: 15px;
-  border-radius: 0;
+  border-radius: 20px;
+  /* border-radius: 0; */
   max-height: 68vh;
   isolation: isolate;
   overscroll-behavior-y: contain;
@@ -6425,7 +6428,8 @@ header.header-bg {
 .nav-sw.square {
   width: 30px;
   height: 30px;
-  border-radius: 5px;
+  /* border-radius: 5px; */
+  border-radius: 100%;
 }
 
 .nav-sw.round {
@@ -10779,7 +10783,8 @@ header.header-bg {
   height: 26px;
   color: var(--main);
   border: 1px solid var(--main);
-  border-radius: 2.5px;
+  /* border-radius: 2.5px; */
+  border-radius: 8px;
   background-color: var(--white);
   display: flex;
   align-items: center;
@@ -11316,9 +11321,12 @@ header.header-bg {
 
 .card-product .card-product-wrapper .on-sale-wrap {
   position: absolute;
-  top: 5px;
+  /* top: 5px;
   right: 5px;
-  left: 5px;
+  left: 5px; */
+  top: 10px;
+  right: 5px;
+  left: 10px;
   z-index: 5;
 }
 
@@ -18087,7 +18095,8 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 .form-checkout .tf-select {
   height: 50px;
   color: var(--main);
-  border-radius: 5px;
+  /* border-radius: 5px; */
+  border-radius: 25px;
 }
 
 .form-checkout .select-custom::after {
@@ -18233,7 +18242,8 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 }
 
 .widget-wrap-checkout .wd-check-payment .box-checkbox input {
-  border-radius: 5px;
+  /* border-radius: 5px; */
+  border-radius: 25px;
   width: 18px;
   height: 18px;
 }
@@ -24482,7 +24492,8 @@ html[dir=rtl] .swiper-wrapper {
 .radio-input-payment-method label {
   --border-color: #0000003b;
   border: 1px solid var(--border-color);
-  border-radius: 5px;
+  /* border-radius: 5px; */
+  border-radius: 35px;
   min-width: 5rem;
   width: 100%;
   margin-top: 0.5rem;
@@ -24692,13 +24703,15 @@ html[dir=rtl] .swiper-wrapper {
   /* background-color: #f9f9f9; */
   padding: 5px 0px;
   padding-left: 10px;
-  border-radius: 5px;
+  border-radius: 25px;
+  /* border-radius: 5px; */
 }
 
 
 .tf-sw-categories .tf-sw-collection .swiper-slide a {
   border: none;
   padding: 2px 18px;
+  border-radius: 20px;
 }
 
 .customer-feedback-item {
@@ -25027,4 +25040,37 @@ html[dir=rtl] .swiper-wrapper {
 
 #embed_map iframe {
   border-radius: 25px;
+}
+
+@media screen and (min-width: 992px) {
+  .wrap-slider img {
+    height: 100vh;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .slider-home-2 .wrap-slider video {
+    height: 100% !important;
+  }
+
+  .tf-grid-layout {
+    gap: 30px !important;
+  }
+
+  .customer-feedback-item .btn-light {
+    white-space: nowrap;
+  }
+}
+
+.tf-timeline-description {
+  letter-spacing: 1px;
+  line-height: 2;
+}
+
+.flat-accordion.style-default .toggle-title {
+  padding-left: 15px;
+}
+
+.flat-accordion.has-btns-arrow .flat-toggle .toggle-title::before {
+  right: 15px;
 }

@@ -21,6 +21,8 @@ export default function Accordion({ faqs }) {
         el.style.transition = "all 0.4s ease-in-out";
         el.style.paddingTop = "0px";
         el.style.paddingBottom = "0px";
+        el.style.paddingRight = "0px";
+        el.style.paddingLeft = "0px";
       });
       if (currentIndex !== -1) {
         questionRefs.current[currentIndex].classList.add("active");
@@ -31,6 +33,8 @@ export default function Accordion({ faqs }) {
         element.style.transition = "all 0.4s ease-in-out";
         element.style.paddingTop = "22px";
         element.style.paddingBottom = "22px";
+        element.style.paddingRight = "22px";
+        element.style.paddingLeft = "22px";
       }
     }
   }, [currentIndex, faqs]);
@@ -41,6 +45,7 @@ export default function Accordion({ faqs }) {
           key={index}
           ref={(el) => (parentRefs.current[index] = el)}
           className={`flat-toggle ${currentIndex == index ? "active" : ""}`}
+          style={{marginBottom: "15px"}}
         >
           <div
             className={`toggle-title ${currentIndex == index ? "active" : ""}`}

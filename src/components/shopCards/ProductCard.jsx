@@ -35,7 +35,7 @@ export const ProductCard = ({ product }) => {
 					/>
 				</Link>
 				{product.discount ? <div className="on-sale-wrap">
-					<span className="discount">{parseInt((product.discount / product.price) * 100)}%</span>
+					<span className="discount" style={{flexWrap: "wrap",lineHeight: "0"}}>{parseInt((product.discount / product.price) * 100)}%<br/><span style={{fontSize: "9px"}}>Off</span></span>
 				</div> : null}
 				{product.soldOut ? (
 					<div className="sold-out">

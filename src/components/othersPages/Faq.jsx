@@ -54,7 +54,7 @@ function Faq() {
 				<div className="container">
 					<div className="tf-accordion-wrap d-flex justify-content-between">
 						<div className="box">
-							<div className="tf-accordion-link-list w-100 sticky-top radius-10 border-line">
+							<div className="tf-accordion-link-list w-100 sticky-top radius-10 border-line" style={{borderRadius: "25px"}}>
 								{faq1.length > 0 ? (
 									<div className="tf-link-item">
 										<a className="d-flex justify-content-between align-items-center line" href="#shopping-information">

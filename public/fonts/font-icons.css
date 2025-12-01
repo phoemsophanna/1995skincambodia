@@ -44,6 +44,7 @@
 .icon-arrow-left:before {
   content: "\e905";
 }
+
 .icon-arrow-right:before {
   content: "\e906";
 }
@@ -380,4 +381,8 @@
 }
 .icon-youtube:before {
   content: "\ea9d";
+}
+
+.icon-phone-hang-up1:before {
+  content: "\e9500";
 }

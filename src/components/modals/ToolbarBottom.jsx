@@ -27,6 +27,40 @@ export default function ToolbarBottom() {
 					<div className="toolbar-label">Product</div>
 				</Link>
 			</div>
+			
+
+			{/* <div className="toolbar-item">
+				<Link href={`/wishlist`}>
+					<div className="toolbar-icon">
+						<i className="icon-heart" />
+						<div className="toolbar-count">
+							<WishlistLength />
+						</div>
+					</div>
+					<div className="toolbar-label"><LangText text="Wishlist" /></div>
+				</Link>
+			</div> */}
+			
+			<div className="toolbar-item">
+				<a href="#shoppingCart" data-bs-toggle="modal">
+					<div className="toolbar-icon">
+						<img src="/images/online-shopping.png" width={20} style={{width: "20px", maxWidth: 'none'}} />
+						<div className="toolbar-count">
+							<CartLength />
+						</div>
+					</div>
+					<div className="toolbar-label"><LangText text="Cart" /></div>
+				</a>
+			</div>
+
+			<div className="toolbar-item">
+				<Link href={`/contact`}>
+					<div className="toolbar-icon">
+						<i className="icon-suport-1" />
+					</div>
+					<div className="toolbar-label"><LangText text="Contact Us" /></div>
+				</Link>
+			</div>
 
 			{user ? (
 				<div className="toolbar-item">
@@ -47,33 +81,6 @@ export default function ToolbarBottom() {
 					</a>
 				</div>
 			)}
-			
-			
-
-			<div className="toolbar-item">
-				<Link href={`/wishlist`}>
-					<div className="toolbar-icon">
-						<i className="icon-heart" />
-						<div className="toolbar-count">
-							<WishlistLength />
-						</div>
-					</div>
-					<div className="toolbar-label"><LangText text="Wishlist" /></div>
-				</Link>
-			</div>
-			
-			<div className="toolbar-item">
-				<a href="#shoppingCart" data-bs-toggle="modal">
-					<div className="toolbar-icon">
-						<img src="/images/online-shopping.png" width={20} style={{width: "20px", maxWidth: 'none'}} />
-						<div className="toolbar-count">
-							<CartLength />
-						</div>
-					</div>
-					<div className="toolbar-label"><LangText text="Cart" /></div>
-				</a>
-			</div>
-			
 		</div>
 	);
 }

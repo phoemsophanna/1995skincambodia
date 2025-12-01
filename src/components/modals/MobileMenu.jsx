@@ -74,28 +74,23 @@ export default function MobileMenu() {
 			},
 			{
 				id: "dropdown-menu-one",
+				label: "ABOUT US",
+				href: "/about-us",
+				links: [],
+			},
+			{
+				id: "dropdown-menu-one",
 				label: "PRODUCTS",
 				href: "/shop?filter_by=shop-all",
 				links: [],
 			},
 			{
 				id: "dropdown-menu-two",
-				label: <LangText text="BESTSELLERS" />,
-				href: "/shop?filter_by=bestseller",
+				label: "PROMOTION",
+				href: "/shop?filter_by=promotion",
 				links: [],
 			},
-			{
-				id: "dropdown-menu-two",
-				label: "ACCESSORIES",
-				href: "/shop?filter_by=accessories",
-				links: [],
-			},
-			{
-				id: "dropdown-menu-one",
-				label: "ABOUT US",
-				href: "/about-us",
-				links: [],
-			},
+			
 			{
 				id: "dropdown-menu-one",
 				label: "CONTACT US",
