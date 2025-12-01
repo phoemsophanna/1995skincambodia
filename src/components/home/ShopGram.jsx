@@ -42,6 +42,8 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										cursor: "pointer",
 										borderRadius: '30px'
 									}}
+									muted
+									playsInline
 									pausedOverlay={
 										image.image ? (
 											<img
@@ -53,7 +55,6 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 									}
 									videoSrc={`${api.RESOURCE}${image.videoSrc}`}
 									restartOnPaused
-									playsInline
 								/>
 								{image.linkTo ? <Link href={image.linkTo} target="_blank" className="btn-light">View More</Link> : null}
 							</SwiperSlide>
