@@ -47,6 +47,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 											muted
 											playsInline
 											controls={false}
+											autoPlay
 											className="video-hover-mobile"
 											onClick={(e) => {
 												e.target.play();
