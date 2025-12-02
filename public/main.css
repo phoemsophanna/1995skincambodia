@@ -25065,8 +25065,12 @@ html[dir=rtl] .swiper-wrapper {
     white-space: nowrap;
   }
 
-  .collection-item-v4 {
+  .collection-item-v4#is_margin {
     margin-top: 25px;
+  }
+  
+  .flat-title.mb-5 {
+    margin-bottom: 1rem !important;
   }
 
   .copy-right {

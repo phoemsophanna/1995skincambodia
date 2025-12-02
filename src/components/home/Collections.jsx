@@ -72,7 +72,7 @@ export default function Collections({ products, title, desc }) {
 					<div className="row">
 						{products.map((product, index) => (
 							<div key={index} className={`col-md-${12 / products.length} mt-md-0 mt-3`}>
-								<div className="collection-item-v4 st-lg style-2 hover-img">
+								<div className="collection-item-v4 st-lg style-2 hover-img" id={index > 0 ? "is_margin" : ""}>
 									<div className="collection-inner">
 										<Link href={`${product.redirectTo ? product.redirectTo : "#"}`} className="collection-image img-style ceramic-collection o-hidden">
 											{/* <img

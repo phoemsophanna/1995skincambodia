@@ -9,6 +9,22 @@ import HoverVideoPlayer from "react-hover-video-player";
 import { api } from "@/utlis/config";
 import Link from "next/link";
 export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-spacing-1 pt_0", }) {
+	const [isMobile, setIsMobile] = useState(false);
+
+	useEffect(() => {
+		setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+	}, []);
+	
+	const video = document.querySelector(".video-hover-mobile");
+
+	if (video) {
+		video.addEventListener("touchstart", () => {
+			video.muted = true;
+			video.playsInline = true;
+			video.play();
+		});
+	}
+
 	return (
 		<section className={parentClass}>
 			<div className="container">
@@ -34,29 +50,48 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 					>
 						{feedbacks?.map((image, index) => (
 							<SwiperSlide key={index} className="customer-feedback-item">
-								<HoverVideoPlayer
-									className="video-hover"
-									style={{
-										overflow: "hidden",
-										height: "370.97px",
-										width: "100%",
-										cursor: "pointer",
-										borderRadius: '30px'
-									}}
-									muted
-									playsInline
-									pausedOverlay={
-										image.image ? (
-											<img
-												src={`${api.RESOURCE}${image.image}`}
-												alt={image.image}
-												style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
-											/>
-										) : null
-									}
-									videoSrc={`${api.RESOURCE}${image.videoSrc}`}
-									restartOnPaused
-								/>
+								{
+									isMobile ? (
+										<video
+											src={`${api.RESOURCE}${image.videoSrc}`}
+											muted
+											playsInline
+											controls={false}
+											className="video-hover-mobile"
+											style={{
+												width: "100%",
+												height: "370.97px",
+												borderRadius: "30px",
+												objectFit: "cover"
+											}}
+										/>
+									) : (
+										<HoverVideoPlayer
+											className="video-hover"
+											style={{
+												overflow: "hidden",
+												height: "370.97px",
+												width: "100%",
+												cursor: "pointer",
+												borderRadius: '30px'
+											}}
+											pausedOverlay={
+												image.image ? (
+													<img
+														src={`${api.RESOURCE}${image.image}`}
+														alt={image.image}
+														style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
+													/>
+												) : null
+											}
+											videoSrc={`${api.RESOURCE}${image.videoSrc}`}
+											muted
+											playsInline
+											restartOnPaused
+										/>
+									)
+								}
+								{/*  */}
 								{image.linkTo ? <Link href={image.linkTo} target="_blank" className="btn-light">View More</Link> : null}
 							</SwiperSlide>
 						))}
