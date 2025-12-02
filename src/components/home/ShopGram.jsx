@@ -1,6 +1,6 @@
 "use client";
 import { galleryImages } from "@/data/gallery";
-import React from "react";
+import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import ReactPlayer from "react-player";
@@ -14,7 +14,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 	useEffect(() => {
 		setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 	}, []);
-	
+
 	const video = document.querySelector(".video-hover-mobile");
 
 	if (video) {
