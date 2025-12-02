@@ -1,6 +1,6 @@
 "use client";
 import { galleryImages } from "@/data/gallery";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import ReactPlayer from "react-player";
