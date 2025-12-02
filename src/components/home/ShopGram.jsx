@@ -15,16 +15,6 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 		setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
 	}, []);
 
-	const video = document.querySelector(".video-hover-mobile");
-
-	if (video) {
-		video.addEventListener("touchstart", () => {
-			video.muted = true;
-			video.playsInline = true;
-			video.play();
-		});
-	}
-
 	return (
 		<section className={parentClass}>
 			<div className="container">
@@ -58,6 +48,9 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 											playsInline
 											controls={false}
 											className="video-hover-mobile"
+											onClick={(e) => {
+												e.target.play();
+											}}
 											style={{
 												width: "100%",
 												height: "370.97px",
@@ -91,6 +84,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										/>
 									)
 								}
+								
 								{/*  */}
 								{image.linkTo ? <Link href={image.linkTo} target="_blank" className="btn-light">View More</Link> : null}
 							</SwiperSlide>
