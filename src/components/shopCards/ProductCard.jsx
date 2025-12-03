@@ -50,13 +50,13 @@ export const ProductCard = ({ product }) => {
 								<span className="icon icon-delete" />
 							</a>
 						</div> */}
-						{product.countdown && (
+						{/* {product.countdown && (
 							<div className="countdown-box">
 								<div className="js-countdown">
 									<CountdownComponent />
 								</div>
 							</div>
-						)}
+						)} */}
 						{product.sizes?.length > 0 ? (
 							<div className="size-list">
 								{product.sizes.map((size) => (
@@ -65,6 +65,14 @@ export const ProductCard = ({ product }) => {
 							</div>
 						) : null}
 					</>
+				)}
+
+				{product.countDown && (
+					<div className="countdown-box">
+						<div className="js-countdown">
+							<CountdownComponent targetDate={product?.countDown?.end_date} />
+						</div>
+					</div>
 				)}
 			</div>
 			<div className="card-product-info">

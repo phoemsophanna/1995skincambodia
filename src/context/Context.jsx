@@ -39,6 +39,9 @@ export default function Context({ children }) {
 			if (product.discount > 0) {
 				price = product.price - product.discount;
 			}
+			if (product.countDown) {
+				price = price - Number(product.countDown.discount);
+			}
 			return accumulator + product.quantity * price;
 		}, 0);
 		setTotalPrice(subtotal);

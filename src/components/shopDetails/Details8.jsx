@@ -10,6 +10,7 @@ import { api } from "@/utlis/config";
 import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import Tab2 from "./Tab2";
+import CountdownComponent from "../common/Countdown";
 const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function Details8({ product }) {
@@ -193,6 +194,15 @@ export default function Details8({ product }) {
 											</div>
 										</div>
 									</div>
+
+									{product?.countDown && (
+										<div className="countdown-box">
+											<div className="js-countdown">
+												<CountdownComponent targetDate={product?.countDown?.end_date} />
+											</div>
+										</div>
+									)}
+
 									<div className="tf-product-info-title">
 										<h5>{product.title ? product.title : ""}</h5>
 									</div>
@@ -429,7 +439,6 @@ export default function Details8({ product }) {
 											</div>
 										</div>
 									)}
-
 									<p className="mb-2">Share product on social:</p>
 									<div className="tf-product-info-buy-button">
 										{/* <a

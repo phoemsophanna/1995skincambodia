@@ -11,6 +11,8 @@ import Hero3 from "./Hero3";
 import Bestseller from "./Bestseller";
 import Banner from "./Banner";
 import Collections from "./Collections";
+import CountDownComponent from "./ComponentCountDown";
+import BannerCountdown from "./BannerCountdown";
 
 const Homepage = () => {
 	const { lang } = useSelector((state) => state.master);
@@ -50,17 +52,14 @@ const Homepage = () => {
 						top: 0 !important;
 						background-color: transparent;
 					}
-
-					#header .box-nav-ul .item-link::before {
-						background-color: #fff;
-					}
-
-					#header .box-nav-ul .item-link:hover {
-						color: #fff;
-					}
 				`}
 			</style>
 			<Hero2 />
+			{
+				result?.countDown ? (
+					<BannerCountdown countDown={result?.countDown} />
+				) : null
+			}
 			{/* {result ? <Banner title={result?.setting?.npTil} thumbnail={result?.setting?.npThumb} /> : null} */}
 			{result?.bestsellers?.length > 0 ? (
 				<Bestseller products={result?.bestsellers || []} title={result?.setting?.bTil} desc={result?.setting?.bDesc} />

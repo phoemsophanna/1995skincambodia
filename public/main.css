@@ -2983,7 +2983,7 @@ header.header-bg {
 }
 
 #header.header-bg .box-nav-ul .item-link:hover {
-  color: #47341e;
+  color: #cb8562;
 } 
 
 #header .box-nav-ul .item-link:hover {
@@ -14263,7 +14263,8 @@ blockquote .text {
   overflow: hidden;
   width: 100%;
   height: 100%;
-  margin-bottom: 70px;
+  margin-bottom: 60px;
+  margin-top: 60px;
 }
 
 .tf-hero-image-liquid img {
@@ -14279,7 +14280,7 @@ blockquote .text {
 
 .tf-hero-image-liquid .box-content {
   position: absolute;
-  left: 0;
+  left: 5%;
   right: 0;
   top: 50%;
   transform: translateY(-50%);
@@ -14316,6 +14317,7 @@ blockquote .text {
 
 .tf-hero-image-liquid .box-content .tf-btn {
   margin-top: 20px;
+  border-radius: 100px !important;
 }
 
 .tf-hero-image-liquid:hover img {
@@ -24928,7 +24930,7 @@ html[dir=rtl] .swiper-wrapper {
 }
 
 #header.header-bg .box-nav-ul .item-link::before {
-  background: #47341e;
+  background: #cb8562;
 }
 
 #header .box-nav-ul .item-link::before {
@@ -25093,4 +25095,12 @@ html[dir=rtl] .swiper-wrapper {
 
 .flat-accordion.has-btns-arrow .flat-toggle .toggle-title::before {
   right: 15px;
+}
+
+#header .box-nav-ul .item-link::before {
+  background-color: #cb8562;
+}
+
+#header .box-nav-ul .item-link:hover {
+  color: #cb8562;
 }

@@ -270,13 +270,20 @@ export default function ShopCart() {
 																)
 															) : elm?.discount ? (
 																<div style={{ display: "flex", marginTop: "8px" }}>
-																	<span className="new-price fw-6">${(elm.price - elm.discount).toFixed(2)}</span>
+																	<span className="new-price fw-6">${(elm.price - elm.discount - (elm?.countDown ? Number(elm.countDown.discount) : 0)).toFixed(2)}</span>
+																	<span className="old-price fw-6" style={{ marginLeft: "8px" }}>
+																		${elm.price.toFixed(2)}
+																	</span>
+																</div>
+															) : elm?.countDown ? (
+																<div style={{ display: "flex", marginTop: "8px" }}>
+																	<span className="new-price fw-6">${(elm.price - (elm?.countDown ? Number(elm.countDown.discount) : 0)).toFixed(2)}</span>
 																	<span className="old-price fw-6" style={{ marginLeft: "8px" }}>
 																		${elm.price.toFixed(2)}
 																	</span>
 																</div>
 															) : (
-																<span className="price fw-6">${elm.price.toFixed(2)}</span>
+																<span className="price fw-6">${(elm.price).toFixed(2)}</span>
 															)}
 														</div>
 													</div>

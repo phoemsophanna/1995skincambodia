@@ -130,7 +130,7 @@ export default function Checkout() {
 				openCartModal();
 			} else {
 				if (TOKEN && TOKEN != "") {
-					// checkout();
+					checkout();
 				} else {
 					openLogin();
 				}
@@ -524,7 +524,9 @@ export default function Checkout() {
 																	: null}
 															</div>
 															{elm?.discount > 0 ? (
-																<span className="price">${((elm.price - elm.discount) * elm.quantity).toFixed(2)}</span>
+																<span className="price">${((elm.price - elm.discount - (elm?.countDown ? Number(elm.countDown.discount) : 0)) * elm.quantity).toFixed(2)}</span>
+															) : elm?.countDown ? (
+																<span className="price">${((elm.price - (elm?.countDown ? Number(elm.countDown.discount) : 0)) * elm.quantity).toFixed(2)}</span>
 															) : (
 																<span className="price">${(elm.price * elm.quantity).toFixed(2)}</span>
 															)}
