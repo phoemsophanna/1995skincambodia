@@ -369,7 +369,7 @@ export default function ShopCart() {
 													<div className="col-12 fs-16">
 														<strong>Promotion Gift</strong>: {promotion.planName}
 													</div>
-													<div className="col-12 mt-3">
+													<div className="col-md-6 col-8 mt-3">
 														<img src={`${api.RESOURCE}${promotion.gift}`} alt="promotion" style={{ width: "100%", borderRadius: "16px" }} />
 													</div>
 												</div>

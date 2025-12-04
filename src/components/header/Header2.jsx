@@ -16,7 +16,8 @@ const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 export default function Header2({ textClass, bgColor = "", uppercase = false, isArrow = true, Linkfs = "" }) {
   const dispatch = useDispatch();
 	const { user } = useContextElement();
-  const { lang, contact, announcement } = useSelector((state) => state.master);
+	const [isHomepage, setIsHomepage] = useState(false);
+	const { lang, contact, announcement } = useSelector((state) => state.master);
 	const { i18n } = useTranslation();
 	const [selected, setSelected] = useState(null);
 
@@ -27,6 +28,12 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 	};
 
 	useEffect(() => {
+		if(window.location.pathname == '/'){
+			setIsHomepage(!isHomepage);
+		}
+	},[])
+
+	useEffect(() => {
 		if (lang) {
 			setSelected(lang);
 		} else {
@@ -35,7 +42,7 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 	}, [lang]);
 
 	return (
-		<header id="header" className={`header-default ${typeof window !== 'undefined' && window.location.pathname === '/' ? 'isHomepage' : ''} ${uppercase ? "header-uppercase" : ""}`}>
+		<header id="header" className={`header-default ${isHomepage ? 'isHomepage' : ''} ${uppercase ? "header-uppercase" : ""}`}>
 			<div className="px_15 lg-px_40">
 				<div className="row wrapper-header align-items-center">
 					<div className="col-md-4 col-3 tf-lg-hidden">
