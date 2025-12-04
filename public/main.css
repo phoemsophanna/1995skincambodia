@@ -22846,9 +22846,27 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     gap: 10px;
   }
   .tf-hero-image-liquid .tf-countdown .countdown__item {
-    width: 60px;
-    height: 60px;
+    /* width: 60px;
+    height: 60px; */
+    width: 35px;
+    height: 35px;
   }
+
+  .tf-hero-image-liquid .tf-countdown .countdown__item .countdown__value {
+    font-size: 14px;
+    line-height: 16px; 
+  }
+
+  .tf-hero-image-liquid .tf-countdown .countdown__item .countdown__label {
+    font-size: 6px;
+    line-height: 10px;
+  }
+
+  .tf-hero-image-liquid {
+    margin-bottom: 30px;
+    margin-top: 30px;
+  }
+
   .banner-countdown-v2 {
     height: 250px;
   }
@@ -23057,8 +23075,14 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
     height: 40px;
   }
   .flat-spacing-1 {
-    padding: 52px 0px;
+    padding: 30px 0px;
   }
+
+  .footer .footer-wrap .footer-body {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
   .flat-spacing-3 {
     padding: 30px 0;
   }
@@ -25171,4 +25195,22 @@ html[dir=rtl] .swiper-wrapper {
 .countdown-box {
   font-size: 20px;
   font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  .tf-timeline-inner {
+    margin: 30px auto;
+  }
+  .flat-spacing-2
+  {
+    padding: 30px 0 30px;
+  }
+
+  .flat-spacing-9 {
+    padding: 30px 0px;
+  }
+
+  .flat-spacing-11 {
+    padding-top: 30px;
+  }
 }
