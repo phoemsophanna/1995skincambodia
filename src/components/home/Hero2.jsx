@@ -13,6 +13,12 @@ export default function Hero2() {
 	const { lang } = useSelector((state) => state.master);
 	const [activeIndex, setActiveIndex] = useState(0);
 
+	const [isMobile, setIsMobile] = useState(false);
+	
+	useEffect(() => {
+		setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+	}, []);
+
 	const fetchSliders = async () => {
 		await axios
 			.request({
@@ -73,24 +79,50 @@ export default function Hero2() {
 							<div className="wrap-slider">
 								{
 									slide.image && slide.image.includes('.mp4') ? (
-										<ReactPlayer
-											src={`${api.RESOURCE}${slide.image}`}
-											width="100%"
-											height="100vh"
-											controls={false}
-											muted={true}
-											playing={activeIndex == index}
-											playsInline
-											loop
-											config={{
-												file: {
-												attributes: {
-													playsInline: true,
-													preload: "auto",
-												},
-												},
-											}}
-										/>
+										<>
+											{
+												isMobile ? (
+													<ReactPlayer
+														src={`${api.RESOURCE}${slide.image}`}
+														width="100%"
+														height="100vh"
+														controls={false}
+														muted={true}
+														playing={activeIndex == index}
+														autoplay
+														playsInline
+														loop
+														config={{
+															file: {
+															attributes: {
+																playsInline: true,
+																preload: "auto",
+															},
+															},
+														}}
+													/>
+												) : (
+													<ReactPlayer
+														src={`${api.RESOURCE}${slide.image}`}
+														width="100%"
+														height="100vh"
+														controls={false}
+														muted={true}
+														playing={activeIndex == index}
+														playsInline
+														loop
+														config={{
+															file: {
+															attributes: {
+																playsInline: true,
+																preload: "auto",
+															},
+															},
+														}}
+													/>
+												)
+											}
+										</>
 									) : (
 										<img
 											className="lazyload"
