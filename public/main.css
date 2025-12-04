@@ -17345,6 +17345,10 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
   font-weight: 600;
 }
 
+#wrapper.khmer_language #header .box-nav-ul .item-link {
+  font-size: 18px;
+}
+
 .tf-compare-table {
   border: 1px solid var(--line);
   border-radius: 0;
