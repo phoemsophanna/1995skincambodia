@@ -45,15 +45,6 @@ const Homepage = () => {
 
 	return (
 		<Layout>
-			<style>
-				{`
-					.header-default {
-						position: fixed;
-						top: 0 !important;
-						background-color: transparent;
-					}
-				`}
-			</style>
 			<Hero2 />
 			{
 				result?.countDown ? (

@@ -12,7 +12,7 @@ export default function Map2() {
 		setC(contact);
 	}, [contact]);
 	return (
-		<section className="flat-spacing-9 bg_f3f5f5">
+		<section className="flat-spacing-9 contact_page bg_f3f5f5">
 			<div className="container">
 				<div className="tf-grid-layout gap-0 lg-col-2">
 					<div className="tf-content-right">
@@ -50,7 +50,7 @@ export default function Map2() {
 										<LangText text="Address" />
 									</strong>
 								</p>
-								<p style={{ maxWidth: "400px" }}>{c?.address}</p>
+								<p style={{ maxWidth: "400px" }} className="address">{c?.address}</p>
 							</div>
 							<div>
 								<ul className="tf-social-icon d-flex gap-10">

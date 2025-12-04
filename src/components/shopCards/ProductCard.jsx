@@ -6,6 +6,7 @@ import CountdownComponent from "../common/Countdown";
 import Link from "next/link";
 import { api } from "@/utlis/config";
 import { formatCurrency } from "@/utlis/numberFormat";
+import LangText from "@/util/LangText";
 export const ProductCard = ({ product }) => {
 	const [currentImage, setCurrentImage] = useState(product.imgSrc);
 	const { setQuickAddItem, addToWishlist, addProductToCart, isAddedtoWishlist, selectedCurrency } = useContextElement();
@@ -98,7 +99,14 @@ export const ProductCard = ({ product }) => {
 						<span className="old-price">
 							${product.price.toFixed(2)}
 						</span>
-						<span  style={{ marginLeft: "25px" }} className="new-price">${(product.price - product.discount).toFixed(2)}</span>
+						<span  style={{ marginLeft: "25px" }} className="new-price">${(product.price - product.discount - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</span>
+					</div>
+				) : product?.countDown ? (
+					<div className="product-pricing">
+						<span className="old-price">
+							${product.price.toFixed(2)}
+						</span>
+						<span  style={{ marginLeft: "25px" }} className="new-price">${(product.price - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</span>
 					</div>
 				) : (
 					<span className="price">${product.price.toFixed(2)}</span>
@@ -109,7 +117,7 @@ export const ProductCard = ({ product }) => {
 					onClick={() => addProductToCart(product.id, 1, null)}
 					className="bg_white quick-add tf-btn-loading"
 				>
-					Add To Cart
+					<LangText text={`Add to cart`} />
 				</a> : null}
 			</div>
 		</div>

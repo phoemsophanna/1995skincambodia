@@ -2708,6 +2708,12 @@ label {
   fill: var(--white);
 }
 
+.header-default.isHomepage {
+  position: fixed;
+  top: 0 !important;
+  background-color: transparent;
+}
+
 header {
   position: sticky;
   position: -webkit-sticky;
@@ -2721,7 +2727,7 @@ header {
   background-color: var(--white);
 }
 
-header.header-bg {
+header.isHomepage.header-bg {
   background-color: #fdf4ef;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
@@ -2955,6 +2961,10 @@ header.header-bg {
   color: #47341e;
 }
 
+#wrapper.khmer_language .footer .footer-heading h6 {
+  font-weight: 600;
+}
+
 .footer .footer-heading-moblie {
   display: none;
 }
@@ -2972,10 +2982,18 @@ header.header-bg {
   color: #47341e;
 }
 
+#wrapper.khmer_language .footer .footer-infor ul li p {
+  font-weight: 600;
+}
+
 .footer .footer-infor ul li p a {
   color: #47341e;
   /* color: rgb(84, 84, 84); */
   font-weight: 400;
+}
+
+#wrapper.khmer_language .footer .footer-infor ul li p a {
+  font-weight: 600;
 }
 
 .footer .footer-infor .box-icon {
@@ -3002,6 +3020,12 @@ header.header-bg {
 .footer ul.footer-menu-list li a {
   position: relative;
   color: #47341e;
+}
+
+#wrapper.khmer_language .footer ul.footer-menu-list li a {
+  position: relative;
+  color: #47341e;
+  font-weight: 600;
 }
 
 .footer ul.footer-menu-list li a::before {
@@ -10117,6 +10141,10 @@ header.header-bg {
   margin-bottom: 5px;
 }
 
+#wrapper.khmer_language .tf-product-info-quantity .quantity-title {
+  font-weight: 600;
+}
+
 .tf-product-info-buy-button form {
   display: flex;
   gap: 8px;
@@ -10269,6 +10297,10 @@ header.header-bg {
 
 .variant-picker-item .variant-picker-label {
   margin-bottom: 15px;
+}
+
+#wrapper.khmer_language .variant-picker-item .variant-picker-label {
+  font-weight: 600;
 }
 
 .variant-picker-item .variant-picker-values {
@@ -11496,8 +11528,9 @@ header.header-bg {
   flex-wrap: wrap;
   padding: 5px;
   max-height: 40px;
-  background-color: var(--white);
-  border-radius: 3px;
+  /* background-color: var(--white); */
+  background-color: #ffffff85;
+  border-radius: 30px;
 }
 
 .card-product .countdown-box .countdown__timer {
@@ -11508,7 +11541,8 @@ header.header-bg {
 .card-product .countdown-box .countdown__item {
   font-size: 14px;
   line-height: 22.4px;
-  color: var(--primary);
+  /* color: var(--primary); */
+  color: #000;
   font-weight: 600;
 }
 
@@ -14291,6 +14325,7 @@ blockquote .text {
   line-height: 62.4px;
   position: relative;
   display: inline-block;
+  max-width: 470px;
 }
 
 .tf-hero-image-liquid .box-content .heading span {
@@ -14300,7 +14335,7 @@ blockquote .text {
 .tf-hero-image-liquid .box-content .heading::before {
   content: "";
   position: absolute;
-  bottom: 0;
+  bottom: -5px;
   width: 0%;
   height: 1.8px;
   background-color: var(--main);
@@ -16970,6 +17005,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 
 .tf-breadcrumb-wrap .tf-breadcrumb-list a {
   color: var(--text);
+  font-weight: 600;
 }
 
 .tf-breadcrumb-wrap .tf-breadcrumb-list a:hover {
@@ -17299,6 +17335,14 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 
 .tf-timeline-content .tf-timeline-title {
   margin-bottom: 10px;
+}
+
+#wrapper.khmer_language .tf-timeline-content .tf-timeline-title {
+  font-weight: 600;
+}
+
+#wrapper.khmer_language .contact_page p.address {
+  font-weight: 600;
 }
 
 .tf-compare-table {
@@ -24094,10 +24138,16 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 
 #wrapper.khmer_language .heading {
   letter-spacing: 1px !important;
+  font-weight: 600;
 }
 
 #wrapper.khmer_language .collection-title-v2 {
   letter-spacing: 1px !important;
+  font-weight: 600;
+}
+
+#wrapper.khmer_language .tf-page-title p {
+  font-weight: 600;
 }
 
 #wrapper.khmer_language .card-product .card-product-info .title {
@@ -24919,6 +24969,10 @@ html[dir=rtl] .swiper-wrapper {
     background-color: #ece0da !important;
 }
 
+#wrapper.khmer_language .card-product-info .quick-add {
+    font-weight: 600;
+}
+
 .card-product-info .quick-add:hover {
   background-color: #47341e !important;
   color: #fff;
@@ -24927,6 +24981,7 @@ html[dir=rtl] .swiper-wrapper {
 
 #header .box-nav-ul .item-link {
   color: #47341e;
+  font-weight: 600;
 }
 
 #header.header-bg .box-nav-ul .item-link::before {
@@ -25089,6 +25144,10 @@ html[dir=rtl] .swiper-wrapper {
   line-height: 2;
 }
 
+#wrapper.khmer_language .tf-timeline-description {
+  font-weight: 600;
+}
+
 .flat-accordion.style-default .toggle-title {
   padding-left: 15px;
 }
@@ -25103,4 +25162,9 @@ html[dir=rtl] .swiper-wrapper {
 
 #header .box-nav-ul .item-link:hover {
   color: #cb8562;
+}
+
+.countdown-box {
+  font-size: 20px;
+  font-weight: 600;
 }

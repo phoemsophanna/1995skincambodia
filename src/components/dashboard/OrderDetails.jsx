@@ -305,7 +305,7 @@ export default function OrderDetails({ orderNumber }) {
 						<p className="text-2 text_success">Thank you Your order has been received</p>
 						<ul className="mt_20">
 							<li>
-								Receiver Name : <span className="fw-7">Hailey Cambodia Store</span>
+								Receiver Name : <span className="fw-7">1995Skin Cambodia Store</span>
 							</li>
 							<li>
 								Phone Number : <span className="fw-7">{contact?.phoneNumber}</span>

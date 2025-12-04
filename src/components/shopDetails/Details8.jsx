@@ -195,17 +195,17 @@ export default function Details8({ product }) {
 										</div>
 									</div>
 
-									{product?.countDown && (
-										<div className="countdown-box">
-											<div className="js-countdown">
-												<CountdownComponent targetDate={product?.countDown?.end_date} />
-											</div>
-										</div>
-									)}
-
 									<div className="tf-product-info-title">
 										<h5>{product.title ? product.title : ""}</h5>
 									</div>
+
+									{product?.countDown && (
+										<div className="countdown-box">
+											<div className="js-countdown">
+												{product?.countDown?.titleEnd}: <CountdownComponent targetDate={product?.countDown?.end_date} />
+											</div>
+										</div>
+									)}
 
 									<div className="tf-product-info-price">
 										{selectedCurrency?.value === "kh" ? (
@@ -222,10 +222,18 @@ export default function Details8({ product }) {
 											)
 										) : product?.discount ? (
 											<>
-												<div className="price-on-sale">${(product.price - product.discount).toFixed(2)}</div>
+												<div className="price-on-sale">${(product.price - product.discount - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</div>
 												<div className="compare-at-price">${product.price.toFixed(2)}</div>
 												<div className="badges-on-sale">
-													<span>{parseInt((product.discount / product.price) * 100)}</span>% OFF
+													<span>{parseInt(((product.discount + (product?.countDown ? product.countDown.discount : 0)) / product.price) * 100)}</span>% OFF
+												</div>
+											</>
+										) : product?.countDown ? (
+											<>
+												<div className="price-on-sale">${(product.price - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</div>
+												<div className="compare-at-price">${product.price.toFixed(2)}</div>
+												<div className="badges-on-sale">
+													<span>{parseInt(((product?.countDown ? product.countDown.discount : 0) / product.price) * 100)}</span>% OFF
 												</div>
 											</>
 										) : (

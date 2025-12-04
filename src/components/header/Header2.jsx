@@ -35,7 +35,7 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 	}, [lang]);
 
 	return (
-		<header id="header" className={`header-default ${uppercase ? "header-uppercase" : ""}`}>
+		<header id="header" className={`header-default ${window.location.pathname == "/" ? "isHomepage" : ""} ${uppercase ? "header-uppercase" : ""}`}>
 			<div className="px_15 lg-px_40">
 				<div className="row wrapper-header align-items-center">
 					<div className="col-md-4 col-3 tf-lg-hidden">
