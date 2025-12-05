@@ -52,38 +52,40 @@ export default function Orders() {
 	return (
 		<div className="my-account-content account-order">
 			<div className="wrap-account-order">
-				<table>
-					<thead>
-						<tr>
-							<th className="fw-6">Order</th>
-							<th className="fw-6">Date</th>
-							<th className="fw-6">Status</th>
-							<th className="fw-6">Total</th>
-							<th className="fw-6">Actions</th>
-						</tr>
-					</thead>
-					<tbody>
-						{orderList.map((order, index) => (
-							<tr className="tf-order-item" key={index}>
-								<td>#{order.orderNumber}</td>
-								<td>{order.orderAt}</td>
-								<td>{order.orderStatus}</td>
-								<td>
-									{order.currency == "kh" ? `${formatCurrency(order.totalPrice)}៛` : `$${order.totalPrice?.toFixed(2)}`} {" "}
-									for {order.orderItems} items
-								</td>
-								<td>
-									<Link
-										href={`/my-account-orders/${order.orderNumber}`}
-										className="tf-btn btn-fill animate-hover-btn justify-content-center"
-									>
-										<span>View</span>
-									</Link>
-								</td>
+				<div style={{borderRadius: "35px",border: "1px solid #ebebeb",overflow: "hidden"}}>
+					<table>
+						<thead>
+							<tr>
+								<th className="fw-6">Order</th>
+								<th className="fw-6">Date</th>
+								<th className="fw-6">Status</th>
+								<th className="fw-6">Total</th>
+								<th className="fw-6">Actions</th>
 							</tr>
-						))}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{orderList.map((order, index) => (
+								<tr className="tf-order-item" key={index}>
+									<td>#{order.orderNumber}</td>
+									<td>{order.orderAt}</td>
+									<td>{order.orderStatus}</td>
+									<td>
+										{order.currency == "kh" ? `${formatCurrency(order.totalPrice)}៛` : `$${order.totalPrice?.toFixed(2)}`} {" "}
+										for {order.orderItems} items
+									</td>
+									<td>
+										<Link
+											href={`/my-account-orders/${order.orderNumber}`}
+											className="tf-btn btn-fill animate-hover-btn justify-content-center"
+										>
+											<span>View</span>
+										</Link>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
 				{paginationList.length > 0 ? (
 					<ul className="tf-pagination-wrap tf-pagination-list tf-pagination-btn">
 						{paginationList?.map((value, index) =>

@@ -5530,7 +5530,8 @@ header.isHomepage.header-bg {
 
 .wd-form-order {
   padding: 15px;
-  border-radius: 10px;
+  border-radius: 40px;
+  /* border-radius: 10px; */
   border: 1px solid var(--line);
 }
 
@@ -25231,6 +25232,7 @@ html[dir=rtl] .swiper-wrapper {
   justify-content: space-between;
   flex-wrap: wrap;
   border-radius: 3rem;
+  padding: 1.25rem 2.4rem;
 }
 
 .my-account-nav {
@@ -25241,6 +25243,11 @@ html[dir=rtl] .swiper-wrapper {
 .my-account-profile {
   border-radius: 100%;
   overflow: hidden;
+}
+
+.tf-pagination-list .pagination-link {
+  height: 45px;
+  border-radius: 100%;
 }
 
 @media screen and (max-width: 768px) {
