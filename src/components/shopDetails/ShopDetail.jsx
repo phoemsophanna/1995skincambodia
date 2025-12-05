@@ -66,10 +66,10 @@ const ShopDetail = ({ id }) => {
 		<Layout>
 			<div className="tf-page-title" style={{backgroundImage: `url('${api.UPLOAD}/preview-banner?page=SHOPPING_DETAIL_PAGE')`}}>
 				<div className="container-full">
-					<div className="heading text-center">PRODUCT DETAIL</div>
-					<p className="text-center text-2 text_black-2 mt_5">
+					<div className="heading text-center"><LangText text={"PRODUCT DETAIL"} /></div>
+					{/* <p className="text-center text-2 text_black-2 mt_5">
 						Shop through our latest selection of Fashion
-					</p>
+					</p> */}
 				</div>
 			</div>
 			<Details8 product={product} />

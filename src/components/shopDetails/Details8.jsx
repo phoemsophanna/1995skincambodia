@@ -447,7 +447,7 @@ export default function Details8({ product }) {
 											</div>
 										</div>
 									)}
-									<p className="mb-2">Share product on social:</p>
+									<p className="mb-2"><LangText text={"Share product on social"} />:</p>
 									<div className="tf-product-info-buy-button">
 										{/* <a
 											onClick={() => addToWishlist(product.id)}

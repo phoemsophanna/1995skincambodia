@@ -1,4 +1,5 @@
 "use client";
+import LangText from "@/util/LangText";
 import { useRef, useState } from "react";
 
 export default function Tab2({ desc, additionalInformation, howToUse, returnPolicies, shipping }) {
@@ -19,7 +20,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 									}}
 									className={`toggle-title bg_fff8f4 ${activeTab == 1 ? "active" : ""}`}
 								>
-									Description
+									<LangText text={"Description"} />
 								</div>
 								<div className={`toggle-content ${activeTab == 1 ? "active" : ""}`} style={{ display: "block" }}>
 									<div className="" dangerouslySetInnerHTML={{ __html: desc }}></div>
@@ -35,7 +36,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 									}}
 									className={`toggle-title bg_fff8f4 ${activeTab == 2 ? "active" : ""}`}
 								>
-									Additional Information
+									<LangText text={"Additional Information"} />
 								</div>
 								<div className={`toggle-content ${activeTab == 2 ? "active" : ""}`} style={{ display: "block" }}>
 									<div dangerouslySetInnerHTML={{ __html: additionalInformation }}></div>
@@ -51,7 +52,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 									}}
 									className={`toggle-title bg_fff8f4 ${activeTab == 3 ? "active" : ""}`}
 								>
-									How To Use
+									<LangText text={"How To Use"} />
 								</div>
 								<div className={`toggle-content ${activeTab == 3 ? "active" : ""}`} style={{ display: "block" }}>
 									<div dangerouslySetInnerHTML={{ __html: howToUse }}></div>
@@ -67,7 +68,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 									}}
 									className={`toggle-title bg_fff8f4 ${activeTab == 4 ? "active" : ""}`}
 								>
-									Return Policies
+									<LangText text={"Return Policy"} />
 								</div>
 								<div className={`toggle-content ${activeTab == 4 ? "active" : ""}`} style={{ display: "block" }}>
 									<div dangerouslySetInnerHTML={{ __html: returnPolicies }}></div>
@@ -83,7 +84,7 @@ export default function Tab2({ desc, additionalInformation, howToUse, returnPoli
 									}}
 									className={`toggle-title bg_fff8f4 ${activeTab == 5 ? "active" : ""}`}
 								>
-									Shipping
+									<LangText text={"Shipping"} />
 								</div>
 								<div className={`toggle-content ${activeTab == 5 ? "active" : ""}`} style={{ display: "block" }}>
 									<div className="tf-page-privacy-policy" dangerouslySetInnerHTML={{ __html: shipping }}></div>
