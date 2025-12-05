@@ -25213,4 +25213,12 @@ html[dir=rtl] .swiper-wrapper {
   .flat-spacing-11 {
     padding-top: 30px;
   }
+
+  .tf-product-info-wrap .countdown-box {
+    margin-bottom: 10px !important;
+  }
+
+  .tf-product-info-wrap .countdown-box .js-countdown {
+    line-height: 1.7;
+  }
 }

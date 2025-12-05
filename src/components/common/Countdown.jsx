@@ -76,7 +76,7 @@ export default function CountdownComponent({ fullLabel = false, labels, targetDa
 					</span>
 					<span className="countdown__item">
 						<span className="countdown__value countdown__value--1 js-countdown__value--1">{0} </span>
-						<span className="countdown__label">{labels?.split(",")[1] || `${lang == "ENG" ? "h" : "ម៉៉ោង"} :`}</span>
+						<span className="countdown__label">{labels?.split(",")[1] || `${lang == "ENG" ? "h" : "ម៉ោង"} :`}</span>
 					</span>
 					<span className="countdown__item">
 						<span className="countdown__value countdown__value--2 js-countdown__value--2">{0} </span>
@@ -98,7 +98,7 @@ export default function CountdownComponent({ fullLabel = false, labels, targetDa
 					</span>
 					<span className="countdown__item">
 						<span className="countdown__value countdown__value--1 js-countdown__value--1">{hours} </span>
-						<span className="countdown__label">{labels?.split(",")[1] || `${lang == "ENG" ? "h" : "ម៉៉ោង"} :`}</span>
+						<span className="countdown__label">{labels?.split(",")[1] || `${lang == "ENG" ? "h" : "ម៉ោង"} :`}</span>
 					</span>
 					<span className="countdown__item">
 						<span className="countdown__value countdown__value--2 js-countdown__value--2">{minutes} </span>
