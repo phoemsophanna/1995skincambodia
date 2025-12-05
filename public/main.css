@@ -25252,5 +25252,8 @@ html[dir=rtl] .swiper-wrapper {
     flex: 100%;
   }
 
-
+  .my-account-nav li {
+    flex: 100%;
+    max-width: 100%;
+  }
 }
