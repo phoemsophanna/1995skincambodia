@@ -16,10 +16,10 @@ const MyAccountPage = () => {
 			<section className="flat-spacing-11">
 				<div className="container">
 					<div className="row">
-						<div className="col-lg-3">
+						<div className="col-lg-12 mb-3">
 							<DashboardNav />
 						</div>
-						<div className="col-lg-9 mt-4 mt-md-0">
+						<div className="col-lg-12 mt-4 mt-md-0">
 							<MyAccount />
 						</div>
 					</div>

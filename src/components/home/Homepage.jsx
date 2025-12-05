@@ -63,7 +63,7 @@ const Homepage = () => {
 
 			{result?.feedbacks?.length > 0 ? (
 				<ShopGram
-					parentClass={`flat-spacing-1 ${result?.productPromotions?.length > 0 ? 'bg_f3f5f5' : 'bg_f3f5f5 pb_70' }`}
+					parentClass={`flat-spacing-1 ${result?.promotions?.length > 0 ? 'bg_f3f5f5 pb_70' : 'bg_f3f5f5 pt_0 pb_70' }`}
 					title={result?.setting?.sgTil}
 					desc={result?.setting?.sgDesc}
 					feedbacks={result?.feedbacks || []}

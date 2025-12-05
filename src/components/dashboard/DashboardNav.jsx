@@ -27,8 +27,8 @@ export default function DashboardNav() {
 					<Link href={"/my-account-edit"}>
 						<span class="icon icon-edit"></span>
 					</Link>
+					<h1>{user?.name}</h1>
 				</div>
-				<h1>{user?.name}</h1>
 			</div>
 			<ul className="my-account-nav">
 				{[

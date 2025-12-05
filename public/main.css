@@ -6601,8 +6601,9 @@ header.isHomepage.header-bg {
 }
 
 .hover-sw-nav .nav-sw:hover:not(.swiper-button-disabled) {
-  /* background-color: var(--main); */
-  background-color: transparent;
+  background-color: var(--main);
+  border: none;
+  /* background-color: transparent; */
   color: var(--white);
 }
 
@@ -14334,6 +14335,7 @@ blockquote .text {
 
 .tf-hero-image-liquid .box-content .heading::before {
   content: "";
+  display: none;
   position: absolute;
   bottom: -5px;
   width: 0%;
@@ -24158,6 +24160,7 @@ html:not([dir=rtl]) .noUi-horizontal .noUi-handle {
 
 #wrapper.khmer_language .flat-title .title {
   letter-spacing: 1px !important;
+  font-weight: 600;
 }
 
 #wrapper.khmer_language .menu-heading {
@@ -25221,4 +25224,21 @@ html[dir=rtl] .swiper-wrapper {
   .tf-product-info-wrap .countdown-box .js-countdown {
     line-height: 1.7;
   }
+}
+
+.dashboard-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-radius: 3rem;
+}
+
+.my-account-nav {
+  flex-direction: row;
+  align-items: center;
+}
+
+.my-account-profile {
+  border-radius: 100%;
+  overflow: hidden;
 }

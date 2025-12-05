@@ -379,23 +379,6 @@ export default function Checkout() {
 										</fieldset>
 									</div>
 									<fieldset className="box fieldset">
-										<label htmlFor="address">
-											<LangText text="Address" />
-											<span className="required"></span>
-										</label>
-										<input
-											type="text"
-											id="address"
-											name="address"
-											onChange={checkoutForm.handleChange}
-											onBlur={checkoutForm.handleBlur}
-											value={checkoutForm.values.address}
-										/>
-										{checkoutForm.errors.address && checkoutForm.touched.address ? (
-											<span className="error-input">{checkoutForm.errors.address}</span>
-										) : null}
-									</fieldset>
-									<fieldset className="box fieldset">
 										<label htmlFor="phone">
 											<LangText text="Phone Number" />
 											<span className="required"></span>
@@ -410,6 +393,23 @@ export default function Checkout() {
 										/>
 										{checkoutForm.errors.receiverPhone && checkoutForm.touched.receiverPhone ? (
 											<span className="error-input">{checkoutForm.errors.receiverPhone}</span>
+										) : null}
+									</fieldset>
+									<fieldset className="box fieldset">
+										<label htmlFor="address">
+											<LangText text="Address" />
+											<span className="required"></span>
+										</label>
+										<input
+											type="text"
+											id="address"
+											name="address"
+											onChange={checkoutForm.handleChange}
+											onBlur={checkoutForm.handleBlur}
+											value={checkoutForm.values.address}
+										/>
+										{checkoutForm.errors.address && checkoutForm.touched.address ? (
+											<span className="error-input">{checkoutForm.errors.address}</span>
 										) : null}
 									</fieldset>
 									<fieldset className="box fieldset">
