@@ -25253,7 +25253,6 @@ html[dir=rtl] .swiper-wrapper {
   }
 
   .my-account-nav li {
-    flex: 100%;
-    max-width: 100%;
+    width: 100%;
   }
 }
