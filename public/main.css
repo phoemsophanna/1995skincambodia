@@ -25262,4 +25262,12 @@ html[dir=rtl] .swiper-wrapper {
   .my-account-nav li {
     width: 100%;
   }
+
+  .account-order div {
+    overflow: scroll;
+  }
+
+  .dashboard-nav {
+    justify-content: center;
+  }
 }
