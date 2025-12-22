@@ -395,10 +395,10 @@ export default function Details8({ product }) {
 															</span>
 															{selectedCurrency?.value == "kh" ? (
 																<span className="tf-qty-price">
-																	{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
+																	{formatCurrency((product.price - (product.discount + (product?.countDown ? product.countDown.discount : 0))) * quantity * selectedCurrency.exchangeRate)}៛
 																</span>
 															) : (
-																<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
+																<span className="tf-qty-price">${((product.price - (product.discount + (product?.countDown ? product.countDown.discount : 0))) * quantity).toFixed(2)}</span>
 															)}
 														</a>
 													</form>
@@ -436,10 +436,10 @@ export default function Details8({ product }) {
 															</span>
 															{selectedCurrency?.value == "kh" ? (
 																<span className="tf-qty-price">
-																	{formatCurrency((product.price - product.discount) * quantity * selectedCurrency.exchangeRate)}៛
+																	{formatCurrency((product.price - (product.discount + (product?.countDown ? product.countDown.discount : 0))) * quantity * selectedCurrency.exchangeRate)}៛
 																</span>
 															) : (
-																<span className="tf-qty-price">${((product.price - product.discount) * quantity).toFixed(2)}</span>
+																<span className="tf-qty-price">${((product.price - (product.discount + (product?.countDown ? product.countDown.discount : 0))) * quantity).toFixed(2)}</span>
 															)}
 														</a>
 													</form>

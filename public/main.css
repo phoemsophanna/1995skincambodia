@@ -2064,6 +2064,7 @@ label {
 }
 
 #header .box-nav-ul .item-link::before {
+  display: none;
   content: "";
   width: 0;
   height: 1px;
@@ -3044,10 +3045,11 @@ header.isHomepage.header-bg {
 
 .footer ul.footer-menu-list li a:hover {
   /* color: var(--main); */
-  color: #47341e;
+  color: #cb8562 !important;
 }
 
 .footer ul.footer-menu-list li a:hover::before {
+  display: none;
   width: 100%;
   left: 0;
   right: auto;
