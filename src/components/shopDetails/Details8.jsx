@@ -228,7 +228,7 @@ export default function Details8({ product }) {
 													<span>{parseInt(((product.discount + (product?.countDown ? product.countDown.discount : 0)) / product.price) * 100)}</span>% OFF
 												</div>
 											</>
-										) : product?.countDown ? (
+										) : product?.countDown && Number(product?.countDown?.discount) > 0 ? (
 											<>
 												<div className="price-on-sale">${(product.price - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</div>
 												<div className="compare-at-price">${product.price.toFixed(2)}</div>
