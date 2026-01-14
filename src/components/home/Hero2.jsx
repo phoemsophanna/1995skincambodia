@@ -8,6 +8,7 @@ import { useSelector } from "react-redux";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import IPhoneVideoSlider from "./IPhoneVideoSlider";
+import IPhoneAutoPlayVideo from "./IPhoneAutoPlayVideo";
 
 export default function Hero2() {
 	const [sliders, setSliders] = useState([]);
@@ -102,7 +103,8 @@ export default function Hero2() {
 													// 		},
 													// 	}}
 													// />
-													<IPhoneVideoSlider videoSrc={`${api.RESOURCE}${slide.image}`} isActive={activeIndex == index} />
+													// <IPhoneVideoSlider videoSrc={`${api.RESOURCE}${slide.image}`} isActive={activeIndex == index} />
+													<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${slide.image}`} />
 												) : (
 													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
