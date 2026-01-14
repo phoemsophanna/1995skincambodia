@@ -8,6 +8,7 @@ import { Pagination } from "swiper/modules";
 import HoverVideoPlayer from "react-hover-video-player";
 import { api } from "@/utlis/config";
 import Link from "next/link";
+import IPhoneAutoPlayVideo from "./IPhoneAutoPlayVideo";
 export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-spacing-1 pt_0", }) {
 	const [isMobile, setIsMobile] = useState(false);
 
@@ -42,28 +43,29 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 							<SwiperSlide key={index} className="customer-feedback-item">
 								{
 									isMobile ? (
-										<video
-											src={`${api.RESOURCE}${image.videoSrc}`}
-											muted
-											autoPlay
-											playsInline
-											webkit-playsinline="true"
-											preload="auto"
-											controls={false}
-											className="video-hover-mobile"
-											onLoadedMetadata={(e) => {
-												e.target.play().catch(() => {});
-											}}
-											onClick={(e) => {
-												e.target.play();
-											}}
-											style={{
-												width: "100%",
-												height: "370.97px",
-												borderRadius: "30px",
-												objectFit: "cover",
-											}}
-										/>
+										// <video
+										// 	src={`${api.RESOURCE}${image.videoSrc}`}
+										// 	muted
+										// 	autoPlay
+										// 	playsInline
+										// 	webkit-playsinline="true"
+										// 	preload="auto"
+										// 	controls={false}
+										// 	className="video-hover-mobile"
+										// 	onLoadedMetadata={(e) => {
+										// 		e.target.play().catch(() => {});
+										// 	}}
+										// 	onClick={(e) => {
+										// 		e.target.play();
+										// 	}}
+										// 	style={{
+										// 		width: "100%",
+										// 		height: "370.97px",
+										// 		borderRadius: "30px",
+										// 		objectFit: "cover",
+										// 	}}
+										// />
+										<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${image.videoSrc}`} />
 									) : (
 										<HoverVideoPlayer
 											className="video-hover"
