@@ -11533,7 +11533,7 @@ header.isHomepage.header-bg {
   padding: 5px;
   max-height: 40px;
   /* background-color: var(--white); */
-  background-color: #ffffff85;
+  background-color: #fffffff7;
   border-radius: 30px;
 }
 
@@ -11543,7 +11543,7 @@ header.isHomepage.header-bg {
 }
 
 .card-product .countdown-box .countdown__item {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 22.4px;
   /* color: var(--primary); */
   color: #000;
@@ -25271,5 +25271,14 @@ html[dir=rtl] .swiper-wrapper {
 
   .dashboard-nav {
     justify-content: center;
+  }
+
+  .card-product .countdown-box {
+    display: block;
+    bottom: 10px;
+  }
+
+  .card-product .countdown-box .countdown__item {
+    font-size: 12px;
   }
 }
