@@ -1,23 +1,20 @@
 import React, { useRef, useEffect } from 'react';
 
-const IPhoneAutoPlayVideo = ({ videoSrc }) => {
+const IPhoneAutoPlayVideo = ({ videoSrc, borderRadius }) => {
   const videoRef = useRef(null);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    // Set iPhone-specific attributes programmatically
     video.muted = true;
     video.playsInline = true;
     video.loop = true;
     video.preload = 'auto';
     
-    // Force iOS-specific attributes
     video.setAttribute('webkit-playsinline', 'true');
     video.setAttribute('playsinline', 'true');
 
-    // 1. First attempt: Try immediate autoplay
     const playVideo = async () => {
       try {
         await video.play();
@@ -25,7 +22,6 @@ const IPhoneAutoPlayVideo = ({ videoSrc }) => {
       } catch (error) {
         console.log('iPhone: First autoplay attempt failed, waiting for interaction');
         
-        // 2. Second attempt: Wait for page to settle
         setTimeout(async () => {
           try {
             await video.play();
@@ -39,7 +35,6 @@ const IPhoneAutoPlayVideo = ({ videoSrc }) => {
 
     playVideo();
 
-    // 3. Add global touch listener for iPhone (one-time interaction)
     const handleFirstTouch = async () => {
       if (video.paused) {
         try {
@@ -56,7 +51,10 @@ const IPhoneAutoPlayVideo = ({ videoSrc }) => {
     return () => {
       document.removeEventListener('touchstart', handleFirstTouch);
       if (video) {
-        video.pause();
+        video.paused();
+        setTimeout(() => {
+          video.play();
+        }, 400);
       }
     };
   }, [videoSrc]);
@@ -85,7 +83,7 @@ const IPhoneAutoPlayVideo = ({ videoSrc }) => {
       style={{
         width: "100%",
         height: "370.97px",
-        borderRadius: "30px",
+        borderRadius: borderRadius,
         objectFit: "cover",
       }}
     />

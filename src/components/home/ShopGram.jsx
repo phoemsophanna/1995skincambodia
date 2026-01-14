@@ -65,7 +65,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										// 		objectFit: "cover",
 										// 	}}
 										// />
-										<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${image.videoSrc}`} />
+										<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${image.videoSrc}`} borderRadius={"30px"} />
 									) : (
 										<HoverVideoPlayer
 											className="video-hover"

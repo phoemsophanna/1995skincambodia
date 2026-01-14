@@ -104,7 +104,7 @@ export default function Hero2() {
 													// 	}}
 													// />
 													// <IPhoneVideoSlider videoSrc={`${api.RESOURCE}${slide.image}`} isActive={activeIndex == index} />
-													<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${slide.image}`} />
+													<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${slide.image}`} borderRadius={"0px"} />
 												) : (
 													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
