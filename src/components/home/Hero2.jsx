@@ -83,47 +83,22 @@ export default function Hero2() {
 										<>
 											{
 												isMobile ? (
-													// <ReactPlayer
-													// 	src={`${api.RESOURCE}${slide.image}`}
-													// 	width="100%"
-													// 	height="100vh"
-													// 	controls={false}
-													// 	muted={true}
-													// 	playing={true}
-													// 	autoplay
-													// 	playsInline
-													// 	loop
-													// 	config={{
-													// 		file: {
-													// 		attributes: {
-													// 			playsInline: true,
-													// 			preload: "auto",
-													// 		},
-													// 		},
-													// 	}}
-													// />
-													<video
-														ref={(el) => {
-															if (el) {
-															el.muted = true;
-															el.playsInline = true;
-															el.loop = true;
-															el.setAttribute('webkit-playsinline', 'true');
-															el.play().catch(() => {
-																setTimeout(() => el.play().catch(() => {}), 300);
-															});
-															}
-														}}
+													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
-														autoPlay
-														muted
+														width="100%"
+														height="100vh"
+														controls={false}
+														muted={true}
+														playing={activeIndex == index}
 														playsInline
 														loop
-														controls={false}
-														style={{
-															width: '100%',
-															height: '100vh',
-															objectFit: 'cover'
+														config={{
+															file: {
+															attributes: {
+																playsInline: true,
+																preload: "auto",
+															},
+															},
 														}}
 													/>
 												) : (
