@@ -13,6 +13,15 @@ export default function Hero2() {
 	const { lang } = useSelector((state) => state.master);
 	const [activeIndex, setActiveIndex] = useState(0);
 
+	const [userInteracted, setUserInteracted] = useState(false);
+
+	useEffect(() => {
+		const handler = () => setUserInteracted(true);
+		document.addEventListener("touchstart", handler, { once: true });
+		return () => document.removeEventListener("touchstart", handler);
+	}, []);
+
+
 	const [isMobile, setIsMobile] = useState(false);
 	
 	useEffect(() => {
@@ -84,21 +93,20 @@ export default function Hero2() {
 												isMobile ? (
 													<ReactPlayer
 														url={`${api.RESOURCE}${slide.image}`}
+														playing={userInteracted && activeIndex === index}
 														width="100%"
 														height="100vh"
 														muted
-														playing={activeIndex === index}
 														loop
 														playsinline
 														controls={false}
 														config={{
 															file: {
-															attributes: {
-																muted: true,
-																playsInline: true,
-																webkitPlaysInline: true,
-																preload: "auto",
-															},
+																attributes: {
+																	muted: true,
+																	playsInline: true,
+																	webkitPlaysInline: true,
+																},
 															},
 														}}
 													/>
