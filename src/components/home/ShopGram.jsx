@@ -45,10 +45,15 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										<video
 											src={`${api.RESOURCE}${image.videoSrc}`}
 											muted
-											playsInline
-											controls={false}
 											autoPlay
+											playsInline
+											webkit-playsinline="true"
+											preload="auto"
+											controls={false}
 											className="video-hover-mobile"
+											onLoadedMetadata={(e) => {
+												e.target.play().catch(() => {});
+											}}
 											onClick={(e) => {
 												e.target.play();
 											}}
@@ -56,9 +61,9 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 												width: "100%",
 												height: "370.97px",
 												borderRadius: "30px",
-												objectFit: "cover"
+												objectFit: "cover",
 											}}
-										/>
+											/>
 									) : (
 										<HoverVideoPlayer
 											className="video-hover"
