@@ -37,7 +37,7 @@ const IPhoneAutoPlayVideo = ({ videoSrc, borderRadius }) => {
 
     setTimeout(() => {
       playVideo();
-    }, 1500);
+    }, 2000);
 
     const handleFirstTouch = async () => {
       if (video.paused) {
