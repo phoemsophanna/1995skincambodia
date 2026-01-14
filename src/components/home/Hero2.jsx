@@ -114,10 +114,10 @@ export default function Hero2() {
 													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
 														width="100%"
-														height="100vh"
+														// height="100vh"
 														controls={false}
 														muted={true}
-														playing={activeIndex == index}
+														// playing={activeIndex == index}
 														playsInline
 														loop
 														config={{
