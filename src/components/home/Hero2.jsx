@@ -83,19 +83,20 @@ export default function Hero2() {
 											{
 												isMobile ? (
 													<ReactPlayer
-														src={`${api.RESOURCE}${slide.image}`}
+														url={`${api.RESOURCE}${slide.image}`}
 														width="100%"
 														height="100vh"
-														controls={false}
-														muted={true}
-														playing={activeIndex == index}
-														autoplay
-														playsInline
+														muted
+														playing={activeIndex === index}
 														loop
+														playsinline
+														controls={false}
 														config={{
 															file: {
 															attributes: {
+																muted: true,
 																playsInline: true,
+																webkitPlaysInline: true,
 																preload: "auto",
 															},
 															},
