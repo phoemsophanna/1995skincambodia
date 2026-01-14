@@ -103,13 +103,28 @@ export default function Hero2() {
 													// 	}}
 													// />
 													<video
+														ref={(el) => {
+															if (el) {
+															el.muted = true;
+															el.playsInline = true;
+															el.loop = true;
+															el.setAttribute('webkit-playsinline', 'true');
+															el.play().catch(() => {
+																setTimeout(() => el.play().catch(() => {}), 300);
+															});
+															}
+														}}
 														src={`${api.RESOURCE}${slide.image}`}
-														muted
 														autoPlay
+														muted
 														playsInline
 														loop
 														controls={false}
-														style={{ width: '100%', height: '100vh', objectFit: 'cover' }}
+														style={{
+															width: '100%',
+															height: '100vh',
+															objectFit: 'cover'
+														}}
 													/>
 												) : (
 													<ReactPlayer
