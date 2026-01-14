@@ -101,7 +101,7 @@ export const ProductCard = ({ product }) => {
 						</span>
 						<span  style={{ marginLeft: "25px" }} className="new-price">${(product.price - product.discount - (product?.countDown ? product.countDown.discount : 0)).toFixed(2)}</span>
 					</div>
-				) : product?.countDown ? (
+				) : product?.countDown && Number(product.countDown.discount) > 0 ? (
 					<div className="product-pricing">
 						<span className="old-price">
 							${product.price.toFixed(2)}

@@ -63,7 +63,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 												borderRadius: "30px",
 												objectFit: "cover",
 											}}
-											/>
+										/>
 									) : (
 										<HoverVideoPlayer
 											className="video-hover"
