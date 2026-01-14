@@ -83,27 +83,24 @@ export default function Hero2() {
 										<>
 											{
 												isMobile ? (
-													// <ReactPlayer
-													// 	src={`${api.RESOURCE}${slide.image}`}
-													// 	width="100%"
-													// 	height="100vh"
-													// 	controls={false}
-													// 	muted={true}
-													// 	playing={activeIndex == index}
-													// 	autoplay
-													// 	playsInline
-													// 	loop
-													// 	config={{
-													// 		file: {
-													// 		attributes: {
-													// 			playsInline: true,
-													// 			preload: "auto",
-													// 		},
-													// 		},
-													// 	}}
-													// />
-													// <IPhoneVideoSlider videoSrc={`${api.RESOURCE}${slide.image}`} isActive={activeIndex == index} />
-													<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${slide.image}`} borderRadius={"0px"} />
+													<ReactPlayer
+														src={`${api.RESOURCE}${slide.image}`}
+														width="100%"
+														height="100vh"
+														controls={false}
+														muted={true}
+														autoplay
+														playsInline
+														loop
+														config={{
+															file: {
+															attributes: {
+																playsInline: true,
+																preload: "auto",
+															},
+															},
+														}}
+													/>
 												) : (
 													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
