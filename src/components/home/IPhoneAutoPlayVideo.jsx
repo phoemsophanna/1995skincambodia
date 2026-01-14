@@ -64,7 +64,7 @@ const IPhoneAutoPlayVideo = ({ videoSrc }) => {
   return (
     <video
       ref={videoRef}
-      src={`${api.RESOURCE}${videoSrc}`}
+      src={`${videoSrc}`}
       autoPlay
       muted
       playsInline
