@@ -93,7 +93,7 @@ export default function Hero2() {
 												isMobile ? (
 													<ReactPlayer
 														url={`${api.RESOURCE}${slide.image}`}
-														playing={userInteracted && activeIndex === index}
+														playing={activeIndex === index}
 														width="100%"
 														height="100vh"
 														muted
