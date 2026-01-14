@@ -51,10 +51,10 @@ const IPhoneAutoPlayVideo = ({ videoSrc, borderRadius }) => {
     return () => {
       document.removeEventListener('touchstart', handleFirstTouch);
       if (video) {
-        video.paused();
+        video.pause();
         setTimeout(() => {
-          video.play();
-        }, 400);
+          handleFirstTouch();
+        }, 500);
       }
     };
   }, [videoSrc]);
