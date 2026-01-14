@@ -7,6 +7,7 @@ import ReactPlayer from "react-player";
 import { useSelector } from "react-redux";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import IPhoneVideoSlider from "./IPhoneVideoSlider";
 
 export default function Hero2() {
 	const [sliders, setSliders] = useState([]);
@@ -82,25 +83,26 @@ export default function Hero2() {
 										<>
 											{
 												isMobile ? (
-													<ReactPlayer
-														src={`${api.RESOURCE}${slide.image}`}
-														width="100%"
-														height="100vh"
-														controls={false}
-														muted={true}
-														playing={activeIndex == index}
-														autoplay
-														playsInline
-														loop
-														config={{
-															file: {
-															attributes: {
-																playsInline: true,
-																preload: "auto",
-															},
-															},
-														}}
-													/>
+													// <ReactPlayer
+													// 	src={`${api.RESOURCE}${slide.image}`}
+													// 	width="100%"
+													// 	height="100vh"
+													// 	controls={false}
+													// 	muted={true}
+													// 	playing={activeIndex == index}
+													// 	autoplay
+													// 	playsInline
+													// 	loop
+													// 	config={{
+													// 		file: {
+													// 		attributes: {
+													// 			playsInline: true,
+													// 			preload: "auto",
+													// 		},
+													// 		},
+													// 	}}
+													// />
+													<IPhoneVideoSlider videoSrc={`${api.RESOURCE}${slide.image}`} isActive={activeIndex == index} />
 												) : (
 													<ReactPlayer
 														src={`${api.RESOURCE}${slide.image}`}
