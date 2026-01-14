@@ -35,6 +35,10 @@ const IPhoneAutoPlayVideo = ({ videoSrc, borderRadius }) => {
 
     playVideo();
 
+    setTimeout(() => {
+      playVideo();
+    }, 1500);
+
     const handleFirstTouch = async () => {
       if (video.paused) {
         try {
@@ -52,9 +56,6 @@ const IPhoneAutoPlayVideo = ({ videoSrc, borderRadius }) => {
       document.removeEventListener('touchstart', handleFirstTouch);
       if (video) {
         video.pause();
-        setTimeout(() => {
-          handleFirstTouch();
-        }, 1000);
       }
     };
   }, [videoSrc]);
