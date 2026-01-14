@@ -7,7 +7,6 @@ import ReactPlayer from "react-player";
 import { useSelector } from "react-redux";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import IPhoneVideoSlider from "./IPhoneVideoSlider";
 import IPhoneAutoPlayVideo from "./IPhoneAutoPlayVideo";
 
 export default function Hero2() {
