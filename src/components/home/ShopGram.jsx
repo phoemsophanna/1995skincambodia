@@ -95,7 +95,7 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 														restartOnPaused
 													/>
 												) : (
-													<FbReelEmbed url={image.linkTo} />
+													<FbReelEmbed url={image.linkVideo} />
 												)
 											}
 										</>
