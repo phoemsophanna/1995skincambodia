@@ -9,6 +9,7 @@ import HoverVideoPlayer from "react-hover-video-player";
 import { api } from "@/utlis/config";
 import Link from "next/link";
 import IPhoneAutoPlayVideo from "./IPhoneAutoPlayVideo";
+import FbReelEmbed from "./FbReelEmbed";
 export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-spacing-1 pt_0", }) {
 	const [isMobile, setIsMobile] = useState(false);
 
@@ -67,29 +68,37 @@ export default function ShopGram({ title, desc, feedbacks, parentClass = "flat-s
 										// />
 										<IPhoneAutoPlayVideo videoSrc={`${api.RESOURCE}${image.videoSrc}`} borderRadius={"30px"} />
 									) : (
-										<HoverVideoPlayer
-											className="video-hover"
-											style={{
-												overflow: "hidden",
-												height: "370.97px",
-												width: "100%",
-												cursor: "pointer",
-												borderRadius: '30px'
-											}}
-											pausedOverlay={
-												image.image ? (
-													<img
-														src={`${api.RESOURCE}${image.image}`}
-														alt={image.image}
-														style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
+										<>
+											{
+												image.videoSrc ? (
+													<HoverVideoPlayer
+														className="video-hover"
+														style={{
+															overflow: "hidden",
+															height: "370.97px",
+															width: "100%",
+															cursor: "pointer",
+															borderRadius: '30px'
+														}}
+														pausedOverlay={
+															image.image ? (
+																<img
+																	src={`${api.RESOURCE}${image.image}`}
+																	alt={image.image}
+																	style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }}
+																/>
+															) : null
+														}
+														videoSrc={`${api.RESOURCE}${image.videoSrc}`}
+														muted
+														playsInline
+														restartOnPaused
 													/>
-												) : null
+												) : (
+													<FbReelEmbed url={image.linkTo} />
+												)
 											}
-											videoSrc={`${api.RESOURCE}${image.videoSrc}`}
-											muted
-											playsInline
-											restartOnPaused
-										/>
+										</>
 									)
 								}
 								
