@@ -37,6 +37,7 @@ export default function Checkout() {
 	const [errMessage, setErrMessage] = useState(null);
 	const [coupon, setCoupon] = useState(null);
 	const [payment, setPayment] = useState(null);
+	const [updateProduct, setUpdateProduct] = useState(0);
 	const [payWayObj, setPayWayObj] = useState(null);
 	const [minusPromotionPrice, setMinusPromotionPrice] = useState(0.0);
 	const [inactiveProduct, setInactiveProduct] = useState([]);
@@ -61,40 +62,46 @@ export default function Checkout() {
 	}, [user, provinces]);
 
 	useEffect(() => {
-		cartProducts.map((pre) => {
-			checkPromotions(pre);
-		});
-	},[user]);
+		if(updateProduct <= 2){
+			resetCartProduct();
+			setUpdateProduct(updateProduct + 1);
+		}
+	},[cartProducts]);
 
-	const checkPromotions = async (pre) => {
-		await axios
-			.request({
-				method: "get",
-				maxBodyLength: Infinity,
-				url: `${api.BASE_URL}/product-detail-cart/${pre.id}`,
-				headers: {
-					"Content-Type": "application/json",
-					"Accept-Language": lang,
-				},
-			})
-			.then((res) => {
-				const product = res.data.data;
-				
-				const item = {
-					...product,
-					productQty: pre ? pre.productQty : product.quantity,
-					quantity: pre.quantity ? pre.quantity : 1,
-					productSet: []
-				};
-				const itemReset = cartProducts.find((q) => q.id == item.id);
-				let items = [...cartProducts];
-				const itemIndex = items.indexOf(itemReset);
-				items[itemIndex] = item;
-				setCartProducts(items);
-			})
-			.catch((err) => {
-				console.error("Error:", err);
-			});
+	const resetCartProduct = async () => {
+		cartProducts.map(async (pre) => {
+			await axios
+				.request({
+					method: "get",
+					maxBodyLength: Infinity,
+					url: `${api.BASE_URL}/product-detail-cart/${pre.id}`,
+					headers: {
+						"Content-Type": "application/json",
+						"Accept-Language": lang,
+					},
+				})
+				.then((res) => {
+					const product = res.data.data;
+					
+					const item = {
+						...product,
+						productQty: pre ? pre.productQty : product.quantity,
+						quantity: pre.quantity ? pre.quantity : 1,
+						productSet: []
+					};
+
+					const itemReset = cartProducts.find((q) => q.id == item.id);
+					let items = [...cartProducts];
+					const itemIndex = items.indexOf(itemReset);
+					items[itemIndex] = item;
+					console.log(items);
+					console.log(item);
+					setCartProducts(items);
+				})
+				.catch((err) => {
+					console.error("Error:", err);
+				});
+		});
 	}
 
 	const checkoutForm = useFormik({
