@@ -34,7 +34,7 @@ export default function Context({ children }) {
 	}, [token]);
 
 	useEffect(() => {
-		const subtotal = cartProducts.reduce((accumulator, product) => {
+		const subtotal = cartProducts?.reduce((accumulator, product) => {
 			let price = product.price;
 			if (product.discount > 0) {
 				price = product.price - product.discount;
@@ -147,7 +147,7 @@ export default function Context({ children }) {
 	};
 
 	const isAddedToCartProducts = (id) => {
-		if (cartProducts.filter((elm) => elm.id == id)[0]) {
+		if (cartProducts?.filter((elm) => elm.id == id)[0]) {
 			return true;
 		}
 		return false;

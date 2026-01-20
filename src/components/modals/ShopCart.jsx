@@ -13,6 +13,7 @@ const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 export default function ShopCart() {
 	const router = useRouter();
 	const dispatch = useDispatch();
+	const { lang } = useSelector((state) => state.master);
 	const [promotionPrice, setPromotionPrice] = useState(0.0);
 	const [minusTotal, setMinusTotal] = useState(0.0);
 	const [promotion, setPromotion] = useState(null);
@@ -37,12 +38,54 @@ export default function ShopCart() {
 		});
 	};
 
+	useEffect(() => {
+		const interval = setInterval(() => {
+			console.log(123456);
+			console.log(cartProducts);
+			cartProducts.map(async (pre) => {
+				await axios
+					.request({
+						method: "get",
+						maxBodyLength: Infinity,
+						url: `${api.BASE_URL}/product-detail-cart/${pre.id}`,
+						headers: {
+							"Content-Type": "application/json",
+							"Accept-Language": lang,
+						},
+					})
+					.then((res) => {
+						const product = res.data.data;
+						
+						const item = {
+							...product,
+							productQty: pre ? pre.productQty : product.quantity,
+							quantity: pre.quantity ? pre.quantity : 1,
+							productSet: []
+						};
+
+						const itemReset = cartProducts.find((q) => q.id == item.id);
+						let items = [...cartProducts];
+						const itemIndex = items.indexOf(itemReset);
+						items[itemIndex] = item;
+						setCartProducts(items);
+					})
+					.catch((err) => {
+						console.error("Error:", err);
+					});
+			});
+		}, 90000);
+
+		return () => clearInterval(interval);
+	},[]);
+
 	const removeItemSet = (id, productSet) => {
 		setCartProducts((pre) => {
 			const items = pre.filter((elm) => (elm.id == id ? (elm.productSet ? (elm.productSet == productSet ? false : true) : false) : true));
 			return [...items];
 		});
 	};
+
+
 
 	const linkTo = (href) => {
 		router.push(href);
@@ -229,7 +272,7 @@ export default function ShopCart() {
 							<div className="tf-mini-cart-main">
 								<div className="tf-mini-cart-sroll">
 									<div className="tf-mini-cart-items">
-										{cartProducts.map((elm, i) => (
+										{cartProducts?.map((elm, i) => (
 											<div key={i} className="tf-mini-cart-item">
 												<div className="tf-mini-cart-image">
 													<a onClick={() => linkTo(`/shop/${elm.id}`)} href="#" data-bs-dismiss="modal">
@@ -342,7 +385,7 @@ export default function ShopCart() {
 											</div>
 										))}
 
-										{!cartProducts.length && (
+										{!cartProducts?.length && (
 											<div className="container">
 												<div className="row align-items-center mt-5 mb-5">
 													<div className="col-12 fs-18">

@@ -25,6 +25,7 @@ import { openCartModal } from "@/utlis/openCartModal";
 export default function Checkout() {
 	const { cartProducts, setCartProducts, totalPrice, user, selectedCurrency } = useContextElement();
 	const { t } = useTranslation();
+	const { lang } = useSelector((state) => state.master);
 	const { provinces, freeDeliveryCharge, paymentMethods, paymentNote } = useSelector((state) => state.master);
 	const [isFreeDelivery, setIsFreeDelivery] = useState('');
 	const [deliveryFee, setDeliveryFee] = useState(0.0);
@@ -58,6 +59,43 @@ export default function Checkout() {
 			setDeliveryFee(p ? p.deliveryFee : 0.0);
 		}
 	}, [user, provinces]);
+
+	useEffect(() => {
+		cartProducts.map((pre) => {
+			checkPromotions(pre);
+		});
+	},[user]);
+
+	const checkPromotions = async (pre) => {
+		await axios
+			.request({
+				method: "get",
+				maxBodyLength: Infinity,
+				url: `${api.BASE_URL}/product-detail-cart/${pre.id}`,
+				headers: {
+					"Content-Type": "application/json",
+					"Accept-Language": lang,
+				},
+			})
+			.then((res) => {
+				const product = res.data.data;
+				
+				const item = {
+					...product,
+					productQty: pre ? pre.productQty : product.quantity,
+					quantity: pre.quantity ? pre.quantity : 1,
+					productSet: []
+				};
+				const itemReset = cartProducts.find((q) => q.id == item.id);
+				let items = [...cartProducts];
+				const itemIndex = items.indexOf(itemReset);
+				items[itemIndex] = item;
+				setCartProducts(items);
+			})
+			.catch((err) => {
+				console.error("Error:", err);
+			});
+	}
 
 	const checkoutForm = useFormik({
 		enableReinitialize: true,
