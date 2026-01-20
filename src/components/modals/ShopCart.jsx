@@ -73,7 +73,7 @@ export default function ShopCart() {
 						console.error("Error:", err);
 					});
 			});
-		}, 90000);
+		}, 50000);
 
 		return () => clearInterval(interval);
 	},[]);
