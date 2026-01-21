@@ -182,8 +182,6 @@ export default function AccountEdit() {
 								name="location"
 								onChange={(e) => {
 									userUpdateForm.handleChange(e);
-									let p = provinces.find((item) => item.province === e.target.value);
-									setDeliveryFee(p ? p.deliveryFee : 0.0);
 								}}
 								onBlur={userUpdateForm.handleBlur}
 								value={userUpdateForm.values.location}
