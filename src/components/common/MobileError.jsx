@@ -1,7 +1,6 @@
 'use client'
-
-import LangText from '@/util/LangText'
 import { useEffect } from 'react'
+import { useSelector } from 'react-redux';
 
 export default function MobileError() {
   useEffect(() => {
