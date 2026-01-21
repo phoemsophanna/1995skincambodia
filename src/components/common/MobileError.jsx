@@ -10,11 +10,12 @@ export default function MobileError() {
 
     const handleError = (event) => {
       event.preventDefault()
-      
+      const language = localStorage.getItem("i18nextLng");
+      const languageTwo = localStorage.getItem("LANG");
       const errorMsg = event.message || 'Unknown error'
       const lineNum = event.lineno || 'Unknown line'
       const source = event.filename || 'Unknown line'
-      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\n FileName: ${source}\n\n Language: ${lang}\n\nPlease reload the page or try another browser.`)
+      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\n FileName: ${source}\n\n Language: ${languageTwo} | ${language}\n\nPlease reload the page or try another browser.`)
       
       console.error('Mobile Error:', {
         message: event.message,
