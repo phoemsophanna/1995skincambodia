@@ -13,8 +13,9 @@ export default function MobileError() {
       
       const errorMsg = event.message || 'Unknown error'
       const lineNum = event.lineno || 'Unknown line'
+      const source = event.filename || 'Unknown line'
       
-      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\nPlease reload the page or try another browser.`)
+      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\n FileName: ${source}\n\nPlease reload the page or try another browser.`)
       
       console.error('Mobile Error:', {
         message: event.message,
