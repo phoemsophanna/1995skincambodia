@@ -1,10 +1,9 @@
 'use client'
+
 import { useEffect } from 'react'
-import { useSelector } from 'react-redux';
 
 export default function MobileError() {
   useEffect(() => {
-    const { lang } = useSelector((state) => state.master);
     // Only run on mobile
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
     if (!isMobile) return
