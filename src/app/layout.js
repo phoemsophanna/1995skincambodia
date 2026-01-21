@@ -10,6 +10,7 @@ import { store } from "@/features/store";
 import { Provider } from "react-redux";
 import "@/util/i18n";
 import NextTopLoader from "nextjs-toploader";
+import MobileError from "@/components/common/MobileError";
 
 export default function RootLayout({ children }) {
 	const pathname = usePathname();
