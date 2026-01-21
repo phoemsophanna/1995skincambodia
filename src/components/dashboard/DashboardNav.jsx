@@ -25,7 +25,7 @@ export default function DashboardNav() {
 				<div className="profile-image">
 					<img src={user?.image ? `${api.RESOURCE}${user.image}` : "images/dummy.jpeg"} alt="" />
 					<Link href={"/my-account-edit"}>
-						<span class="icon icon-edit"></span>
+						<span className="icon icon-edit"></span>
 					</Link>
 					<h1>{user?.name}</h1>
 				</div>
@@ -39,14 +39,14 @@ export default function DashboardNav() {
 				].map((link, index) => (
 					<li key={index}>
 						<Link href={link.href} className={`my-account-nav-item ${pathname == link.href ? "active" : ""}`}>
-							<span class={`icon ${link.icon} me-3`}></span>
+							<span className={`icon ${link.icon} me-3`}></span>
 							<span style={{marginBottom: "-2.5px"}}>{link.label}</span>
 						</Link>
 					</li>
 				))}
 				<li>
 					<button onClick={() => logout()} className="my-account-nav-item">
-						<span class="icon icon-logout me-3"></span> <span style={{marginBottom: "-2.5px"}}><LangText text="Logout" /></span>
+						<span className="icon icon-logout me-3"></span> <span style={{marginBottom: "-2.5px"}}><LangText text="Logout" /></span>
 					</button>
 				</li>
 			</ul>

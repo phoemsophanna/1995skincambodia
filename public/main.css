@@ -25283,3 +25283,12 @@ html[dir=rtl] .swiper-wrapper {
     font-size: 12px;
   }
 }
+
+select.tf-field-input {
+  border-radius: 25px;
+  padding-right: 40px;
+}
+
+select.tf-field-input:focus {
+  outline: none;
+}

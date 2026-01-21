@@ -2,18 +2,21 @@
 import * as Yup from "yup";
 import { useContextElement } from "@/context/Context";
 import { api } from "@/utlis/config";
+import dynamic from "next/dynamic";
 import { useFormik } from "formik";
 import Cookies from "js-cookie";
 import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { fetchUserDetailData } from "@/features/userSlice";
+const LangText = dynamic(() => import("@/util/LangText"), { ssr: false });
 
 export default function AccountEdit() {
 	const { user } = useContextElement();
 	const [file, setFile] = useState([]);
 	const [isLoading, setLoading] = useState(false);
+	const { provinces } = useSelector((state) => state.master);
 	const dispatch = useDispatch();
 	const userUpdateForm = useFormik({
 		enableReinitialize: true,
@@ -21,10 +24,10 @@ export default function AccountEdit() {
 			name: user ? user.name : "",
 			firstName: user ? user.firstName : "",
 			lastName: user ? user.lastName : "",
-			email: user ? user.email : "",
 			phone: user ? user.phone : "",
 			address: user?.address ? user.address : "",
 			image: user ? user.image : "",
+			location: user ? user.location : "",
 			currentPass: "",
 			newPass: "",
 			confirmPass: "",
@@ -35,6 +38,7 @@ export default function AccountEdit() {
 			confirmPass: Yup.string().oneOf([Yup.ref("newPass"), null], "Passwords must match"),
 		}),
 		onSubmit: async (values) => {
+			console.log(values);
 			values.image = file?.length > 0 ? file[0]?.serverId : user ? user.image : "";
 
 			const token = Cookies.get("USER_TOKEN");
@@ -170,6 +174,38 @@ export default function AccountEdit() {
 							Email
 						</label>
 					</div> */}
+					<div className="tf-field style-1 mb_15">
+						<div className="select-custom">
+							<select
+								className="tf-field-input tf-input w-100"
+								id="country"
+								name="location"
+								onChange={(e) => {
+									userUpdateForm.handleChange(e);
+									let p = provinces.find((item) => item.province === e.target.value);
+									setDeliveryFee(p ? p.deliveryFee : 0.0);
+								}}
+								onBlur={userUpdateForm.handleBlur}
+								value={userUpdateForm.values.location}
+							>
+								<option value="" disabled>
+									{" "}
+									-- <LangText text="Select City/Province" /> --{" "}
+								</option>
+								{provinces?.map((item, i) => (
+									<option value={`${item.province}`} key={i}>
+										{item.name}
+									</option>
+								))}
+							</select>
+							<label className="tf-field-label fw-4 text_black-2" htmlFor="country">
+								Province/City
+							</label>
+						</div>
+						{userUpdateForm.errors.location && userUpdateForm.touched.location ? (
+							<span className="error-input">{userUpdateForm.errors.location}</span>
+						) : null}
+					</div>
 					<div className="tf-field style-1 mb_15">
 						<input
 							className="tf-field-input tf-input"
