@@ -1,9 +1,11 @@
 'use client'
 
+import LangText from '@/util/LangText'
 import { useEffect } from 'react'
 
 export default function MobileError() {
   useEffect(() => {
+    const { lang } = useSelector((state) => state.master);
     // Only run on mobile
     const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
     if (!isMobile) return
@@ -14,8 +16,7 @@ export default function MobileError() {
       const errorMsg = event.message || 'Unknown error'
       const lineNum = event.lineno || 'Unknown line'
       const source = event.filename || 'Unknown line'
-      
-      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\n FileName: ${source}\n\nPlease reload the page or try another browser.`)
+      alert(`🚨 App Error\n\nError: ${errorMsg}\nLine: ${lineNum}\n\n FileName: ${source}\n\n Language: ${lang}\n\nPlease reload the page or try another browser.`)
       
       console.error('Mobile Error:', {
         message: event.message,
