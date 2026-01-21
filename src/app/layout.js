@@ -138,6 +138,7 @@ export default function RootLayout({ children }) {
 				<NextTopLoader color="#000" showSpinner={false}/>
 				<Provider store={store}>
 					<GoogleOAuthProvider clientId="1081968796358-tgvq91qjqfbpen1jsrftlnotmfi8eam2.apps.googleusercontent.com">{children}</GoogleOAuthProvider>
+					<MobileError />
 				</Provider>
 			</body>
 		</html>

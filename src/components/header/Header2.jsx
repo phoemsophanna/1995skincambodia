@@ -84,11 +84,6 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 										<LangText text="PROMOTION" />
 									</Link>
 								</li>
-								{/* <li className="menu-item">
-									<Link href="/shop?filter_by=bestseller" className="item-link">
-										<LangText text="BEST SELLERS" />
-									</Link>
-								</li> */}
 								<li className="menu-item">
 									<Link href="/contact" className="item-link">
 										<LangText text="CONTACT US" />
@@ -114,11 +109,6 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 									}
 								</div>
 							</li>
-							{/* <li className="nav-search">
-								<a href="#canvasSearch" data-bs-toggle="offcanvas" aria-controls="offcanvasLeft" className="nav-icon-item">
-									<i className="icon icon-search" />
-								</a>
-							</li> */}
 							{user ? (
 								<li className="nav-account">
 									<Link href="/my-account" className="nav-icon-item">

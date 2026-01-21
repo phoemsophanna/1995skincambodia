@@ -24597,6 +24597,7 @@ html[dir=rtl] .swiper-wrapper {
 .radio-input-payment-method label.payment-method-item {
   justify-content: flex-start;
   padding: 10px 1rem;
+  align-items: center;
 }
 
 .radio-input-payment-method input:checked + label {
@@ -24655,7 +24656,7 @@ html[dir=rtl] .swiper-wrapper {
 }
 
 .payment-method-item .method-content {
-  margin-top: 5px;
+  margin-top: 0px;
   margin-left: 12px;
 }
 
