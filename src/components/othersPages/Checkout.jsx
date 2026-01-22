@@ -726,7 +726,7 @@ export default function Checkout() {
 																<img src="/images/payments/aba_bank_lg.svg" alt="" />
 																<div className="method-content">
 																	<h4>ABA KHQR</h4>
-																	{/* <p>Scan to pay with any banking app.</p> */}
+																	<p>Scan to pay with any banking app</p>
 																</div>
 															</label>
 														</div>
@@ -889,6 +889,7 @@ export default function Checkout() {
 				<input type="hidden" name="return_url" value={payWayObj?.returnUrl} id="return_url" />
 				<input type="hidden" name="items" value={payWayObj?.items} id="items" />
 				<input type="hidden" name="continue_success_url" value={payWayObj?.continue_success_url} id="continue_success_url" />
+				<input type="hidden" name="view_type" value={payWayObj?.view_type} id="view_type" />
 			</form>
 			<Script src="https://checkout.payway.com.kh/plugins/checkout2-0.js" />
 		</section>
