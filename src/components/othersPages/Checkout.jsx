@@ -737,7 +737,7 @@ export default function Checkout() {
 																<img src="/images/payments/aba_bank_lg.svg" alt="" />
 																<div className="method-content">
 																	<h4>ABA KHQR</h4>
-																	{/* <p>Scan to pay with any banking app.</p> */}
+																	<p>Scan to pay with any banking app</p>
 																</div>
 															</label>
 															{paymentMethods?.length > 0 ? (
