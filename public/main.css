@@ -25282,6 +25282,14 @@ html[dir=rtl] .swiper-wrapper {
   .card-product .countdown-box .countdown__item {
     font-size: 12px;
   }
+
+  .box-sw-navigation {
+    display: none;
+  }
+
+  .product-bestseller .flat-title {
+    justify-content: center !important;
+  }
 }
 
 select.tf-field-input {
