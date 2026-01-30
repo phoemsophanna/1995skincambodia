@@ -19,7 +19,7 @@ import Topbar1 from "../header/Topbar1";
 import Header2 from "../header/Header2";
 
 const Layout = ({ children }) => {
-	const [a, setA] = useState("ENG");
+	const [a, setA] = useState("KHM");
 	const { lang } = useSelector((state) => state.master);
 	useEffect(() => {
 		const initializeDirection = () => {

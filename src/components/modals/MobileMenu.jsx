@@ -33,7 +33,7 @@ export default function MobileMenu() {
 		if (lang) {
 			setSelected(lang);
 		} else {
-			setSelected("ENG");
+			setSelected("KHM");
 		}
 	}, [lang]);
 

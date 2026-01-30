@@ -37,9 +37,17 @@ export default function Header2({ textClass, bgColor = "", uppercase = false, is
 		if (lang) {
 			setSelected(lang);
 		} else {
-			setSelected("ENG");
+			setSelected("KHM");
 		}
 	}, [lang]);
+
+	useEffect(() => {
+		if(!lang){
+			dispatch(switchLang("KHM"));
+			dispatch(fetchCategoryData("KHM"));
+			i18n.changeLanguage("KHM");
+		}
+	},[]);
 
 	return (
 		<header id="header" className={`header-default ${isHomepage ? 'isHomepage' : ''} ${uppercase ? "header-uppercase" : ""}`}>

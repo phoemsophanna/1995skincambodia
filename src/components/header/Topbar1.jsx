@@ -23,7 +23,7 @@ export default function Topbar1() {
 		if (lang) {
 			setSelected(lang);
 		} else {
-			setSelected("ENG");
+			setSelected("KHM");
 		}
 	}, [lang]);
 
