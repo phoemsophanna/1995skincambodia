@@ -10,7 +10,7 @@ const initialState = {
 	provinces: [],
 	banners: null,
 	contact: null,
-	lang: typeof window !== "undefined" ? localStorage.getItem("LANG") : "ENG",
+	lang: typeof window !== "undefined" ? localStorage.getItem("LANG") : "KHM",
 	maxPrice: 0,
 	freeDeliveryCharge: {
 		from: 30.0,
