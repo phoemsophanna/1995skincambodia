@@ -18,9 +18,9 @@ const resources = {
 i18n.use(Backend).use(LanguageDetector).use(initReactI18next).init({
   resources,
 	debug: false,
-	fallbackLng: typeof window !== "undefined" ? (localStorage.getItem("LANG") ? localStorage.getItem("LANG") : "ENG") : "ENG",
+	fallbackLng: typeof window !== "undefined" ? (localStorage.getItem("LANG") ? localStorage.getItem("LANG") : "KHM") : "KHM",
 });
 
-i18n.changeLanguage(typeof window !== "undefined" ? (localStorage.getItem("LANG") ? localStorage.getItem("LANG") : "ENG") : "ENG");
+i18n.changeLanguage(typeof window !== "undefined" ? (localStorage.getItem("LANG") ? localStorage.getItem("LANG") : "KHM") : "KHM");
 
 export default i18n;

@@ -6,7 +6,6 @@ export default function Home() {
 }
 
 export async function generateMetadata({ params, searchParams }, parent) {
-
 	return {
 		title: "HOME | 1995SKIN CAMBODIA",
 		description: "BEAUTY BEGINS HERE-DISCOVER, CREATES, GLOW",
