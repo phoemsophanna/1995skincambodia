@@ -16,7 +16,7 @@ export default function ToolbarBottom() {
 					<div className="toolbar-icon">
 						<i className="icon-home" />
 					</div>
-					<div className="toolbar-label">Home</div>
+					<div className="toolbar-label"><LangText text="HOME" /></div>
 				</Link>
 			</div>
 			<div className="toolbar-item">
@@ -24,7 +24,7 @@ export default function ToolbarBottom() {
 					<div className="toolbar-icon">
 						<i className="icon-shop" />
 					</div>
-					<div className="toolbar-label">Product</div>
+					<div className="toolbar-label"><LangText text="PRODUCTS" /></div>
 				</Link>
 			</div>
 			
@@ -58,7 +58,7 @@ export default function ToolbarBottom() {
 					<div className="toolbar-icon">
 						<i className="icon-suport-1" />
 					</div>
-					<div className="toolbar-label"><LangText text="Contact Us" /></div>
+					<div className="toolbar-label"><LangText text="CONTACT US" /></div>
 				</Link>
 			</div>
 

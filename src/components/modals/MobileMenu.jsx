@@ -145,7 +145,7 @@ export default function MobileMenu() {
 										aria-expanded="true"
 										aria-controls={item.id}
 									>
-										<span>{item.label}</span>
+										<span><LangText text={item.label} /></span>
 										<span className="btn-open-sub" />
 									</a>
 									<div id={item.id} className="collapse show">
@@ -169,7 +169,7 @@ export default function MobileMenu() {
 																	{subItem.links.map((innerItem, i3) => (
 																		<li key={i3}>
 																			<Link href={innerItem.href} className={`sub-nav-link  ${isMenuActive(innerItem) ? "activeMenu" : ""}`}>
-																				{innerItem.label}
+																				<LangText text={innerItem.label} />
 																			</Link>
 																		</li>
 																	))}
@@ -189,7 +189,7 @@ export default function MobileMenu() {
 							) : (
 								<li key={i} className="nav-mb-item">
 									<a href="#" onClick={() => r(item.href)} className="mb-menu-link">
-										{item.label}
+										<LangText text={item.label} />
 									</a>
 								</li>
 							)
@@ -234,7 +234,7 @@ export default function MobileMenu() {
 						</ul>
 						<div className="mb-notice mt-3">
 							<a href="#" className="text-need">
-								Language
+								<LangText text="Language" />
 							</a>
 						</div>
 						<div className="tf-languages">

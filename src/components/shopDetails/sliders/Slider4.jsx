@@ -21,50 +21,54 @@ export default function Slider4({ currentColor = "", handleColor = () => {}, ima
 	}, [currentColor, images]);
 	return (
 		<>
-			<Swiper
-				dir="ltr"
-				direction="vertical"
-				spaceBetween={10}
-				slidesPerView={6}
-				autoHeight={true}
-				className="tf-product-media-thumbs other-image-zoom"
-				onSwiper={setThumbsSwiper}
-				modules={[Thumbs]}
-				breakpoints={{
-					0: {
-						direction: "horizontal",
-					},
-					1150: {
-						direction: "vertical",
-					},
-				}}
-			>
-				{slideImages.map((slide, index) => (
-					<SwiperSlide key={index} className="stagger-item">
-						{slide.video ? (
-							<div className="item position-relative">
-								<div className="wrap-btn-viewer style-video">
-									<div className="icon">
-										<i className="icon-play"></i>
+			{
+				slideImages.length > 1 ? (
+					<Swiper
+						dir="ltr"
+						direction="vertical"
+						spaceBetween={10}
+						slidesPerView={6}
+						autoHeight={true}
+						className="tf-product-media-thumbs other-image-zoom"
+						onSwiper={setThumbsSwiper}
+						modules={[Thumbs]}
+						breakpoints={{
+							0: {
+								direction: "horizontal",
+							},
+							1150: {
+								direction: "vertical",
+							},
+						}}
+					>
+						{slideImages.map((slide, index) => (
+							<SwiperSlide key={index} className="stagger-item">
+								{slide.video ? (
+									<div className="item position-relative">
+										<div className="wrap-btn-viewer style-video">
+											<div className="icon">
+												<i className="icon-play"></i>
+											</div>
+										</div>
+										<img className="lazyload" data-src={slide.src} alt="image" src={slide.src} width="200" height="250" />
 									</div>
-								</div>
-								<img className="lazyload" data-src={slide.src} alt="image" src={slide.src} width="200" height="250" />
-							</div>
-						) : (
-							<div className="item">
-								<img
-									className="lazyload"
-									data-src={slide.src}
-									alt={""}
-									src={slide.src} // Optional fallback for non-lazy loading
-									width={slide.width}
-									height={slide.height}
-								/>
-							</div>
-						)}
-					</SwiperSlide>
-				))}
-			</Swiper>
+								) : (
+									<div className="item">
+										<img
+											className="lazyload"
+											data-src={slide.src}
+											alt={""}
+											src={slide.src} // Optional fallback for non-lazy loading
+											width={slide.width}
+											height={slide.height}
+										/>
+									</div>
+								)}
+							</SwiperSlide>
+						))}
+					</Swiper>
+				) : null
+			}
 			<Gallery>
 				<Swiper
 					dir="ltr"

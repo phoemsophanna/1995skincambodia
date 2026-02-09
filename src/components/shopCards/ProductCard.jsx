@@ -58,13 +58,13 @@ export const ProductCard = ({ product }) => {
 								</div>
 							</div>
 						)} */}
-						{product.sizes?.length > 0 ? (
+						{/* {product.sizes?.length > 0 ? (
 							<div className="size-list">
 								{product.sizes.map((size) => (
 									<span key={size}>{size}</span>
 								))}
 							</div>
-						) : null}
+						) : null} */}
 					</>
 				)}
 

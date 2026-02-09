@@ -67,7 +67,7 @@ export default function Footer1({ bgColor = "" }) {
 									{[
 										{ href: "/about-us", text: <LangText text="About Us" /> },
 										{ href: "/faq", text: <LangText text="FAQ’s" /> },
-										{ href: "/delivery-return", text: <LangText text="Returns" /> },
+										// { href: "/delivery-return", text: <LangText text="Returns" /> },
 										{ href: "/contact", text: <LangText text="Contact Us" /> },
 									].map((link, index) => (
 										<li key={index}>
