@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/phoemsophanna/1995Skincambodia:${IMAGE_TAG:-latest}
+    image: ghcr.io/phoemsophanna/1995skincambodia:${IMAGE_TAG:-latest}
     container_name: 1995skin-cambodia
     restart: unless-stopped
     ports:
