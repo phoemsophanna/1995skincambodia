@@ -12,6 +12,8 @@ RUN npm run build
 # Stage 2: Production runtime
 FROM node:20-alpine AS runner
 
+LABEL org.opencontainers.image.source="https://github.com/phoemsophanna/1995Skincambodia"
+
 WORKDIR /app
 
 ENV NODE_ENV=production
