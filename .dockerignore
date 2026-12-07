@@ -1,0 +1,12 @@
+.git
+.gitignore
+.next
+node_modules
+npm-debug.log*
+.env*
+.gitlab-ci.yml
+ecosystem.config.js
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore
