@@ -3,9 +3,9 @@ import { useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 
 export default function ChristmasSnow({
-	maxFlakes = 45,
+	maxFlakes = 100,
 	areaPerFlake = 22000,
-	speed = 1,
+	speed = 2,
 	opacity = 1,
 }) {
 	const canvasRef = useRef(null);

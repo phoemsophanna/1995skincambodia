@@ -231,7 +231,7 @@ export default function Footer1({ bgColor = "" }) {
 						}}
 					>
 						<img
-							src="/images/christmas_footer.png"
+							src="/images/christmas_footer.webp"
 							alt="Christmas Footer"
 							style={{
 								width: "100%",
