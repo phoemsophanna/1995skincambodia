@@ -34,8 +34,8 @@ export default function Footer1({ bgColor = "" }) {
 
 	return (
 		<footer id="footer" className={`footer md-pb-70 ${bgColor}`}>
-			<div className="footer-wrap">
-				<div className="footer-body">
+			<div className="footer-wrap" style={{ position: "relative", overflow: "hidden" }}>
+				<div className="footer-body" style={{ position: "relative", zIndex: 1 }}>
 					<div className="container">
 						<div className="row">
 							{/* <div className="col-xl-3 col-12">
@@ -189,7 +189,14 @@ export default function Footer1({ bgColor = "" }) {
 						</div>
 					</div>
 				</div>
-				<div className="footer-bottom">
+				<div
+					className="footer-bottom"
+					style={{
+						position: "relative",
+						zIndex: 1,
+						...(contact?.isChristmas ? { borderTop: "none" } : {}),
+					}}
+				>
 					<div className="container">
 						<div className="row">
 							<div className="col-12">
@@ -211,6 +218,32 @@ export default function Footer1({ bgColor = "" }) {
 						</div>
 					</div>
 				</div>
+				{contact?.isChristmas ? (
+					<div
+						style={{
+							position: "absolute",
+							left: 0,
+							right: 0,
+							bottom: 0,
+							width: "100%",
+							pointerEvents: "none",
+							zIndex: 0,
+						}}
+					>
+						<img
+							src="/images/christmas_footer.png"
+							alt="Christmas Footer"
+							style={{
+								width: "100%",
+								height: "auto",
+								maxHeight: "100%",
+								display: "block",
+								objectFit: "cover",
+								objectPosition: "bottom center",
+							}}
+						/>
+					</div>
+				) : null}
 			</div>
 		</footer>
 	);

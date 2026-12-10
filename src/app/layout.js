@@ -11,6 +11,7 @@ import { Provider } from "react-redux";
 import "@/util/i18n";
 import NextTopLoader from "nextjs-toploader";
 import MobileError from "@/components/common/MobileError";
+import ChristmasSnow from "@/components/common/ChristmasSnow";
 
 export default function RootLayout({ children }) {
 	const pathname = usePathname();
@@ -140,6 +141,7 @@ export default function RootLayout({ children }) {
 				<Provider store={store}>
 					<GoogleOAuthProvider clientId="1081968796358-tgvq91qjqfbpen1jsrftlnotmfi8eam2.apps.googleusercontent.com">{children}</GoogleOAuthProvider>
 					<MobileError />
+					<ChristmasSnow />
 				</Provider>
 			</body>
 		</html>
