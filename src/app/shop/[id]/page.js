@@ -11,23 +11,42 @@ export async function generateMetadata({ params, searchParams }, parent) {
 	// read route params
 	const { id } = await params;
 
-	// fetch data
-	const product = await fetch(`${api.BASE_URL}/product-detail/${id}`, { next: { revalidate: 3000 } }).then((res) => res.json());
-
-	// optionally access and extend (rather than replace) parent metadata
 	const previousImages = (await parent).openGraph?.images || [];
+	let product = null;
 
-	const categoriesTitle = product.data?.categories?.length > 0 ? product.data.categories.map((val) => val.title) : [];
+	try {
+		const res = await fetch(`${api.BASE_URL}/product-detail/${id}`, {
+			next: { revalidate: 3000 },
+		});
+		if (res.ok) {
+			product = await res.json();
+		}
+	} catch (err) {
+		console.error("Failed to fetch product metadata:", err);
+	}
+
+	const data = product?.data;
+	const categoriesTitle =
+		data?.categories?.length > 0
+			? data.categories.map((val) => val.title).filter(Boolean)
+			: [];
+
+	const ogImages = [
+		...(data?.imgSrc ? [`${api.RESOURCE}${data.imgSrc}`] : []),
+		...previousImages,
+	].filter(Boolean);
 
 	return {
-		title: product?.data?.title,
-		description: `Price: $${product?.data?.price}${categoriesTitle.length > 0 ? ` | ${categoriesTitle.join(", ")}` : ""}`,
+		title: data?.title || "1995Skin CAMBODIA",
+		description: data?.price
+			? `Price: $${data.price}${categoriesTitle.length > 0 ? ` | ${categoriesTitle.join(", ")}` : ""}`
+			: "1995Skin Cambodia",
 		keywords: ["1995Skin Cambodia", "makeup", "cosmetics", "ecommerce", "matte lipstick", "liquid lipstick", "berry lipstick", "long lasting lipstick"],
 		siteName: "1995Skin Cambodia",
 		url: api.APP_URL,
 		authors: [{ name: "Camgotech", url: "https://camgotech.com" }],
 		openGraph: {
-			images: [product?.data?.imgSrc ? `${api.RESOURCE}${product.data.imgSrc}` : null, ...previousImages],
+			images: ogImages,
 		},
 	};
 }
